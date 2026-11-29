@@ -1,899 +1,140 @@
 {
-  "protocol": "rest",
-  "discoveryVersion": "v1",
-  "mtlsRootUrl": "https://gmailpostmastertools.mtls.googleapis.com/",
-  "resources": {
-    "domainStats": {
-      "methods": {
-        "batchQuery": {
-          "path": "v2/domainStats:batchQuery",
-          "response": {
-            "$ref": "BatchQueryDomainStatsResponse"
-          },
-          "flatPath": "v2/domainStats:batchQuery",
-          "id": "gmailpostmastertools.domainStats.batchQuery",
-          "parameters": {},
-          "request": {
-            "$ref": "BatchQueryDomainStatsRequest"
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/postmaster",
-            "https://www.googleapis.com/auth/postmaster.traffic.readonly"
-          ],
-          "httpMethod": "POST",
-          "description": "Executes a batch of QueryDomainStats requests for multiple domains. Returns PERMISSION_DENIED if you don't have permission to access DomainStats for any of the requested domains.",
-          "parameterOrder": []
-        }
-      }
-    },
-    "domains": {
-      "resources": {
-        "users": {
-          "methods": {
-            "delete": {
-              "httpMethod": "DELETE",
-              "scopes": [
-                "https://www.googleapis.com/auth/postmaster",
-                "https://www.googleapis.com/auth/postmaster.user"
-              ],
-              "description": "[Developer Preview](https://developers.google.com/workspace/preview): Deletes a user from a domain. Returns NOT_FOUND if the user does not exist.",
-              "parameterOrder": [
-                "name"
-              ],
-              "response": {
-                "$ref": "Empty"
-              },
-              "path": "v2/{+name}",
-              "flatPath": "v2/domains/{domainsId}/users/{usersId}",
-              "id": "gmailpostmastertools.domains.users.delete",
-              "parameters": {
-                "name": {
-                  "description": "Required. The resource name of the user to delete. Format: domains/{domain}/users/{user}",
-                  "location": "path",
-                  "pattern": "^domains/[^/]+/users/[^/]+$",
-                  "required": true,
-                  "type": "string"
-                }
-              }
-            },
-            "get": {
-              "flatPath": "v2/domains/{domainsId}/users/{usersId}",
-              "scopes": [
-                "https://www.googleapis.com/auth/postmaster",
-                "https://www.googleapis.com/auth/postmaster.user"
-              ],
-              "parameters": {
-                "name": {
-                  "location": "path",
-                  "pattern": "^domains/[^/]+/users/[^/]+$",
-                  "description": "Required. The resource name of the user to retrieve. Format: `domains/{domain}/users/{user}`",
-                  "type": "string",
-                  "required": true
-                }
-              },
-              "path": "v2/{+name}",
-              "response": {
-                "$ref": "User"
-              },
-              "description": "[Developer Preview](https://developers.google.com/workspace/preview): Retrieves detailed information about a user that has access to a domain. Returns NOT_FOUND if the user does not exist.",
-              "id": "gmailpostmastertools.domains.users.get",
-              "parameterOrder": [
-                "name"
-              ],
-              "httpMethod": "GET"
-            },
-            "list": {
-              "parameterOrder": [
-                "parent"
-              ],
-              "scopes": [
-                "https://www.googleapis.com/auth/postmaster",
-                "https://www.googleapis.com/auth/postmaster.user"
-              ],
-              "id": "gmailpostmastertools.domains.users.list",
-              "httpMethod": "GET",
-              "parameters": {
-                "pageToken": {
-                  "description": "Optional. The next_page_token value returned from a previous List request, if any.",
-                  "location": "query",
-                  "type": "string"
-                },
-                "pageSize": {
-                  "type": "integer",
-                  "location": "query",
-                  "format": "int32",
-                  "description": "Optional. Requested page size. Server may return fewer users than requested. If unspecified, the default value for this field is 10. The maximum value for this field is 200."
-                },
-                "parent": {
-                  "required": true,
-                  "location": "path",
-                  "pattern": "^domains/[^/]+$",
-                  "description": "Required. The parent resource name for which to list users. Format: `domains/{domain}`",
-                  "type": "string"
-                }
-              },
-              "path": "v2/{+parent}/users",
-              "description": "[Developer Preview](https://developers.google.com/workspace/preview): Lists the users that have access to a domain.",
-              "response": {
-                "$ref": "ListUsersResponse"
-              },
-              "flatPath": "v2/domains/{domainsId}/users"
-            },
-            "patch": {
-              "scopes": [
-                "https://www.googleapis.com/auth/postmaster",
-                "https://www.googleapis.com/auth/postmaster.user"
-              ],
-              "response": {
-                "$ref": "User"
-              },
-              "httpMethod": "PATCH",
-              "path": "v2/{+name}",
-              "flatPath": "v2/domains/{domainsId}/users/{usersId}",
-              "parameterOrder": [
-                "name"
-              ],
-              "parameters": {
-                "name": {
-                  "pattern": "^domains/[^/]+/users/[^/]+$",
-                  "required": true,
-                  "description": "Identifier. The resource name of the user. Format: users/{user} Note: {user} is the user's email address.",
-                  "location": "path",
-                  "type": "string"
-                },
-                "updateMask": {
-                  "description": "The list of fields to update.",
-                  "location": "query",
-                  "format": "google-fieldmask",
-                  "type": "string"
-                }
-              },
-              "id": "gmailpostmastertools.domains.users.patch",
-              "request": {
-                "$ref": "User"
-              },
-              "description": "[Developer Preview](https://developers.google.com/workspace/preview): Updates a user for a domain. Only Owners and Admins can execute this RPC, only a user's domain permission will be allowed to be updated. Returns NOT_FOUND if the user does not exist. Returns INVALID_ARGUMENT if a permission is not provided or is PERMISSION_UNSPECIFIED, NONE, or OWNER."
-            },
-            "create": {
-              "parameters": {
-                "parent": {
-                  "location": "path",
-                  "type": "string",
-                  "pattern": "^domains/[^/]+$",
-                  "required": true,
-                  "description": "Required. The parent resource where this user will be created. Format: domains/{domain}"
-                }
-              },
-              "id": "gmailpostmastertools.domains.users.create",
-              "flatPath": "v2/domains/{domainsId}/users",
-              "response": {
-                "$ref": "User"
-              },
-              "request": {
-                "$ref": "CreateUserRequest"
-              },
-              "path": "v2/{+parent}/users",
-              "parameterOrder": [
-                "parent"
-              ],
-              "description": "[Developer Preview](https://developers.google.com/workspace/preview): Creates a user, who has access to a domain. Returns INVALID_ARGUMENT if a user is not provided.",
-              "httpMethod": "POST",
-              "scopes": [
-                "https://www.googleapis.com/auth/postmaster",
-                "https://www.googleapis.com/auth/postmaster.user"
-              ]
-            }
-          }
-        },
-        "domainStats": {
-          "methods": {
-            "query": {
-              "parameterOrder": [
-                "parent"
-              ],
-              "request": {
-                "$ref": "QueryDomainStatsRequest"
-              },
-              "flatPath": "v2/domains/{domainsId}/domainStats:query",
-              "httpMethod": "POST",
-              "response": {
-                "$ref": "QueryDomainStatsResponse"
-              },
-              "id": "gmailpostmastertools.domains.domainStats.query",
-              "description": "Retrieves a list of domain statistics for a given domain and time period. Returns statistics only for dates where data is available. Returns PERMISSION_DENIED if you don't have permission to access DomainStats for the domain.",
-              "parameters": {
-                "parent": {
-                  "description": "Required. The parent resource name where the stats are queried. Format: domains/{domain}",
-                  "required": true,
-                  "location": "path",
-                  "pattern": "^domains/[^/]+$",
-                  "type": "string"
-                }
-              },
-              "path": "v2/{+parent}/domainStats:query",
-              "scopes": [
-                "https://www.googleapis.com/auth/postmaster",
-                "https://www.googleapis.com/auth/postmaster.traffic.readonly"
-              ]
-            }
-          }
-        }
-      },
-      "methods": {
-        "list": {
-          "description": "Retrieves a list of all domains registered by you, along with their corresponding metadata. The order of domains in the response is unspecified and non-deterministic. Newly registered domains will not necessarily be added to the end of this list.",
-          "parameterOrder": [],
-          "path": "v2/domains",
-          "parameters": {
-            "pageSize": {
-              "location": "query",
-              "description": "Optional. Requested page size. Server may return fewer domains than requested. If unspecified, the default value for this field is 10. The maximum value for this field is 200.",
-              "type": "integer",
-              "format": "int32"
-            },
-            "pageToken": {
-              "location": "query",
-              "type": "string",
-              "description": "Optional. The next_page_token value returned from a previous List request, if any."
-            }
-          },
-          "httpMethod": "GET",
-          "id": "gmailpostmastertools.domains.list",
-          "scopes": [
-            "https://www.googleapis.com/auth/postmaster",
-            "https://www.googleapis.com/auth/postmaster.domain"
-          ],
-          "flatPath": "v2/domains",
-          "response": {
-            "$ref": "ListDomainsResponse"
-          }
-        },
-        "create": {
-          "path": "v2/domains",
-          "id": "gmailpostmastertools.domains.create",
-          "parameters": {},
-          "flatPath": "v2/domains",
-          "httpMethod": "POST",
-          "description": "[Developer Preview](https://developers.google.com/workspace/preview): Adds a domain to the user's account. Returns INVALID_ARGUMENT if a domain is not provided. Returns ALREADY_EXISTS if the domain is already registered by the user.",
-          "request": {
-            "$ref": "CreateDomainRequest"
-          },
-          "response": {
-            "$ref": "Domain"
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/postmaster",
-            "https://www.googleapis.com/auth/postmaster.domain"
-          ],
-          "parameterOrder": []
-        },
-        "getComplianceStatus": {
-          "httpMethod": "GET",
-          "id": "gmailpostmastertools.domains.getComplianceStatus",
-          "parameterOrder": [
-            "name"
-          ],
-          "path": "v2/{+name}",
-          "parameters": {
-            "name": {
-              "pattern": "^domains/[^/]+/complianceStatus$",
-              "description": "Required. The resource name of the domain's compliance status to retrieve. Format: `domains/{domain_id}/complianceStatus`.",
-              "location": "path",
-              "required": true,
-              "type": "string"
-            }
-          },
-          "description": "Retrieves the compliance status for a given domain. Returns PERMISSION_DENIED if you don't have permission to access compliance status for the domain.",
-          "response": {
-            "$ref": "DomainComplianceStatus"
-          },
-          "flatPath": "v2/domains/{domainsId}/complianceStatus",
-          "scopes": [
-            "https://www.googleapis.com/auth/postmaster",
-            "https://www.googleapis.com/auth/postmaster.traffic.readonly"
-          ]
-        },
-        "verify": {
-          "id": "gmailpostmastertools.domains.verify",
-          "request": {
-            "$ref": "VerifyDomainRequest"
-          },
-          "httpMethod": "POST",
-          "parameters": {
-            "name": {
-              "description": "Required. The domain to verify.",
-              "required": true,
-              "type": "string",
-              "location": "path",
-              "pattern": "^domains/[^/]+$"
-            }
-          },
-          "parameterOrder": [
-            "name"
-          ],
-          "description": "[Developer Preview](https://developers.google.com/workspace/preview): Verifies a user's ownership of a domain at the DNS level. Note that this is distinct from checking if the user has OWNER status within IRDB.",
-          "response": {
-            "$ref": "VerifyDomainResponse"
-          },
-          "path": "v2/{+name}:verify",
-          "flatPath": "v2/domains/{domainsId}:verify",
-          "scopes": [
-            "https://www.googleapis.com/auth/postmaster",
-            "https://www.googleapis.com/auth/postmaster.domain"
-          ]
-        },
-        "get": {
-          "httpMethod": "GET",
-          "parameterOrder": [
-            "name"
-          ],
-          "scopes": [
-            "https://www.googleapis.com/auth/postmaster",
-            "https://www.googleapis.com/auth/postmaster.domain"
-          ],
-          "description": "Retrieves detailed information about a domain registered by you. Returns NOT_FOUND if the domain is not registered by you. Domain represents the metadata of a domain that has been registered within the system and linked to a user.",
-          "response": {
-            "$ref": "Domain"
-          },
-          "id": "gmailpostmastertools.domains.get",
-          "path": "v2/{+name}",
-          "flatPath": "v2/domains/{domainsId}",
-          "parameters": {
-            "name": {
-              "location": "path",
-              "type": "string",
-              "required": true,
-              "description": "Required. The resource name of the domain. Format: `domains/{domain_name}`, where domain_name is the fully qualified domain name (i.e., mymail.mydomain.com).",
-              "pattern": "^domains/[^/]+$"
-            }
-          }
-        },
-        "delete": {
-          "path": "v2/{+name}",
-          "flatPath": "v2/domains/{domainsId}",
-          "response": {
-            "$ref": "Empty"
-          },
-          "parameters": {
-            "name": {
-              "type": "string",
-              "description": "Required. The domain to delete.",
-              "required": true,
-              "location": "path",
-              "pattern": "^domains/[^/]+$"
-            }
-          },
-          "id": "gmailpostmastertools.domains.delete",
-          "description": "[Developer Preview](https://developers.google.com/workspace/preview): Deletes a domain from the user's account. Returns NOT_FOUND if the domain is not registered by the user.",
-          "httpMethod": "DELETE",
-          "parameterOrder": [
-            "name"
-          ],
-          "scopes": [
-            "https://www.googleapis.com/auth/postmaster",
-            "https://www.googleapis.com/auth/postmaster.domain"
-          ]
-        },
-        "getVerificationToken": {
-          "httpMethod": "GET",
-          "scopes": [
-            "https://www.googleapis.com/auth/postmaster",
-            "https://www.googleapis.com/auth/postmaster.domain"
-          ],
-          "path": "v2/{+name}",
-          "id": "gmailpostmastertools.domains.getVerificationToken",
-          "description": "[Developer Preview](https://developers.google.com/workspace/preview): Gets a verification token used for verifying a user's ownership over a domain.",
-          "parameterOrder": [
-            "name"
-          ],
-          "parameters": {
-            "name": {
-              "pattern": "^domains/[^/]+/verificationToken$",
-              "required": true,
-              "location": "path",
-              "description": "Required. The resource name of the verification token to retrieve. Format: `domains/{domain}/verificationToken`",
-              "type": "string"
-            },
-            "verificationMethod": {
-              "location": "query",
-              "description": "Required. The verification method used. Must be specified, i.e. TXT or CNAME.",
-              "type": "string",
-              "enum": [
-                "DOMAIN_VERIFICATION_METHOD_UNSPECIFIED",
-                "TXT",
-                "CNAME"
-              ],
-              "enumDescriptions": [
-                "Unspecified.",
-                "Generate a DNS TXT verification token.",
-                "Generate a DNS CNAME verification token."
-              ]
-            }
-          },
-          "flatPath": "v2/domains/{domainsId}/verificationToken",
-          "response": {
-            "$ref": "DomainVerificationToken"
-          }
-        }
-      }
-    }
+  "icons": {
+    "x16": "http://www.google.com/images/icons/product/search-16.gif",
+    "x32": "http://www.google.com/images/icons/product/search-32.gif"
   },
+  "canonicalName": "Postmaster Tools",
+  "servicePath": "",
+  "discoveryVersion": "v1",
+  "title": "Gmail Postmaster Tools API",
+  "documentationLink": "https://developers.google.com/workspace/gmail/postmaster",
   "baseUrl": "https://gmailpostmastertools.googleapis.com/",
+  "batchPath": "batch",
+  "protocol": "rest",
   "schemas": {
-    "CreateUserRequest": {
-      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Request message for CreateUser.",
+    "BatchQueryDomainStatsResponse": {
       "properties": {
-        "userId": {
-          "description": "Required. The user to create.",
-          "type": "string"
-        },
-        "permission": {
-          "type": "string",
-          "enum": [
-            "PERMISSION_UNSPECIFIED",
-            "READER",
-            "ADMIN",
-            "OWNER",
-            "NONE"
-          ],
-          "enumDescriptions": [
-            "Unspecified permission.",
-            "User has read access to the domain.",
-            "User has admin access to the domain.",
-            "User has owner access to the domain.",
-            "User has no access to the domain."
-          ],
-          "description": "Optional. Specifies the permission level to give the user for the specified domain. If not specified, the default value for this field is READER."
+        "results": {
+          "items": {
+            "$ref": "BatchQueryDomainStatsResult"
+          },
+          "description": "A list of responses, one for each query in the BatchQueryDomainStatsRequest. The order of responses will correspond to the order of requests.",
+          "type": "array"
         }
       },
-      "id": "CreateUserRequest",
+      "id": "BatchQueryDomainStatsResponse",
+      "description": "Response message for BatchQueryDomainStats.",
       "type": "object"
     },
     "DomainVerificationToken": {
+      "description": "[Developer Preview](https://developers.google.com/workspace/preview): The DNS token a user can use to verify ownership of a domain.",
+      "type": "object",
       "id": "DomainVerificationToken",
       "properties": {
+        "name": {
+          "description": "Identifier. The resource name of the domain verification token. Format: domains/{domain}/verificationToken",
+          "type": "string"
+        },
         "verificationMethod": {
-          "type": "string",
-          "enum": [
-            "DOMAIN_VERIFICATION_METHOD_UNSPECIFIED",
-            "TXT",
-            "CNAME"
-          ],
           "description": "The verification method used.",
+          "type": "string",
           "enumDescriptions": [
             "Unspecified.",
             "Generate a DNS TXT verification token.",
             "Generate a DNS CNAME verification token."
+          ],
+          "enum": [
+            "DOMAIN_VERIFICATION_METHOD_UNSPECIFIED",
+            "TXT",
+            "CNAME"
           ]
-        },
-        "name": {
-          "description": "Identifier. The resource name of the domain verification token. Format: domains/{domain}/verificationToken",
-          "type": "string"
         },
         "token": {
           "description": "The verification token.",
           "type": "string"
         }
-      },
-      "type": "object",
-      "description": "[Developer Preview](https://developers.google.com/workspace/preview): The DNS token a user can use to verify ownership of a domain."
-    },
-    "Status": {
-      "type": "object",
-      "description": "The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "description": "The status code, which should be an enum value of google.rpc.Code.",
-          "format": "int32"
-        },
-        "message": {
-          "description": "A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.",
-          "type": "string"
-        },
-        "details": {
-          "type": "array",
-          "description": "A list of messages that carry the error details. There is a common set of message types for APIs to use.",
-          "items": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "any",
-              "description": "Properties of the object. Contains field @type with type URL."
-            }
-          }
-        }
-      },
-      "id": "Status"
-    },
-    "ComplianceStatus": {
-      "id": "ComplianceStatus",
-      "type": "object",
-      "properties": {
-        "status": {
-          "description": "Output only. The compliance status.",
-          "type": "string",
-          "enum": [
-            "STATE_UNSPECIFIED",
-            "COMPLIANT",
-            "NEEDS_WORK"
-          ],
-          "readOnly": true,
-          "enumDescriptions": [
-            "Unspecified.",
-            "The compliance requirement is met, and the sender is deemed compliant.",
-            "The compliance requirement is unmet, and the sender needs to do work to achieve compliance."
-          ]
-        }
-      },
-      "description": "The status of a sender compliance requirement."
-    },
-    "DateRanges": {
-      "properties": {
-        "dateRanges": {
-          "description": "Required. The list of date ranges for which to retrieve data.",
-          "type": "array",
-          "items": {
-            "$ref": "DateRange"
-          }
-        }
-      },
-      "description": "A set of date ranges.",
-      "type": "object",
-      "id": "DateRanges"
-    },
-    "StringList": {
-      "id": "StringList",
-      "type": "object",
-      "properties": {
-        "values": {
-          "type": "array",
-          "description": "The string values.",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "description": "Represents a list of strings."
-    },
-    "Date": {
-      "properties": {
-        "day": {
-          "type": "integer",
-          "description": "Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.",
-          "format": "int32"
-        },
-        "month": {
-          "format": "int32",
-          "type": "integer",
-          "description": "Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day."
-        },
-        "year": {
-          "format": "int32",
-          "type": "integer",
-          "description": "Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year."
-        }
-      },
-      "id": "Date",
-      "description": "Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp",
-      "type": "object"
-    },
-    "QueryDomainStatsRequest": {
-      "properties": {
-        "aggregationGranularity": {
-          "type": "string",
-          "enum": [
-            "AGGREGATION_GRANULARITY_UNSPECIFIED",
-            "DAILY",
-            "OVERALL"
-          ],
-          "enumDescriptions": [
-            "Unspecified granularity. Defaults to DAILY.",
-            "Statistics are aggregated on a daily basis. Each DomainStats entry in the response will correspond to a single day.",
-            "Statistics are aggregated over the entire requested time period. Each DomainStats entry in the response will represent the total for the period."
-          ],
-          "description": "Optional. The granularity at which to aggregate the statistics. If unspecified, defaults to DAILY."
-        },
-        "parent": {
-          "type": "string",
-          "description": "Required. The parent resource name where the stats are queried. Format: domains/{domain}"
-        },
-        "pageSize": {
-          "format": "int32",
-          "description": "Optional. The maximum number of DomainStats resources to return in the response. The server may return fewer than this value. If unspecified, a default value of 10 will be used. The maximum value is 200.",
-          "type": "integer"
-        },
-        "timeQuery": {
-          "$ref": "TimeQuery",
-          "description": "Required. The time range or specific dates for which to retrieve the metrics."
-        },
-        "pageToken": {
-          "description": "Optional. The next_page_token value returned from a previous List request, if any. If the aggregation granularity is DAILY, the page token will be the encoded date + \"/\" + metric name. If the aggregation granularity is OVERALL, the page token will be the encoded metric name.",
-          "type": "string"
-        },
-        "metricDefinitions": {
-          "description": "Required. The specific metrics to query. You can define a custom name for each metric, which will be used in the response.",
-          "type": "array",
-          "items": {
-            "$ref": "MetricDefinition"
-          }
-        }
-      },
-      "description": "Request message for QueryDomainStats.",
-      "type": "object",
-      "id": "QueryDomainStatsRequest"
-    },
-    "MetricDefinition": {
-      "id": "MetricDefinition",
-      "description": "Defines a specific metric to query, including a user-defined name, the base metric type, and optional filters.",
-      "properties": {
-        "filter": {
-          "description": "Optional. Optional filters to apply to the metric.",
-          "type": "string"
-        },
-        "baseMetric": {
-          "description": "Required. The underlying metric to query.",
-          "$ref": "BaseMetric"
-        },
-        "name": {
-          "type": "string",
-          "description": "Required. The user-defined name for this metric. This name will be used as the key for this metric's value in the response."
-        }
-      },
-      "type": "object"
-    },
-    "DeliverabilityStatusVerdict": {
-      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Verdict of domain deliverability status.",
-      "properties": {
-        "reason": {
-          "enumDescriptions": [
-            "Unspecified.",
-            "Not enough outgoing email.",
-            "Many messages with delivery errors.",
-            "The sender does not meet the sender requirements.",
-            "The spam rate is above 0.1%.",
-            "Indicates users do not want to receive email messages.",
-            "Users do not take action on messages.",
-            "Users signal they want to receive email messages."
-          ],
-          "description": "Output only. The specific reason for the compliance verdict.",
-          "readOnly": true,
-          "type": "string",
-          "enum": [
-            "REASON_UNSPECIFIED",
-            "MESSAGE_VOLUME_LOW",
-            "SMTP_ERRORS_HIGH",
-            "SENDER_NOT_COMPLIANT",
-            "SPAM_RATE_HIGH",
-            "USER_FEEDBACK_NEGATIVE",
-            "USER_FEEDBACK_LOW",
-            "USER_FEEDBACK_POSITIVE"
-          ]
-        },
-        "state": {
-          "description": "Output only. The compliance state.",
-          "$ref": "ComplianceStatus",
-          "readOnly": true
-        }
-      },
-      "type": "object",
-      "id": "DeliverabilityStatusVerdict"
-    },
-    "VerifyDomainRequest": {
-      "id": "VerifyDomainRequest",
-      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Request message for VerifyDomain.",
-      "properties": {
-        "verificationMethod": {
-          "enumDescriptions": [
-            "Unspecified.",
-            "Generate a DNS TXT verification token.",
-            "Generate a DNS CNAME verification token."
-          ],
-          "type": "string",
-          "enum": [
-            "DOMAIN_VERIFICATION_METHOD_UNSPECIFIED",
-            "TXT",
-            "CNAME"
-          ],
-          "description": "Required. The verification method used. Must be specified, i.e. TXT or CNAME."
-        }
-      },
-      "type": "object"
-    },
-    "DomainStat": {
-      "id": "DomainStat",
-      "properties": {
-        "name": {
-          "readOnly": true,
-          "description": "Output only. The resource name of the DomainStat resource. Format: domains/{domain}/domainStats/{domain_stat} The `{domain_stat}` segment is an opaque, server-generated ID. We recommend using the `metric` field to identify queried metrics instead of parsing the name.",
-          "type": "string"
-        },
-        "date": {
-          "$ref": "Date",
-          "description": "Optional. The specific date for these stats, if granularity is DAILY. This field is populated if the QueryDomainStatsRequest specified a DAILY aggregation granularity."
-        },
-        "metric": {
-          "type": "string",
-          "description": "The user-defined name from MetricDefinition.name in the request, used to correlate this result with the requested metric."
-        },
-        "value": {
-          "$ref": "StatisticValue",
-          "description": "The value of the corresponding metric."
-        }
-      },
-      "description": "Email statistics for a domain for a specified time period or date.",
-      "type": "object"
-    },
-    "BatchQueryDomainStatsResponse": {
-      "description": "Response message for BatchQueryDomainStats.",
-      "id": "BatchQueryDomainStatsResponse",
-      "type": "object",
-      "properties": {
-        "results": {
-          "type": "array",
-          "items": {
-            "$ref": "BatchQueryDomainStatsResult"
-          },
-          "description": "A list of responses, one for each query in the BatchQueryDomainStatsRequest. The order of responses will correspond to the order of requests."
-        }
-      }
-    },
-    "BatchQueryDomainStatsRequest": {
-      "description": "Request message for BatchQueryDomainStats.",
-      "id": "BatchQueryDomainStatsRequest",
-      "type": "object",
-      "properties": {
-        "requests": {
-          "description": "Required. A list of individual query requests. Each request can be for a different domain. A maximum of 100 requests can be included in a single batch.",
-          "type": "array",
-          "items": {
-            "$ref": "QueryDomainStatsRequest"
-          }
-        }
       }
     },
     "OneClickUnsubscribeVerdict": {
+      "description": "Compliance verdict for whether a sender meets the one-click unsubscribe compliance requirement.",
       "type": "object",
       "id": "OneClickUnsubscribeVerdict",
-      "description": "Compliance verdict for whether a sender meets the one-click unsubscribe compliance requirement.",
       "properties": {
-        "status": {
-          "description": "The compliance status.",
-          "$ref": "ComplianceStatus"
-        },
         "reason": {
-          "enumDescriptions": [
-            "Unspecified.",
-            "Sender does not support one-click unsubscribe for the majority of their messages.",
-            "Sender does not support one-click unsubscribe for most messages that are manually reported as spam.",
-            "Sender does not support one-click unsubscribe for most promotional messages that are manually reported as spam. This classification of messages is a subset of those encompassed by `NO_UNSUB_SPAM_REPORTS`."
-          ],
-          "type": "string",
           "enum": [
             "REASON_UNSPECIFIED",
             "NO_UNSUB_GENERAL",
             "NO_UNSUB_SPAM_REPORTS",
             "NO_UNSUB_PROMO_SPAM_REPORTS"
           ],
-          "description": "The specific reason for the compliance verdict. Must be empty if the status is compliant."
+          "description": "The specific reason for the compliance verdict. Must be empty if the status is compliant.",
+          "type": "string",
+          "enumDescriptions": [
+            "Unspecified.",
+            "Sender does not support one-click unsubscribe for the majority of their messages.",
+            "Sender does not support one-click unsubscribe for most messages that are manually reported as spam.",
+            "Sender does not support one-click unsubscribe for most promotional messages that are manually reported as spam. This classification of messages is a subset of those encompassed by `NO_UNSUB_SPAM_REPORTS`."
+          ]
+        },
+        "status": {
+          "$ref": "ComplianceStatus",
+          "description": "The compliance status."
         }
       }
     },
-    "VerifyDomainResponse": {
-      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Response message for VerifyDomain.",
-      "properties": {},
+    "CreateDomainRequest": {
+      "id": "CreateDomainRequest",
       "type": "object",
-      "id": "VerifyDomainResponse"
-    },
-    "User": {
       "properties": {
-        "name": {
-          "type": "string",
-          "description": "Identifier. The resource name of the user. Format: users/{user} Note: {user} is the user's email address."
-        },
-        "user": {
-          "description": "The user's email address.",
+        "domainId": {
+          "description": "Required. The domain to add. e.g., \"example.com\"",
           "type": "string"
-        },
-        "accessGranter": {
-          "description": "Output only. The user that added the current user.",
-          "readOnly": true,
-          "type": "string"
-        },
-        "createTime": {
-          "format": "google-datetime",
-          "readOnly": true,
-          "type": "string",
-          "description": "Output only. The time the user was granted access."
-        },
-        "permission": {
-          "description": "The permission level that the user has for the specified domain.",
-          "type": "string",
-          "enum": [
-            "PERMISSION_UNSPECIFIED",
-            "READER",
-            "ADMIN",
-            "OWNER",
-            "NONE"
-          ],
-          "enumDescriptions": [
-            "Unspecified permission.",
-            "User has read access to the domain.",
-            "User has admin access to the domain.",
-            "User has owner access to the domain.",
-            "User has no access to the domain."
-          ]
         }
       },
+      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Request message for CreateDomain."
+    },
+    "TimeQuery": {
+      "id": "TimeQuery",
+      "properties": {
+        "dateList": {
+          "description": "A list of specific dates.",
+          "$ref": "DateList"
+        },
+        "dateRanges": {
+          "description": "A list of date ranges.",
+          "$ref": "DateRanges"
+        }
+      },
+      "type": "object",
+      "description": "The date ranges or specific dates for which you want to retrieve data."
+    },
+    "User": {
       "description": "[Developer Preview](https://developers.google.com/workspace/preview): Information about a user's access to a domain.",
-      "id": "User",
-      "type": "object"
-    },
-    "DateList": {
-      "type": "object",
-      "id": "DateList",
-      "description": "A set of specific dates.",
       "properties": {
-        "dates": {
-          "items": {
-            "$ref": "Date"
-          },
-          "type": "array",
-          "description": "Required. The list of specific dates for which to retrieve data."
-        }
-      }
-    },
-    "DateRange": {
-      "id": "DateRange",
-      "description": "A single date range defined by a start and end date.",
-      "type": "object",
-      "properties": {
-        "end": {
-          "$ref": "Date",
-          "description": "Required. The inclusive end date of the date range."
-        },
-        "start": {
-          "$ref": "Date",
-          "description": "Required. The inclusive start date of the date range."
-        }
-      }
-    },
-    "Domain": {
-      "id": "Domain",
-      "description": "Information about a domain registered by the user.",
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "Identifier. The resource name of the domain. Format: `domains/{domain_name}`, where domain_name is the fully qualified domain name (i.e., mymail.mydomain.com)."
-        },
         "createTime": {
-          "description": "Output only. Immutable. The timestamp at which the domain was added to the user's account.",
           "readOnly": true,
+          "description": "Output only. The time the user was granted access.",
           "type": "string",
           "format": "google-datetime"
         },
-        "verificationState": {
+        "accessGranter": {
           "readOnly": true,
-          "description": "Output only. Information about a user's verification history and properties for the domain.",
-          "enumDescriptions": [
-            "Unspecified.",
-            "The domain is unverified.",
-            "The domain is verified."
-          ],
           "type": "string",
-          "enum": [
-            "VERIFICATION_STATE_UNSPECIFIED",
-            "UNVERIFIED",
-            "VERIFIED"
-          ]
+          "description": "Output only. The user that added the current user."
         },
-        "lastVerifyTime": {
-          "format": "google-datetime",
-          "description": "The timestamp at which the domain was last verified by the user.",
+        "name": {
+          "description": "Identifier. The resource name of the user. Format: users/{user} Note: {user} is the user's email address.",
           "type": "string"
         },
         "permission": {
           "type": "string",
+          "enumDescriptions": [
+            "Unspecified permission.",
+            "User has read access to the domain.",
+            "User has admin access to the domain.",
+            "User has owner access to the domain.",
+            "User has no access to the domain."
+          ],
           "enum": [
             "PERMISSION_UNSPECIFIED",
             "READER",
@@ -901,47 +142,25 @@
             "OWNER",
             "NONE"
           ],
-          "readOnly": true,
-          "description": "Output only. User's permission of this domain.",
-          "enumDescriptions": [
-            "Unspecified permission.",
-            "User has read access to the domain.",
-            "User has admin access to the domain.",
-            "User has owner access to the domain.",
-            "User has no access to the domain."
-          ]
-        }
-      }
-    },
-    "Empty": {
-      "type": "object",
-      "id": "Empty",
-      "properties": {},
-      "description": "A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }"
-    },
-    "ListDomainsResponse": {
-      "id": "ListDomainsResponse",
-      "properties": {
-        "nextPageToken": {
-          "description": "Token to retrieve the next page of results, or empty if there are no more results in the list.",
-          "type": "string"
+          "description": "The permission level that the user has for the specified domain."
         },
-        "domains": {
-          "items": {
-            "$ref": "Domain"
-          },
-          "description": "The domains that have been registered by the user.",
-          "type": "array"
+        "user": {
+          "type": "string",
+          "description": "The user's email address."
         }
       },
-      "description": "Response message for ListDomains.",
+      "id": "User",
+      "type": "object"
+    },
+    "VerifyDomainResponse": {
+      "properties": {},
+      "id": "VerifyDomainResponse",
+      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Response message for VerifyDomain.",
       "type": "object"
     },
     "ComplianceRowData": {
-      "description": "Data for a single row of the compliance status table.",
       "properties": {
         "requirement": {
-          "description": "The compliance requirement.",
           "type": "string",
           "enum": [
             "COMPLIANCE_REQUIREMENT_UNSPECIFIED",
@@ -957,6 +176,7 @@
             "ONE_CLICK_UNSUBSCRIBE",
             "HONOR_UNSUBSCRIBE"
           ],
+          "description": "The compliance requirement.",
           "enumDescriptions": [
             "Unspecified.",
             "Whether the sender has properly configured SPF.",
@@ -973,204 +193,142 @@
           ]
         },
         "status": {
-          "description": "The compliance status for the requirement.",
-          "$ref": "ComplianceStatus"
+          "$ref": "ComplianceStatus",
+          "description": "The compliance status for the requirement."
         }
       },
+      "type": "object",
       "id": "ComplianceRowData",
-      "type": "object"
+      "description": "Data for a single row of the compliance status table."
     },
-    "QueryDomainStatsResponse": {
+    "VerifyDomainRequest": {
+      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Request message for VerifyDomain.",
       "properties": {
-        "domainStats": {
-          "items": {
-            "$ref": "DomainStat"
-          },
-          "description": "The list of domain statistics. Each DomainStat object contains the value for a metric requested in the QueryDomainStatsRequest.",
-          "type": "array"
-        },
-        "nextPageToken": {
-          "type": "string",
-          "description": "Token to retrieve the next page of results, or empty if there are no more results in the list."
-        }
-      },
-      "id": "QueryDomainStatsResponse",
-      "type": "object",
-      "description": "Response message for QueryDomainStats."
-    },
-    "ListUsersResponse": {
-      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Response message for ListUsers.",
-      "id": "ListUsersResponse",
-      "properties": {
-        "nextPageToken": {
-          "description": "Token to retrieve the next page of results, or empty if there are no more results in the list.",
-          "type": "string"
-        },
-        "users": {
-          "items": {
-            "$ref": "User"
-          },
-          "type": "array",
-          "description": "The users that have access to the domain."
-        }
-      },
-      "type": "object"
-    },
-    "DomainComplianceStatus": {
-      "id": "DomainComplianceStatus",
-      "properties": {
-        "subdomainComplianceData": {
-          "$ref": "DomainComplianceData",
-          "description": "Compliance data calculated specifically for the subdomain in `name`. This field is only populated if the domain in `name` is a subdomain that differs from its registrable domain (e.g., `sub.example.com`), and if compliance data is available for that specific subdomain."
-        },
-        "name": {
-          "description": "Identifier. The resource name of the domain's compliance status. Format: `domains/{domain_id}/complianceStatus`.",
-          "type": "string"
-        },
-        "complianceData": {
-          "description": "Compliance data for the registrable domain part of the domain in `name`. For example, if `name` is `domains/example.com/complianceStatus`, this field contains compliance data for `example.com`.",
-          "$ref": "DomainComplianceData"
-        }
-      },
-      "description": "Compliance status for a domain.",
-      "type": "object"
-    },
-    "BatchQueryDomainStatsResult": {
-      "id": "BatchQueryDomainStatsResult",
-      "type": "object",
-      "description": "Represents the result of a single QueryDomainStatsRequest within a batch.",
-      "properties": {
-        "response": {
-          "description": "The successful response for the individual query.",
-          "$ref": "QueryDomainStatsResponse"
-        },
-        "error": {
-          "$ref": "Status",
-          "description": "The error status if the individual query failed."
-        }
-      }
-    },
-    "CreateDomainRequest": {
-      "type": "object",
-      "properties": {
-        "domainId": {
-          "type": "string",
-          "description": "Required. The domain to add. e.g., \"example.com\""
-        }
-      },
-      "id": "CreateDomainRequest",
-      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Request message for CreateDomain."
-    },
-    "StatisticValue": {
-      "type": "object",
-      "description": "The actual value of a statistic.",
-      "id": "StatisticValue",
-      "properties": {
-        "floatValue": {
-          "description": "Float value.",
-          "type": "number",
-          "format": "float"
-        },
-        "stringList": {
-          "$ref": "StringList",
-          "description": "List of string values."
-        },
-        "stringValue": {
-          "type": "string",
-          "description": "String value."
-        },
-        "intValue": {
-          "format": "int64",
-          "type": "string",
-          "description": "Integer value."
-        },
-        "doubleValue": {
-          "type": "number",
-          "description": "Double value.",
-          "format": "double"
-        }
-      }
-    },
-    "TimeQuery": {
-      "properties": {
-        "dateRanges": {
-          "description": "A list of date ranges.",
-          "$ref": "DateRanges"
-        },
-        "dateList": {
-          "$ref": "DateList",
-          "description": "A list of specific dates."
-        }
-      },
-      "type": "object",
-      "description": "The date ranges or specific dates for which you want to retrieve data.",
-      "id": "TimeQuery"
-    },
-    "HonorUnsubscribeVerdict": {
-      "description": "Compliance verdict for whether a sender meets the unsubscribe honoring compliance requirement.",
-      "type": "object",
-      "id": "HonorUnsubscribeVerdict",
-      "properties": {
-        "reason": {
-          "description": "The specific reason for the compliance verdict. Must be empty if the status is compliant.",
+        "verificationMethod": {
+          "enum": [
+            "DOMAIN_VERIFICATION_METHOD_UNSPECIFIED",
+            "TXT",
+            "CNAME"
+          ],
           "enumDescriptions": [
             "Unspecified.",
-            "The sender does not honor unsubscribe requests.",
-            "The sender does not honor unsubscribe requests and consider to increase the number of relevant campaigns.",
-            "The sender does not honor unsubscribe requests and consider to reduce the number of relevant campaigns."
+            "Generate a DNS TXT verification token.",
+            "Generate a DNS CNAME verification token."
           ],
-          "type": "string",
-          "enum": [
-            "REASON_UNSPECIFIED",
-            "NOT_HONORING",
-            "NOT_HONORING_TOO_FEW_CAMPAIGNS",
-            "NOT_HONORING_TOO_MANY_CAMPAIGNS"
-          ]
+          "description": "Required. The verification method used. Must be specified, i.e. TXT or CNAME.",
+          "type": "string"
+        }
+      },
+      "id": "VerifyDomainRequest",
+      "type": "object"
+    },
+    "DomainStat": {
+      "id": "DomainStat",
+      "description": "Email statistics for a domain for a specified time period or date.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "description": "Optional. The specific date for these stats, if granularity is DAILY. This field is populated if the QueryDomainStatsRequest specified a DAILY aggregation granularity.",
+          "$ref": "Date"
         },
-        "status": {
-          "description": "The compliance status.",
-          "$ref": "ComplianceStatus"
+        "metric": {
+          "description": "The user-defined name from MetricDefinition.name in the request, used to correlate this result with the requested metric.",
+          "type": "string"
+        },
+        "value": {
+          "description": "The value of the corresponding metric.",
+          "$ref": "StatisticValue"
+        },
+        "name": {
+          "type": "string",
+          "readOnly": true,
+          "description": "Output only. The resource name of the DomainStat resource. Format: domains/{domain}/domainStats/{domain_stat} The `{domain_stat}` segment is an opaque, server-generated ID. We recommend using the `metric` field to identify queried metrics instead of parsing the name."
         }
       }
     },
-    "DomainComplianceData": {
-      "id": "DomainComplianceData",
-      "description": "Compliance data for a given domain.",
+    "Domain": {
+      "description": "Information about a domain registered by the user.",
+      "id": "Domain",
       "properties": {
-        "deliverabilityStatusVerdict": {
-          "description": "Output only. Deliverability status verdict.",
-          "$ref": "DeliverabilityStatusVerdict",
-          "readOnly": true
-        },
-        "domainId": {
-          "description": "Domain that this data is for.",
+        "permission": {
+          "description": "Output only. User's permission of this domain.",
+          "enumDescriptions": [
+            "Unspecified permission.",
+            "User has read access to the domain.",
+            "User has admin access to the domain.",
+            "User has owner access to the domain.",
+            "User has no access to the domain."
+          ],
+          "readOnly": true,
+          "enum": [
+            "PERMISSION_UNSPECIFIED",
+            "READER",
+            "ADMIN",
+            "OWNER",
+            "NONE"
+          ],
           "type": "string"
         },
-        "rowData": {
-          "description": "Data for each of the rows of the table. Each message contains all the data that backs a single row.",
-          "items": {
-            "$ref": "ComplianceRowData"
-          },
-          "type": "array"
+        "verificationState": {
+          "type": "string",
+          "description": "Output only. Information about a user's verification history and properties for the domain.",
+          "enumDescriptions": [
+            "Unspecified.",
+            "The domain is unverified.",
+            "The domain is verified."
+          ],
+          "readOnly": true,
+          "enum": [
+            "VERIFICATION_STATE_UNSPECIFIED",
+            "UNVERIFIED",
+            "VERIFIED"
+          ]
         },
-        "oneClickUnsubscribeVerdict": {
-          "description": "One-click unsubscribe compliance verdict.",
-          "$ref": "OneClickUnsubscribeVerdict"
+        "lastVerifyTime": {
+          "description": "The timestamp at which the domain was last verified by the user.",
+          "type": "string",
+          "format": "google-datetime"
         },
-        "honorUnsubscribeVerdict": {
-          "$ref": "HonorUnsubscribeVerdict",
-          "description": "Unsubscribe honoring compliance verdict."
+        "name": {
+          "type": "string",
+          "description": "Identifier. The resource name of the domain. Format: `domains/{domain_name}`, where domain_name is the fully qualified domain name (i.e., mymail.mydomain.com)."
+        },
+        "createTime": {
+          "description": "Output only. Immutable. The timestamp at which the domain was added to the user's account.",
+          "readOnly": true,
+          "type": "string",
+          "format": "google-datetime"
         }
       },
       "type": "object"
     },
-    "BaseMetric": {
+    "ComplianceStatus": {
       "type": "object",
-      "description": "Specifies the base metric to query, which can be a predefined standard metric or a user-defined custom metric (if supported in the future).",
-      "id": "BaseMetric",
+      "properties": {
+        "status": {
+          "enumDescriptions": [
+            "Unspecified.",
+            "The compliance requirement is met, and the sender is deemed compliant.",
+            "The compliance requirement is unmet, and the sender needs to do work to achieve compliance."
+          ],
+          "description": "Output only. The compliance status.",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "COMPLIANT",
+            "NEEDS_WORK"
+          ],
+          "type": "string",
+          "readOnly": true
+        }
+      },
+      "description": "The status of a sender compliance requirement.",
+      "id": "ComplianceStatus"
+    },
+    "BaseMetric": {
       "properties": {
         "standardMetric": {
           "type": "string",
+          "description": "A predefined standard metric.",
           "enumDescriptions": [
             "Unspecified standard metric. This value should not be used directly.",
             "Predefined metric for Feedback Loop (FBL) id. The `filter` field supports selecting the aggregation key type. Supported format: `aggregation_key_type` = \"\". Supported values: * `FROM_HEADER`: (Default) The metric includes messages with From: header domain matching the requested domain. * `ALL_DKIM`: The metric includes messages with one of the signed DKIM domains matching the requested domain.",
@@ -1192,60 +350,895 @@
             "TLS_ENCRYPTION_RATE",
             "DELIVERY_ERROR_COUNT",
             "DELIVERY_ERROR_RATE"
+          ]
+        }
+      },
+      "description": "Specifies the base metric to query, which can be a predefined standard metric or a user-defined custom metric (if supported in the future).",
+      "id": "BaseMetric",
+      "type": "object"
+    },
+    "DateRange": {
+      "type": "object",
+      "description": "A single date range defined by a start and end date.",
+      "id": "DateRange",
+      "properties": {
+        "end": {
+          "description": "Required. The inclusive end date of the date range.",
+          "$ref": "Date"
+        },
+        "start": {
+          "$ref": "Date",
+          "description": "Required. The inclusive start date of the date range."
+        }
+      }
+    },
+    "CreateUserRequest": {
+      "type": "object",
+      "properties": {
+        "permission": {
+          "enum": [
+            "PERMISSION_UNSPECIFIED",
+            "READER",
+            "ADMIN",
+            "OWNER",
+            "NONE"
           ],
-          "description": "A predefined standard metric."
+          "enumDescriptions": [
+            "Unspecified permission.",
+            "User has read access to the domain.",
+            "User has admin access to the domain.",
+            "User has owner access to the domain.",
+            "User has no access to the domain."
+          ],
+          "type": "string",
+          "description": "Optional. Specifies the permission level to give the user for the specified domain. If not specified, the default value for this field is READER."
+        },
+        "userId": {
+          "description": "Required. The user to create.",
+          "type": "string"
+        }
+      },
+      "id": "CreateUserRequest",
+      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Request message for CreateUser."
+    },
+    "Empty": {
+      "properties": {},
+      "id": "Empty",
+      "description": "A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }",
+      "type": "object"
+    },
+    "QueryDomainStatsRequest": {
+      "id": "QueryDomainStatsRequest",
+      "description": "Request message for QueryDomainStats.",
+      "properties": {
+        "pageToken": {
+          "type": "string",
+          "description": "Optional. The next_page_token value returned from a previous List request, if any. If the aggregation granularity is DAILY, the page token will be the encoded date + \"/\" + metric name. If the aggregation granularity is OVERALL, the page token will be the encoded metric name."
+        },
+        "metricDefinitions": {
+          "type": "array",
+          "items": {
+            "$ref": "MetricDefinition"
+          },
+          "description": "Required. The specific metrics to query. You can define a custom name for each metric, which will be used in the response."
+        },
+        "pageSize": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Optional. The maximum number of DomainStats resources to return in the response. The server may return fewer than this value. If unspecified, a default value of 10 will be used. The maximum value is 200."
+        },
+        "parent": {
+          "description": "Required. The parent resource name where the stats are queried. Format: domains/{domain}",
+          "type": "string"
+        },
+        "timeQuery": {
+          "description": "Required. The time range or specific dates for which to retrieve the metrics.",
+          "$ref": "TimeQuery"
+        },
+        "aggregationGranularity": {
+          "enum": [
+            "AGGREGATION_GRANULARITY_UNSPECIFIED",
+            "DAILY",
+            "OVERALL"
+          ],
+          "enumDescriptions": [
+            "Unspecified granularity. Defaults to DAILY.",
+            "Statistics are aggregated on a daily basis. Each DomainStats entry in the response will correspond to a single day.",
+            "Statistics are aggregated over the entire requested time period. Each DomainStats entry in the response will represent the total for the period."
+          ],
+          "type": "string",
+          "description": "Optional. The granularity at which to aggregate the statistics. If unspecified, defaults to DAILY."
+        }
+      },
+      "type": "object"
+    },
+    "MetricDefinition": {
+      "id": "MetricDefinition",
+      "description": "Defines a specific metric to query, including a user-defined name, the base metric type, and optional filters.",
+      "properties": {
+        "filter": {
+          "type": "string",
+          "description": "Optional. Optional filters to apply to the metric."
+        },
+        "baseMetric": {
+          "description": "Required. The underlying metric to query.",
+          "$ref": "BaseMetric"
+        },
+        "name": {
+          "description": "Required. The user-defined name for this metric. This name will be used as the key for this metric's value in the response.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "StatisticValue": {
+      "id": "StatisticValue",
+      "description": "The actual value of a statistic.",
+      "type": "object",
+      "properties": {
+        "doubleValue": {
+          "type": "number",
+          "format": "double",
+          "description": "Double value."
+        },
+        "stringValue": {
+          "type": "string",
+          "description": "String value."
+        },
+        "intValue": {
+          "type": "string",
+          "format": "int64",
+          "description": "Integer value."
+        },
+        "floatValue": {
+          "type": "number",
+          "format": "float",
+          "description": "Float value."
+        },
+        "stringList": {
+          "description": "List of string values.",
+          "$ref": "StringList"
+        }
+      }
+    },
+    "HonorUnsubscribeVerdict": {
+      "properties": {
+        "status": {
+          "description": "The compliance status.",
+          "$ref": "ComplianceStatus"
+        },
+        "reason": {
+          "description": "The specific reason for the compliance verdict. Must be empty if the status is compliant.",
+          "type": "string",
+          "enumDescriptions": [
+            "Unspecified.",
+            "The sender does not honor unsubscribe requests.",
+            "The sender does not honor unsubscribe requests and consider to increase the number of relevant campaigns.",
+            "The sender does not honor unsubscribe requests and consider to reduce the number of relevant campaigns."
+          ],
+          "enum": [
+            "REASON_UNSPECIFIED",
+            "NOT_HONORING",
+            "NOT_HONORING_TOO_FEW_CAMPAIGNS",
+            "NOT_HONORING_TOO_MANY_CAMPAIGNS"
+          ]
+        }
+      },
+      "type": "object",
+      "id": "HonorUnsubscribeVerdict",
+      "description": "Compliance verdict for whether a sender meets the unsubscribe honoring compliance requirement."
+    },
+    "Status": {
+      "properties": {
+        "details": {
+          "items": {
+            "additionalProperties": {
+              "type": "any",
+              "description": "Properties of the object. Contains field @type with type URL."
+            },
+            "type": "object"
+          },
+          "type": "array",
+          "description": "A list of messages that carry the error details. There is a common set of message types for APIs to use."
+        },
+        "code": {
+          "type": "integer",
+          "description": "The status code, which should be an enum value of google.rpc.Code.",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string",
+          "description": "A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client."
+        }
+      },
+      "type": "object",
+      "id": "Status",
+      "description": "The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors)."
+    },
+    "BatchQueryDomainStatsRequest": {
+      "type": "object",
+      "description": "Request message for BatchQueryDomainStats.",
+      "id": "BatchQueryDomainStatsRequest",
+      "properties": {
+        "requests": {
+          "items": {
+            "$ref": "QueryDomainStatsRequest"
+          },
+          "type": "array",
+          "description": "Required. A list of individual query requests. Each request can be for a different domain. A maximum of 100 requests can be included in a single batch."
+        }
+      }
+    },
+    "DateRanges": {
+      "properties": {
+        "dateRanges": {
+          "description": "Required. The list of date ranges for which to retrieve data.",
+          "items": {
+            "$ref": "DateRange"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "id": "DateRanges",
+      "description": "A set of date ranges."
+    },
+    "StringList": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "description": "The string values.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "id": "StringList",
+      "description": "Represents a list of strings."
+    },
+    "Date": {
+      "properties": {
+        "month": {
+          "format": "int32",
+          "description": "Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.",
+          "type": "integer"
+        },
+        "year": {
+          "type": "integer",
+          "description": "Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.",
+          "format": "int32"
+        },
+        "day": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant."
+        }
+      },
+      "description": "Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp",
+      "id": "Date",
+      "type": "object"
+    },
+    "DomainComplianceStatus": {
+      "description": "Compliance status for a domain.",
+      "type": "object",
+      "properties": {
+        "subdomainComplianceData": {
+          "$ref": "DomainComplianceData",
+          "description": "Compliance data calculated specifically for the subdomain in `name`. This field is only populated if the domain in `name` is a subdomain that differs from its registrable domain (e.g., `sub.example.com`), and if compliance data is available for that specific subdomain."
+        },
+        "name": {
+          "type": "string",
+          "description": "Identifier. The resource name of the domain's compliance status. Format: `domains/{domain_id}/complianceStatus`."
+        },
+        "complianceData": {
+          "description": "Compliance data for the registrable domain part of the domain in `name`. For example, if `name` is `domains/example.com/complianceStatus`, this field contains compliance data for `example.com`.",
+          "$ref": "DomainComplianceData"
+        }
+      },
+      "id": "DomainComplianceStatus"
+    },
+    "DateList": {
+      "id": "DateList",
+      "type": "object",
+      "properties": {
+        "dates": {
+          "items": {
+            "$ref": "Date"
+          },
+          "description": "Required. The list of specific dates for which to retrieve data.",
+          "type": "array"
+        }
+      },
+      "description": "A set of specific dates."
+    },
+    "DeliverabilityStatusVerdict": {
+      "id": "DeliverabilityStatusVerdict",
+      "type": "object",
+      "properties": {
+        "reason": {
+          "readOnly": true,
+          "enumDescriptions": [
+            "Unspecified.",
+            "Not enough outgoing email.",
+            "Many messages with delivery errors.",
+            "The sender does not meet the sender requirements.",
+            "The spam rate is above 0.1%.",
+            "Indicates users do not want to receive email messages.",
+            "Users do not take action on messages.",
+            "Users signal they want to receive email messages."
+          ],
+          "enum": [
+            "REASON_UNSPECIFIED",
+            "MESSAGE_VOLUME_LOW",
+            "SMTP_ERRORS_HIGH",
+            "SENDER_NOT_COMPLIANT",
+            "SPAM_RATE_HIGH",
+            "USER_FEEDBACK_NEGATIVE",
+            "USER_FEEDBACK_LOW",
+            "USER_FEEDBACK_POSITIVE"
+          ],
+          "description": "Output only. The specific reason for the compliance verdict.",
+          "type": "string"
+        },
+        "state": {
+          "description": "Output only. The compliance state.",
+          "$ref": "ComplianceStatus",
+          "readOnly": true
+        }
+      },
+      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Verdict of domain deliverability status."
+    },
+    "ListDomainsResponse": {
+      "description": "Response message for ListDomains.",
+      "properties": {
+        "domains": {
+          "type": "array",
+          "items": {
+            "$ref": "Domain"
+          },
+          "description": "The domains that have been registered by the user."
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token to retrieve the next page of results, or empty if there are no more results in the list."
+        }
+      },
+      "id": "ListDomainsResponse",
+      "type": "object"
+    },
+    "DomainComplianceData": {
+      "id": "DomainComplianceData",
+      "properties": {
+        "honorUnsubscribeVerdict": {
+          "description": "Unsubscribe honoring compliance verdict.",
+          "$ref": "HonorUnsubscribeVerdict"
+        },
+        "domainId": {
+          "description": "Domain that this data is for.",
+          "type": "string"
+        },
+        "rowData": {
+          "type": "array",
+          "description": "Data for each of the rows of the table. Each message contains all the data that backs a single row.",
+          "items": {
+            "$ref": "ComplianceRowData"
+          }
+        },
+        "deliverabilityStatusVerdict": {
+          "$ref": "DeliverabilityStatusVerdict",
+          "readOnly": true,
+          "description": "Output only. Deliverability status verdict."
+        },
+        "oneClickUnsubscribeVerdict": {
+          "$ref": "OneClickUnsubscribeVerdict",
+          "description": "One-click unsubscribe compliance verdict."
+        }
+      },
+      "description": "Compliance data for a given domain.",
+      "type": "object"
+    },
+    "ListUsersResponse": {
+      "id": "ListUsersResponse",
+      "properties": {
+        "nextPageToken": {
+          "description": "Token to retrieve the next page of results, or empty if there are no more results in the list.",
+          "type": "string"
+        },
+        "users": {
+          "type": "array",
+          "description": "The users that have access to the domain.",
+          "items": {
+            "$ref": "User"
+          }
+        }
+      },
+      "description": "[Developer Preview](https://developers.google.com/workspace/preview): Response message for ListUsers.",
+      "type": "object"
+    },
+    "QueryDomainStatsResponse": {
+      "description": "Response message for QueryDomainStats.",
+      "type": "object",
+      "properties": {
+        "domainStats": {
+          "type": "array",
+          "description": "The list of domain statistics. Each DomainStat object contains the value for a metric requested in the QueryDomainStatsRequest.",
+          "items": {
+            "$ref": "DomainStat"
+          }
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token to retrieve the next page of results, or empty if there are no more results in the list."
+        }
+      },
+      "id": "QueryDomainStatsResponse"
+    },
+    "BatchQueryDomainStatsResult": {
+      "id": "BatchQueryDomainStatsResult",
+      "properties": {
+        "response": {
+          "description": "The successful response for the individual query.",
+          "$ref": "QueryDomainStatsResponse"
+        },
+        "error": {
+          "description": "The error status if the individual query failed.",
+          "$ref": "Status"
+        }
+      },
+      "type": "object",
+      "description": "Represents the result of a single QueryDomainStatsRequest within a batch."
+    }
+  },
+  "basePath": "",
+  "resources": {
+    "domainStats": {
+      "methods": {
+        "batchQuery": {
+          "scopes": [
+            "https://www.googleapis.com/auth/postmaster",
+            "https://www.googleapis.com/auth/postmaster.traffic.readonly"
+          ],
+          "response": {
+            "$ref": "BatchQueryDomainStatsResponse"
+          },
+          "path": "v2/domainStats:batchQuery",
+          "parameters": {},
+          "id": "gmailpostmastertools.domainStats.batchQuery",
+          "request": {
+            "$ref": "BatchQueryDomainStatsRequest"
+          },
+          "parameterOrder": [],
+          "flatPath": "v2/domainStats:batchQuery",
+          "description": "Executes a batch of QueryDomainStats requests for multiple domains. Returns PERMISSION_DENIED if you don't have permission to access DomainStats for any of the requested domains.",
+          "httpMethod": "POST"
+        }
+      }
+    },
+    "domains": {
+      "methods": {
+        "getComplianceStatus": {
+          "scopes": [
+            "https://www.googleapis.com/auth/postmaster",
+            "https://www.googleapis.com/auth/postmaster.traffic.readonly"
+          ],
+          "id": "gmailpostmastertools.domains.getComplianceStatus",
+          "parameters": {
+            "name": {
+              "required": true,
+              "pattern": "^domains/[^/]+/complianceStatus$",
+              "description": "Required. The resource name of the domain's compliance status to retrieve. Format: `domains/{domain_id}/complianceStatus`.",
+              "location": "path",
+              "type": "string"
+            }
+          },
+          "flatPath": "v2/domains/{domainsId}/complianceStatus",
+          "description": "Retrieves the compliance status for a given domain. Returns PERMISSION_DENIED if you don't have permission to access compliance status for the domain.",
+          "path": "v2/{+name}",
+          "httpMethod": "GET",
+          "response": {
+            "$ref": "DomainComplianceStatus"
+          },
+          "parameterOrder": [
+            "name"
+          ]
+        },
+        "get": {
+          "response": {
+            "$ref": "Domain"
+          },
+          "httpMethod": "GET",
+          "scopes": [
+            "https://www.googleapis.com/auth/postmaster",
+            "https://www.googleapis.com/auth/postmaster.domain"
+          ],
+          "path": "v2/{+name}",
+          "parameterOrder": [
+            "name"
+          ],
+          "flatPath": "v2/domains/{domainsId}",
+          "parameters": {
+            "name": {
+              "pattern": "^domains/[^/]+$",
+              "location": "path",
+              "type": "string",
+              "description": "Required. The resource name of the domain. Format: `domains/{domain_name}`, where domain_name is the fully qualified domain name (i.e., mymail.mydomain.com).",
+              "required": true
+            }
+          },
+          "description": "Retrieves detailed information about a domain registered by you. Returns NOT_FOUND if the domain is not registered by you. Domain represents the metadata of a domain that has been registered within the system and linked to a user.",
+          "id": "gmailpostmastertools.domains.get"
+        },
+        "getVerificationToken": {
+          "parameterOrder": [
+            "name"
+          ],
+          "id": "gmailpostmastertools.domains.getVerificationToken",
+          "response": {
+            "$ref": "DomainVerificationToken"
+          },
+          "parameters": {
+            "name": {
+              "description": "Required. The resource name of the verification token to retrieve. Format: `domains/{domain}/verificationToken`",
+              "type": "string",
+              "location": "path",
+              "pattern": "^domains/[^/]+/verificationToken$",
+              "required": true
+            },
+            "verificationMethod": {
+              "description": "Required. The verification method used. Must be specified, i.e. TXT or CNAME.",
+              "type": "string",
+              "location": "query",
+              "enumDescriptions": [
+                "Unspecified.",
+                "Generate a DNS TXT verification token.",
+                "Generate a DNS CNAME verification token."
+              ],
+              "enum": [
+                "DOMAIN_VERIFICATION_METHOD_UNSPECIFIED",
+                "TXT",
+                "CNAME"
+              ]
+            }
+          },
+          "path": "v2/{+name}",
+          "description": "[Developer Preview](https://developers.google.com/workspace/preview): Gets a verification token used for verifying a user's ownership over a domain.",
+          "httpMethod": "GET",
+          "scopes": [
+            "https://www.googleapis.com/auth/postmaster",
+            "https://www.googleapis.com/auth/postmaster.domain"
+          ],
+          "flatPath": "v2/domains/{domainsId}/verificationToken"
+        },
+        "create": {
+          "response": {
+            "$ref": "Domain"
+          },
+          "parameters": {},
+          "scopes": [
+            "https://www.googleapis.com/auth/postmaster",
+            "https://www.googleapis.com/auth/postmaster.domain"
+          ],
+          "id": "gmailpostmastertools.domains.create",
+          "httpMethod": "POST",
+          "flatPath": "v2/domains",
+          "request": {
+            "$ref": "CreateDomainRequest"
+          },
+          "description": "[Developer Preview](https://developers.google.com/workspace/preview): Adds a domain to the user's account. Returns INVALID_ARGUMENT if a domain is not provided. Returns ALREADY_EXISTS if the domain is already registered by the user.",
+          "parameterOrder": [],
+          "path": "v2/domains"
+        },
+        "delete": {
+          "flatPath": "v2/domains/{domainsId}",
+          "description": "[Developer Preview](https://developers.google.com/workspace/preview): Deletes a domain from the user's account. Returns NOT_FOUND if the domain is not registered by the user.",
+          "id": "gmailpostmastertools.domains.delete",
+          "parameters": {
+            "name": {
+              "description": "Required. The domain to delete.",
+              "required": true,
+              "pattern": "^domains/[^/]+$",
+              "location": "path",
+              "type": "string"
+            }
+          },
+          "response": {
+            "$ref": "Empty"
+          },
+          "parameterOrder": [
+            "name"
+          ],
+          "path": "v2/{+name}",
+          "httpMethod": "DELETE",
+          "scopes": [
+            "https://www.googleapis.com/auth/postmaster",
+            "https://www.googleapis.com/auth/postmaster.domain"
+          ]
+        },
+        "verify": {
+          "httpMethod": "POST",
+          "flatPath": "v2/domains/{domainsId}:verify",
+          "id": "gmailpostmastertools.domains.verify",
+          "scopes": [
+            "https://www.googleapis.com/auth/postmaster",
+            "https://www.googleapis.com/auth/postmaster.domain"
+          ],
+          "response": {
+            "$ref": "VerifyDomainResponse"
+          },
+          "description": "[Developer Preview](https://developers.google.com/workspace/preview): Verifies a user's ownership of a domain at the DNS level. Note that this is distinct from checking if the user has OWNER status within IRDB.",
+          "parameters": {
+            "name": {
+              "location": "path",
+              "pattern": "^domains/[^/]+$",
+              "description": "Required. The domain to verify.",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "request": {
+            "$ref": "VerifyDomainRequest"
+          },
+          "path": "v2/{+name}:verify",
+          "parameterOrder": [
+            "name"
+          ]
+        },
+        "list": {
+          "parameters": {
+            "pageSize": {
+              "location": "query",
+              "type": "integer",
+              "format": "int32",
+              "description": "Optional. Requested page size. Server may return fewer domains than requested. If unspecified, the default value for this field is 10. The maximum value for this field is 200."
+            },
+            "pageToken": {
+              "description": "Optional. The next_page_token value returned from a previous List request, if any.",
+              "location": "query",
+              "type": "string"
+            }
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/postmaster",
+            "https://www.googleapis.com/auth/postmaster.domain"
+          ],
+          "flatPath": "v2/domains",
+          "description": "Retrieves a list of all domains registered by you, along with their corresponding metadata. The order of domains in the response is unspecified and non-deterministic. Newly registered domains will not necessarily be added to the end of this list.",
+          "id": "gmailpostmastertools.domains.list",
+          "path": "v2/domains",
+          "httpMethod": "GET",
+          "response": {
+            "$ref": "ListDomainsResponse"
+          },
+          "parameterOrder": []
+        }
+      },
+      "resources": {
+        "users": {
+          "methods": {
+            "get": {
+              "flatPath": "v2/domains/{domainsId}/users/{usersId}",
+              "parameters": {
+                "name": {
+                  "required": true,
+                  "pattern": "^domains/[^/]+/users/[^/]+$",
+                  "description": "Required. The resource name of the user to retrieve. Format: `domains/{domain}/users/{user}`",
+                  "location": "path",
+                  "type": "string"
+                }
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/postmaster",
+                "https://www.googleapis.com/auth/postmaster.user"
+              ],
+              "description": "[Developer Preview](https://developers.google.com/workspace/preview): Retrieves detailed information about a user that has access to a domain. Returns NOT_FOUND if the user does not exist.",
+              "response": {
+                "$ref": "User"
+              },
+              "path": "v2/{+name}",
+              "id": "gmailpostmastertools.domains.users.get",
+              "parameterOrder": [
+                "name"
+              ],
+              "httpMethod": "GET"
+            },
+            "list": {
+              "scopes": [
+                "https://www.googleapis.com/auth/postmaster",
+                "https://www.googleapis.com/auth/postmaster.user"
+              ],
+              "response": {
+                "$ref": "ListUsersResponse"
+              },
+              "httpMethod": "GET",
+              "description": "[Developer Preview](https://developers.google.com/workspace/preview): Lists the users that have access to a domain.",
+              "id": "gmailpostmastertools.domains.users.list",
+              "parameters": {
+                "parent": {
+                  "location": "path",
+                  "description": "Required. The parent resource name for which to list users. Format: `domains/{domain}`",
+                  "type": "string",
+                  "pattern": "^domains/[^/]+$",
+                  "required": true
+                },
+                "pageToken": {
+                  "description": "Optional. The next_page_token value returned from a previous List request, if any.",
+                  "type": "string",
+                  "location": "query"
+                },
+                "pageSize": {
+                  "description": "Optional. Requested page size. Server may return fewer users than requested. If unspecified, the default value for this field is 10. The maximum value for this field is 200.",
+                  "type": "integer",
+                  "location": "query",
+                  "format": "int32"
+                }
+              },
+              "flatPath": "v2/domains/{domainsId}/users",
+              "parameterOrder": [
+                "parent"
+              ],
+              "path": "v2/{+parent}/users"
+            },
+            "patch": {
+              "id": "gmailpostmastertools.domains.users.patch",
+              "request": {
+                "$ref": "User"
+              },
+              "parameterOrder": [
+                "name"
+              ],
+              "httpMethod": "PATCH",
+              "response": {
+                "$ref": "User"
+              },
+              "description": "[Developer Preview](https://developers.google.com/workspace/preview): Updates a user for a domain. Only Owners and Admins can execute this RPC, only a user's domain permission will be allowed to be updated. Returns NOT_FOUND if the user does not exist. Returns INVALID_ARGUMENT if a permission is not provided or is PERMISSION_UNSPECIFIED, NONE, or OWNER.",
+              "path": "v2/{+name}",
+              "parameters": {
+                "name": {
+                  "description": "Identifier. The resource name of the user. Format: users/{user} Note: {user} is the user's email address.",
+                  "location": "path",
+                  "type": "string",
+                  "required": true,
+                  "pattern": "^domains/[^/]+/users/[^/]+$"
+                },
+                "updateMask": {
+                  "type": "string",
+                  "location": "query",
+                  "format": "google-fieldmask",
+                  "description": "The list of fields to update."
+                }
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/postmaster",
+                "https://www.googleapis.com/auth/postmaster.user"
+              ],
+              "flatPath": "v2/domains/{domainsId}/users/{usersId}"
+            },
+            "create": {
+              "response": {
+                "$ref": "User"
+              },
+              "request": {
+                "$ref": "CreateUserRequest"
+              },
+              "parameterOrder": [
+                "parent"
+              ],
+              "description": "[Developer Preview](https://developers.google.com/workspace/preview): Creates a user, who has access to a domain. Returns INVALID_ARGUMENT if a user is not provided.",
+              "httpMethod": "POST",
+              "flatPath": "v2/domains/{domainsId}/users",
+              "id": "gmailpostmastertools.domains.users.create",
+              "path": "v2/{+parent}/users",
+              "scopes": [
+                "https://www.googleapis.com/auth/postmaster",
+                "https://www.googleapis.com/auth/postmaster.user"
+              ],
+              "parameters": {
+                "parent": {
+                  "type": "string",
+                  "location": "path",
+                  "pattern": "^domains/[^/]+$",
+                  "description": "Required. The parent resource where this user will be created. Format: domains/{domain}",
+                  "required": true
+                }
+              }
+            },
+            "delete": {
+              "description": "[Developer Preview](https://developers.google.com/workspace/preview): Deletes a user from a domain. Returns NOT_FOUND if the user does not exist.",
+              "flatPath": "v2/domains/{domainsId}/users/{usersId}",
+              "id": "gmailpostmastertools.domains.users.delete",
+              "httpMethod": "DELETE",
+              "path": "v2/{+name}",
+              "response": {
+                "$ref": "Empty"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/postmaster",
+                "https://www.googleapis.com/auth/postmaster.user"
+              ],
+              "parameterOrder": [
+                "name"
+              ],
+              "parameters": {
+                "name": {
+                  "description": "Required. The resource name of the user to delete. Format: domains/{domain}/users/{user}",
+                  "type": "string",
+                  "pattern": "^domains/[^/]+/users/[^/]+$",
+                  "required": true,
+                  "location": "path"
+                }
+              }
+            }
+          }
+        },
+        "domainStats": {
+          "methods": {
+            "query": {
+              "parameterOrder": [
+                "parent"
+              ],
+              "httpMethod": "POST",
+              "description": "Retrieves a list of domain statistics for a given domain and time period. Returns statistics only for dates where data is available. Returns PERMISSION_DENIED if you don't have permission to access DomainStats for the domain.",
+              "response": {
+                "$ref": "QueryDomainStatsResponse"
+              },
+              "request": {
+                "$ref": "QueryDomainStatsRequest"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/postmaster",
+                "https://www.googleapis.com/auth/postmaster.traffic.readonly"
+              ],
+              "path": "v2/{+parent}/domainStats:query",
+              "id": "gmailpostmastertools.domains.domainStats.query",
+              "flatPath": "v2/domains/{domainsId}/domainStats:query",
+              "parameters": {
+                "parent": {
+                  "pattern": "^domains/[^/]+$",
+                  "type": "string",
+                  "location": "path",
+                  "description": "Required. The parent resource name where the stats are queried. Format: domains/{domain}",
+                  "required": true
+                }
+              }
+            }
+          }
         }
       }
     }
   },
   "version_module": true,
-  "servicePath": "",
-  "version": "v2",
-  "basePath": "",
-  "revision": "20261119",
-  "documentationLink": "https://developers.google.com/workspace/gmail/postmaster",
+  "mtlsRootUrl": "https://gmailpostmastertools.mtls.googleapis.com/",
   "description": "The Postmaster Tools API is a RESTful API that provides programmatic access to email traffic metrics (like spam reports, delivery errors etc) otherwise available through the Gmail Postmaster Tools UI currently.",
-  "kind": "discovery#restDescription",
-  "ownerName": "Google",
   "id": "gmailpostmastertools:v2",
-  "name": "gmailpostmastertools",
-  "auth": {
-    "oauth2": {
-      "scopes": {
-        "https://www.googleapis.com/auth/postmaster.domain": {
-          "description": "View and manage the domains you have registered with Postmaster Tools"
-        },
-        "https://www.googleapis.com/auth/postmaster.user": {
-          "description": "View and manage users for the domains you have registered with Postmaster Tools"
-        },
-        "https://www.googleapis.com/auth/postmaster": {
-          "description": "Get email traffic metrics, manage domains, and manage domain users for the domains you have registered with Postmaster Tools"
-        },
-        "https://www.googleapis.com/auth/postmaster.traffic.readonly": {
-          "description": "Get email traffic metrics for the domains you have registered with Postmaster Tools"
-        }
-      }
-    }
-  },
-  "batchPath": "batch",
-  "title": "Gmail Postmaster Tools API",
-  "canonicalName": "Postmaster Tools",
-  "icons": {
-    "x16": "http://www.google.com/images/icons/product/search-16.gif",
-    "x32": "http://www.google.com/images/icons/product/search-32.gif"
-  },
-  "ownerDomain": "google.com",
-  "fullyEncodeReservedExpansion": true,
-  "rootUrl": "https://gmailpostmastertools.googleapis.com/",
+  "revision": "20261119",
   "parameters": {
-    "quotaUser": {
-      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters.",
+    "upload_protocol": {
       "type": "string",
+      "description": "Upload protocol for media (e.g. \"raw\", \"multipart\").",
       "location": "query"
     },
-    "access_token": {
-      "description": "OAuth access token.",
+    "oauth_token": {
+      "description": "OAuth 2.0 token for the current user.",
+      "location": "query",
+      "type": "string"
+    },
+    "callback": {
       "type": "string",
+      "location": "query",
+      "description": "JSONP"
+    },
+    "$.xgafv": {
+      "enum": [
+        "1",
+        "2"
+      ],
+      "type": "string",
+      "description": "V1 error format.",
+      "enumDescriptions": [
+        "v1 error format",
+        "v2 error format"
+      ],
       "location": "query"
     },
     "key": {
@@ -1253,65 +1246,72 @@
       "location": "query",
       "type": "string"
     },
-    "fields": {
-      "description": "Selector specifying which fields to include in a partial response.",
-      "location": "query",
-      "type": "string"
-    },
-    "uploadType": {
+    "quotaUser": {
       "type": "string",
-      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\").",
-      "location": "query"
-    },
-    "$.xgafv": {
-      "enumDescriptions": [
-        "v1 error format",
-        "v2 error format"
-      ],
       "location": "query",
-      "type": "string",
-      "enum": [
-        "1",
-        "2"
-      ],
-      "description": "V1 error format."
-    },
-    "upload_protocol": {
-      "location": "query",
-      "description": "Upload protocol for media (e.g. \"raw\", \"multipart\").",
-      "type": "string"
-    },
-    "callback": {
-      "location": "query",
-      "description": "JSONP",
-      "type": "string"
+      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters."
     },
     "alt": {
-      "type": "string",
-      "description": "Data format for response.",
-      "enum": [
-        "json",
-        "media",
-        "proto"
-      ],
-      "default": "json",
       "enumDescriptions": [
         "Responses with Content-Type of application/json",
         "Media download with context-dependent Content-Type",
         "Responses with Content-Type of application/x-protobuf"
       ],
-      "location": "query"
-    },
-    "oauth_token": {
       "location": "query",
       "type": "string",
-      "description": "OAuth 2.0 token for the current user."
+      "default": "json",
+      "description": "Data format for response.",
+      "enum": [
+        "json",
+        "media",
+        "proto"
+      ]
+    },
+    "access_token": {
+      "type": "string",
+      "description": "OAuth access token.",
+      "location": "query"
     },
     "prettyPrint": {
       "default": "true",
       "type": "boolean",
-      "description": "Returns response with indentations and line breaks.",
-      "location": "query"
+      "location": "query",
+      "description": "Returns response with indentations and line breaks."
+    },
+    "uploadType": {
+      "type": "string",
+      "location": "query",
+      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\")."
+    },
+    "fields": {
+      "description": "Selector specifying which fields to include in a partial response.",
+      "location": "query",
+      "type": "string"
     }
-  }
+  },
+  "auth": {
+    "oauth2": {
+      "scopes": {
+        "https://www.googleapis.com/auth/postmaster": {
+          "description": "Get email traffic metrics, manage domains, and manage domain users for the domains you have registered with Postmaster Tools"
+        },
+        "https://www.googleapis.com/auth/postmaster.traffic.readonly": {
+          "description": "Get email traffic metrics for the domains you have registered with Postmaster Tools"
+        },
+        "https://www.googleapis.com/auth/postmaster.domain": {
+          "description": "View and manage the domains you have registered with Postmaster Tools"
+        },
+        "https://www.googleapis.com/auth/postmaster.user": {
+          "description": "View and manage users for the domains you have registered with Postmaster Tools"
+        }
+      }
+    }
+  },
+  "name": "gmailpostmastertools",
+  "version": "v2",
+  "ownerDomain": "google.com",
+  "rootUrl": "https://gmailpostmastertools.googleapis.com/",
+  "fullyEncodeReservedExpansion": true,
+  "ownerName": "Google",
+  "kind": "discovery#restDescription"
 }

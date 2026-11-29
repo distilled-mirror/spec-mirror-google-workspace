@@ -1,530 +1,16 @@
 {
-  "fullyEncodeReservedExpansion": true,
-  "ownerDomain": "google.com",
-  "batchPath": "batch",
-  "kind": "discovery#restDescription",
-  "resources": {
-    "notes": {
-      "methods": {
-        "list": {
-          "scopes": [
-            "https://www.googleapis.com/auth/keep",
-            "https://www.googleapis.com/auth/keep.readonly"
-          ],
-          "httpMethod": "GET",
-          "parameters": {
-            "pageSize": {
-              "type": "integer",
-              "location": "query",
-              "description": "The maximum number of results to return.",
-              "format": "int32"
-            },
-            "pageToken": {
-              "description": "The previous page's `next_page_token` field.",
-              "location": "query",
-              "type": "string"
-            },
-            "filter": {
-              "type": "string",
-              "location": "query",
-              "description": "Filter for list results. If no filter is supplied, the `trashed` filter is applied by default. Valid fields to filter by are: `create_time`, `update_time`, `trash_time`, and `trashed`. Filter syntax follows the [Google AIP filtering spec](https://aip.dev/160)."
-            }
-          },
-          "description": "Lists notes. Every list call returns a page of results with `page_size` as the upper bound of returned items. A `page_size` of zero allows the server to choose the upper bound. The ListNotesResponse contains at most `page_size` entries. If there are more things left to list, it provides a `next_page_token` value. (Page tokens are opaque values.) To get the next page of results, copy the result's `next_page_token` into the next request's `page_token`. Repeat until the `next_page_token` returned with a page of results is empty. ListNotes return consistent results in the face of concurrent changes, or signals that it cannot with an ABORTED error.",
-          "path": "v1/notes",
-          "id": "keep.notes.list",
-          "response": {
-            "$ref": "ListNotesResponse"
-          },
-          "parameterOrder": [],
-          "flatPath": "v1/notes"
-        },
-        "create": {
-          "response": {
-            "$ref": "Note"
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/keep"
-          ],
-          "flatPath": "v1/notes",
-          "path": "v1/notes",
-          "id": "keep.notes.create",
-          "request": {
-            "$ref": "Note"
-          },
-          "httpMethod": "POST",
-          "parameters": {},
-          "description": "Creates a new note.",
-          "parameterOrder": []
-        },
-        "delete": {
-          "parameterOrder": [
-            "name"
-          ],
-          "scopes": [
-            "https://www.googleapis.com/auth/keep"
-          ],
-          "flatPath": "v1/notes/{notesId}",
-          "response": {
-            "$ref": "Empty"
-          },
-          "id": "keep.notes.delete",
-          "httpMethod": "DELETE",
-          "parameters": {
-            "name": {
-              "type": "string",
-              "pattern": "^notes/[^/]+$",
-              "location": "path",
-              "required": true,
-              "description": "Required. Name of the note to delete."
-            }
-          },
-          "description": "Deletes a note. Caller must have the `OWNER` role on the note to delete. Deleting a note removes the resource immediately and cannot be undone. Any collaborators will lose access to the note.",
-          "path": "v1/{+name}"
-        },
-        "get": {
-          "flatPath": "v1/notes/{notesId}",
-          "id": "keep.notes.get",
-          "response": {
-            "$ref": "Note"
-          },
-          "description": "Gets a note.",
-          "scopes": [
-            "https://www.googleapis.com/auth/keep",
-            "https://www.googleapis.com/auth/keep.readonly"
-          ],
-          "path": "v1/{+name}",
-          "httpMethod": "GET",
-          "parameters": {
-            "name": {
-              "description": "Required. Name of the resource.",
-              "location": "path",
-              "required": true,
-              "type": "string",
-              "pattern": "^notes/[^/]+$"
-            }
-          },
-          "parameterOrder": [
-            "name"
-          ]
-        }
-      },
-      "resources": {
-        "permissions": {
-          "methods": {
-            "batchCreate": {
-              "parameterOrder": [
-                "parent"
-              ],
-              "flatPath": "v1/notes/{notesId}/permissions:batchCreate",
-              "response": {
-                "$ref": "BatchCreatePermissionsResponse"
-              },
-              "httpMethod": "POST",
-              "parameters": {
-                "parent": {
-                  "type": "string",
-                  "required": true,
-                  "location": "path",
-                  "pattern": "^notes/[^/]+$",
-                  "description": "The parent resource shared by all Permissions being created. Format: `notes/{note}` If this is set, the parent field in the CreatePermission messages must either be empty or match this field."
-                }
-              },
-              "path": "v1/{+parent}/permissions:batchCreate",
-              "description": "Creates one or more permissions on the note. Only permissions with the `WRITER` role may be created. If adding any permission fails, then the entire request fails and no changes are made.",
-              "request": {
-                "$ref": "BatchCreatePermissionsRequest"
-              },
-              "id": "keep.notes.permissions.batchCreate",
-              "scopes": [
-                "https://www.googleapis.com/auth/keep"
-              ]
-            },
-            "batchDelete": {
-              "description": "Deletes one or more permissions on the note. The specified entities will immediately lose access. A permission with the `OWNER` role can't be removed. If removing a permission fails, then the entire request fails and no changes are made. Returns a 400 bad request error if a specified permission does not exist on the note.",
-              "parameterOrder": [
-                "parent"
-              ],
-              "flatPath": "v1/notes/{notesId}/permissions:batchDelete",
-              "path": "v1/{+parent}/permissions:batchDelete",
-              "response": {
-                "$ref": "Empty"
-              },
-              "scopes": [
-                "https://www.googleapis.com/auth/keep"
-              ],
-              "id": "keep.notes.permissions.batchDelete",
-              "httpMethod": "POST",
-              "parameters": {
-                "parent": {
-                  "pattern": "^notes/[^/]+$",
-                  "type": "string",
-                  "description": "The parent resource shared by all permissions being deleted. Format: `notes/{note}` If this is set, the parent of all of the permissions specified in the DeletePermissionRequest messages must match this field.",
-                  "required": true,
-                  "location": "path"
-                }
-              },
-              "request": {
-                "$ref": "BatchDeletePermissionsRequest"
-              }
-            }
-          }
-        }
-      }
-    },
-    "media": {
-      "methods": {
-        "download": {
-          "parameterOrder": [
-            "name"
-          ],
-          "flatPath": "v1/notes/{notesId}/attachments/{attachmentsId}",
-          "id": "keep.media.download",
-          "description": "Gets an attachment. To download attachment media via REST requires the alt=media query parameter. Returns a 400 bad request error if attachment media is not available in the requested MIME type.",
-          "response": {
-            "$ref": "Attachment"
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/keep",
-            "https://www.googleapis.com/auth/keep.readonly"
-          ],
-          "useMediaDownloadService": true,
-          "supportsMediaDownload": true,
-          "httpMethod": "GET",
-          "parameters": {
-            "name": {
-              "type": "string",
-              "description": "Required. The name of the attachment.",
-              "location": "path",
-              "pattern": "^notes/[^/]+/attachments/[^/]+$",
-              "required": true
-            },
-            "mimeType": {
-              "location": "query",
-              "description": "The IANA MIME type format requested. The requested MIME type must be one specified in the attachment.mime_type. Required when downloading attachment media and ignored otherwise.",
-              "type": "string"
-            }
-          },
-          "path": "v1/{+name}"
-        }
-      }
-    }
-  },
-  "version_module": true,
   "discoveryVersion": "v1",
-  "icons": {
-    "x16": "http://www.google.com/images/icons/product/search-16.gif",
-    "x32": "http://www.google.com/images/icons/product/search-32.gif"
-  },
-  "ownerName": "Google",
-  "protocol": "rest",
-  "canonicalName": "Keep",
-  "version": "v1",
-  "id": "keep:v1",
-  "basePath": "",
-  "revision": "20261116",
-  "description": "The Google Keep API is used in an enterprise environment to manage Google Keep content and resolve issues identified by cloud security software.",
-  "schemas": {
-    "ListNotesResponse": {
-      "description": "The response when listing a page of notes.",
-      "properties": {
-        "nextPageToken": {
-          "type": "string",
-          "description": "Next page's `page_token` field."
-        },
-        "notes": {
-          "items": {
-            "$ref": "Note"
-          },
-          "type": "array",
-          "description": "A page of notes."
-        }
-      },
-      "type": "object",
-      "id": "ListNotesResponse"
-    },
-    "User": {
-      "description": "Describes a single user.",
-      "properties": {
-        "email": {
-          "type": "string",
-          "description": "The user's email."
-        }
-      },
-      "id": "User",
-      "type": "object"
-    },
-    "Permission": {
-      "properties": {
-        "name": {
-          "type": "string",
-          "readOnly": true,
-          "description": "Output only. The resource name."
-        },
-        "deleted": {
-          "type": "boolean",
-          "readOnly": true,
-          "description": "Output only. Whether this member has been deleted. If the member is recovered, this value is set to false and the recovered member retains the role on the note."
-        },
-        "group": {
-          "description": "Output only. The group to which this role applies.",
-          "$ref": "Group",
-          "readOnly": true
-        },
-        "email": {
-          "type": "string",
-          "description": "The email associated with the member. If set on create, the `email` field in the `User` or `Group` message must either be empty or match this field. On read, may be unset if the member does not have an associated email."
-        },
-        "family": {
-          "$ref": "Family",
-          "description": "Output only. The Google Family to which this role applies.",
-          "readOnly": true
-        },
-        "role": {
-          "enumDescriptions": [
-            "An undefined role.",
-            "A role granting full access. This role cannot be added or removed. Defined by the creator of the note.",
-            "A role granting the ability to contribute content and modify note permissions."
-          ],
-          "description": "The role granted by this permission. The role determines the entity’s ability to read, write, and share notes.",
-          "enum": [
-            "ROLE_UNSPECIFIED",
-            "OWNER",
-            "WRITER"
-          ],
-          "type": "string"
-        },
-        "user": {
-          "description": "Output only. The user to whom this role applies.",
-          "readOnly": true,
-          "$ref": "User"
-        }
-      },
-      "id": "Permission",
-      "description": "A single permission on the note. Associates a `member` with a `role`.",
-      "type": "object"
-    },
-    "TextContent": {
-      "type": "object",
-      "id": "TextContent",
-      "description": "The block of text for a single text section or list item.",
-      "properties": {
-        "text": {
-          "description": "The text of the note. The limits on this vary with the specific field using this type.",
-          "type": "string"
-        }
-      }
-    },
-    "Section": {
-      "description": "The content of the note.",
-      "properties": {
-        "text": {
-          "description": "Used if this section's content is a block of text. The length of the text content must be less than 20,000 characters.",
-          "$ref": "TextContent"
-        },
-        "list": {
-          "description": "Used if this section's content is a list.",
-          "$ref": "ListContent"
-        }
-      },
-      "type": "object",
-      "id": "Section"
-    },
-    "ListContent": {
-      "type": "object",
-      "id": "ListContent",
-      "description": "The list of items for a single list note.",
-      "properties": {
-        "listItems": {
-          "type": "array",
-          "items": {
-            "$ref": "ListItem"
-          },
-          "description": "The items in the list. The number of items must be less than 1,000."
-        }
-      }
-    },
-    "Note": {
-      "description": "A single note.",
-      "properties": {
-        "permissions": {
-          "description": "Output only. The list of permissions set on the note. Contains at least one entry for the note owner.",
-          "items": {
-            "$ref": "Permission"
-          },
-          "readOnly": true,
-          "type": "array"
-        },
-        "trashTime": {
-          "format": "google-datetime",
-          "description": "Output only. When this note was trashed. If `trashed`, the note is eventually deleted. If the note is not trashed, this field is not set (and the trashed field is `false`).",
-          "type": "string",
-          "readOnly": true
-        },
-        "title": {
-          "type": "string",
-          "description": "The title of the note. Length must be less than 1,000 characters."
-        },
-        "updateTime": {
-          "format": "google-datetime",
-          "description": "Output only. When this note was last modified.",
-          "type": "string",
-          "readOnly": true
-        },
-        "trashed": {
-          "description": "Output only. `true` if this note has been trashed. If trashed, the note is eventually deleted.",
-          "readOnly": true,
-          "type": "boolean"
-        },
-        "name": {
-          "type": "string",
-          "readOnly": true,
-          "description": "Output only. The resource name of this note. See general note on identifiers in KeepService."
-        },
-        "body": {
-          "description": "The body of the note.",
-          "$ref": "Section"
-        },
-        "attachments": {
-          "type": "array",
-          "description": "Output only. The attachments attached to this note.",
-          "items": {
-            "$ref": "Attachment"
-          },
-          "readOnly": true
-        },
-        "createTime": {
-          "readOnly": true,
-          "format": "google-datetime",
-          "description": "Output only. When this note was created.",
-          "type": "string"
-        }
-      },
-      "id": "Note",
-      "type": "object"
-    },
-    "ListItem": {
-      "description": "A single list item in a note's list.",
-      "id": "ListItem",
-      "properties": {
-        "text": {
-          "description": "The text of this item. Length must be less than 1,000 characters.",
-          "$ref": "TextContent"
-        },
-        "checked": {
-          "description": "Whether this item has been checked off or not.",
-          "type": "boolean"
-        },
-        "childListItems": {
-          "items": {
-            "$ref": "ListItem"
-          },
-          "type": "array",
-          "description": "If set, list of list items nested under this list item. Only one level of nesting is allowed."
-        }
-      },
-      "type": "object"
-    },
-    "BatchCreatePermissionsRequest": {
-      "properties": {
-        "requests": {
-          "description": "The request message specifying the resources to create.",
-          "type": "array",
-          "items": {
-            "$ref": "CreatePermissionRequest"
-          }
-        }
-      },
-      "description": "The request to add one or more permissions on the note. Currently, only the `WRITER` role may be specified. If adding a permission fails, then the entire request fails and no changes are made.",
-      "type": "object",
-      "id": "BatchCreatePermissionsRequest"
-    },
-    "Attachment": {
-      "id": "Attachment",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "The resource name;"
-        },
-        "mimeType": {
-          "items": {
-            "type": "string"
-          },
-          "description": "The MIME types (IANA media types) in which the attachment is available.",
-          "type": "array"
-        }
-      },
-      "description": "An attachment to a note.",
-      "type": "object"
-    },
-    "BatchDeletePermissionsRequest": {
-      "id": "BatchDeletePermissionsRequest",
-      "properties": {
-        "names": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Required. The names of the permissions to delete. Format: `notes/{note}/permissions/{permission}`"
-        }
-      },
-      "description": "The request to remove one or more permissions from a note. A permission with the `OWNER` role can't be removed. If removing a permission fails, then the entire request fails and no changes are made. Returns a 400 bad request error if a specified permission does not exist on the note.",
-      "type": "object"
-    },
-    "Empty": {
-      "type": "object",
-      "id": "Empty",
-      "description": "A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }",
-      "properties": {}
-    },
-    "Group": {
-      "description": "Describes a single Group.",
-      "id": "Group",
-      "type": "object",
-      "properties": {
-        "email": {
-          "type": "string",
-          "description": "The group email."
-        }
-      }
-    },
-    "BatchCreatePermissionsResponse": {
-      "properties": {
-        "permissions": {
-          "items": {
-            "$ref": "Permission"
-          },
-          "description": "Permissions created.",
-          "type": "array"
-        }
-      },
-      "id": "BatchCreatePermissionsResponse",
-      "type": "object",
-      "description": "The response for creating permissions on a note."
-    },
-    "Family": {
-      "properties": {},
-      "description": "Describes a single Google Family.",
-      "id": "Family",
-      "type": "object"
-    },
-    "CreatePermissionRequest": {
-      "description": "The request to add a single permission on the note.",
-      "properties": {
-        "parent": {
-          "type": "string",
-          "description": "Required. The parent note where this permission will be created. Format: `notes/{note}`"
-        },
-        "permission": {
-          "description": "Required. The permission to create. One of Permission.email, User.email or Group.email must be supplied.",
-          "$ref": "Permission"
-        }
-      },
-      "type": "object",
-      "id": "CreatePermissionRequest"
-    }
-  },
+  "servicePath": "",
   "rootUrl": "https://keep.googleapis.com/",
+  "revision": "20261116",
+  "kind": "discovery#restDescription",
+  "canonicalName": "Keep",
+  "version_module": true,
+  "description": "The Google Keep API is used in an enterprise environment to manage Google Keep content and resolve issues identified by cloud security software.",
+  "title": "Google Keep API",
+  "protocol": "rest",
+  "basePath": "",
+  "ownerName": "Google",
   "auth": {
     "oauth2": {
       "scopes": {
@@ -537,87 +23,601 @@
       }
     }
   },
-  "servicePath": "",
+  "id": "keep:v1",
   "parameters": {
-    "quotaUser": {
-      "type": "string",
-      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters.",
-      "location": "query"
-    },
     "access_token": {
-      "description": "OAuth access token.",
-      "location": "query",
-      "type": "string"
-    },
-    "callback": {
-      "location": "query",
       "type": "string",
-      "description": "JSONP"
-    },
-    "fields": {
-      "location": "query",
-      "description": "Selector specifying which fields to include in a partial response.",
-      "type": "string"
+      "description": "OAuth access token.",
+      "location": "query"
     },
     "upload_protocol": {
       "type": "string",
-      "description": "Upload protocol for media (e.g. \"raw\", \"multipart\").",
-      "location": "query"
-    },
-    "prettyPrint": {
-      "default": "true",
       "location": "query",
-      "type": "boolean",
-      "description": "Returns response with indentations and line breaks."
-    },
-    "$.xgafv": {
-      "description": "V1 error format.",
-      "location": "query",
-      "enum": [
-        "1",
-        "2"
-      ],
-      "enumDescriptions": [
-        "v1 error format",
-        "v2 error format"
-      ],
-      "type": "string"
-    },
-    "oauth_token": {
-      "type": "string",
-      "description": "OAuth 2.0 token for the current user.",
-      "location": "query"
-    },
-    "uploadType": {
-      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\").",
-      "type": "string",
-      "location": "query"
-    },
-    "key": {
-      "type": "string",
-      "description": "API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token.",
-      "location": "query"
+      "description": "Upload protocol for media (e.g. \"raw\", \"multipart\")."
     },
     "alt": {
-      "default": "json",
-      "enum": [
-        "json",
-        "media",
-        "proto"
-      ],
-      "type": "string",
+      "description": "Data format for response.",
+      "location": "query",
       "enumDescriptions": [
         "Responses with Content-Type of application/json",
         "Media download with context-dependent Content-Type",
         "Responses with Content-Type of application/x-protobuf"
       ],
-      "description": "Data format for response.",
+      "type": "string",
+      "enum": [
+        "json",
+        "media",
+        "proto"
+      ],
+      "default": "json"
+    },
+    "key": {
+      "description": "API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token.",
+      "location": "query",
+      "type": "string"
+    },
+    "callback": {
+      "description": "JSONP",
+      "type": "string",
       "location": "query"
+    },
+    "quotaUser": {
+      "location": "query",
+      "type": "string",
+      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters."
+    },
+    "oauth_token": {
+      "type": "string",
+      "location": "query",
+      "description": "OAuth 2.0 token for the current user."
+    },
+    "prettyPrint": {
+      "type": "boolean",
+      "location": "query",
+      "default": "true",
+      "description": "Returns response with indentations and line breaks."
+    },
+    "fields": {
+      "location": "query",
+      "type": "string",
+      "description": "Selector specifying which fields to include in a partial response."
+    },
+    "uploadType": {
+      "type": "string",
+      "location": "query",
+      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\")."
+    },
+    "$.xgafv": {
+      "type": "string",
+      "enum": [
+        "1",
+        "2"
+      ],
+      "location": "query",
+      "enumDescriptions": [
+        "v1 error format",
+        "v2 error format"
+      ],
+      "description": "V1 error format."
     }
   },
-  "name": "keep",
-  "title": "Google Keep API",
-  "baseUrl": "https://keep.googleapis.com/",
   "documentationLink": "https://developers.google.com/workspace/keep/api",
-  "mtlsRootUrl": "https://keep.mtls.googleapis.com/"
+  "fullyEncodeReservedExpansion": true,
+  "ownerDomain": "google.com",
+  "schemas": {
+    "Group": {
+      "description": "Describes a single Group.",
+      "id": "Group",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "The group email."
+        }
+      }
+    },
+    "BatchCreatePermissionsRequest": {
+      "type": "object",
+      "description": "The request to add one or more permissions on the note. Currently, only the `WRITER` role may be specified. If adding a permission fails, then the entire request fails and no changes are made.",
+      "properties": {
+        "requests": {
+          "description": "The request message specifying the resources to create.",
+          "type": "array",
+          "items": {
+            "$ref": "CreatePermissionRequest"
+          }
+        }
+      },
+      "id": "BatchCreatePermissionsRequest"
+    },
+    "ListContent": {
+      "description": "The list of items for a single list note.",
+      "id": "ListContent",
+      "type": "object",
+      "properties": {
+        "listItems": {
+          "type": "array",
+          "items": {
+            "$ref": "ListItem"
+          },
+          "description": "The items in the list. The number of items must be less than 1,000."
+        }
+      }
+    },
+    "ListNotesResponse": {
+      "description": "The response when listing a page of notes.",
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": "array",
+          "description": "A page of notes.",
+          "items": {
+            "$ref": "Note"
+          }
+        },
+        "nextPageToken": {
+          "description": "Next page's `page_token` field.",
+          "type": "string"
+        }
+      },
+      "id": "ListNotesResponse"
+    },
+    "Empty": {
+      "id": "Empty",
+      "type": "object",
+      "properties": {},
+      "description": "A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }"
+    },
+    "Section": {
+      "description": "The content of the note.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "description": "Used if this section's content is a block of text. The length of the text content must be less than 20,000 characters.",
+          "$ref": "TextContent"
+        },
+        "list": {
+          "$ref": "ListContent",
+          "description": "Used if this section's content is a list."
+        }
+      },
+      "id": "Section"
+    },
+    "Family": {
+      "description": "Describes a single Google Family.",
+      "id": "Family",
+      "properties": {},
+      "type": "object"
+    },
+    "Permission": {
+      "properties": {
+        "family": {
+          "readOnly": true,
+          "description": "Output only. The Google Family to which this role applies.",
+          "$ref": "Family"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "ROLE_UNSPECIFIED",
+            "OWNER",
+            "WRITER"
+          ],
+          "description": "The role granted by this permission. The role determines the entity’s ability to read, write, and share notes.",
+          "enumDescriptions": [
+            "An undefined role.",
+            "A role granting full access. This role cannot be added or removed. Defined by the creator of the note.",
+            "A role granting the ability to contribute content and modify note permissions."
+          ]
+        },
+        "name": {
+          "description": "Output only. The resource name.",
+          "type": "string",
+          "readOnly": true
+        },
+        "group": {
+          "readOnly": true,
+          "description": "Output only. The group to which this role applies.",
+          "$ref": "Group"
+        },
+        "deleted": {
+          "readOnly": true,
+          "description": "Output only. Whether this member has been deleted. If the member is recovered, this value is set to false and the recovered member retains the role on the note.",
+          "type": "boolean"
+        },
+        "email": {
+          "type": "string",
+          "description": "The email associated with the member. If set on create, the `email` field in the `User` or `Group` message must either be empty or match this field. On read, may be unset if the member does not have an associated email."
+        },
+        "user": {
+          "description": "Output only. The user to whom this role applies.",
+          "$ref": "User",
+          "readOnly": true
+        }
+      },
+      "id": "Permission",
+      "description": "A single permission on the note. Associates a `member` with a `role`.",
+      "type": "object"
+    },
+    "ListItem": {
+      "id": "ListItem",
+      "properties": {
+        "text": {
+          "$ref": "TextContent",
+          "description": "The text of this item. Length must be less than 1,000 characters."
+        },
+        "checked": {
+          "type": "boolean",
+          "description": "Whether this item has been checked off or not."
+        },
+        "childListItems": {
+          "type": "array",
+          "items": {
+            "$ref": "ListItem"
+          },
+          "description": "If set, list of list items nested under this list item. Only one level of nesting is allowed."
+        }
+      },
+      "type": "object",
+      "description": "A single list item in a note's list."
+    },
+    "Attachment": {
+      "description": "An attachment to a note.",
+      "properties": {
+        "name": {
+          "description": "The resource name;",
+          "type": "string"
+        },
+        "mimeType": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The MIME types (IANA media types) in which the attachment is available."
+        }
+      },
+      "type": "object",
+      "id": "Attachment"
+    },
+    "Note": {
+      "id": "Note",
+      "description": "A single note.",
+      "properties": {
+        "updateTime": {
+          "description": "Output only. When this note was last modified.",
+          "readOnly": true,
+          "type": "string",
+          "format": "google-datetime"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "Attachment"
+          },
+          "description": "Output only. The attachments attached to this note.",
+          "readOnly": true
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the note. Length must be less than 1,000 characters."
+        },
+        "body": {
+          "$ref": "Section",
+          "description": "The body of the note."
+        },
+        "trashed": {
+          "type": "boolean",
+          "readOnly": true,
+          "description": "Output only. `true` if this note has been trashed. If trashed, the note is eventually deleted."
+        },
+        "name": {
+          "readOnly": true,
+          "description": "Output only. The resource name of this note. See general note on identifiers in KeepService.",
+          "type": "string"
+        },
+        "createTime": {
+          "readOnly": true,
+          "type": "string",
+          "description": "Output only. When this note was created.",
+          "format": "google-datetime"
+        },
+        "permissions": {
+          "description": "Output only. The list of permissions set on the note. Contains at least one entry for the note owner.",
+          "readOnly": true,
+          "type": "array",
+          "items": {
+            "$ref": "Permission"
+          }
+        },
+        "trashTime": {
+          "description": "Output only. When this note was trashed. If `trashed`, the note is eventually deleted. If the note is not trashed, this field is not set (and the trashed field is `false`).",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CreatePermissionRequest": {
+      "description": "The request to add a single permission on the note.",
+      "properties": {
+        "permission": {
+          "description": "Required. The permission to create. One of Permission.email, User.email or Group.email must be supplied.",
+          "$ref": "Permission"
+        },
+        "parent": {
+          "description": "Required. The parent note where this permission will be created. Format: `notes/{note}`",
+          "type": "string"
+        }
+      },
+      "id": "CreatePermissionRequest",
+      "type": "object"
+    },
+    "BatchCreatePermissionsResponse": {
+      "description": "The response for creating permissions on a note.",
+      "id": "BatchCreatePermissionsResponse",
+      "type": "object",
+      "properties": {
+        "permissions": {
+          "description": "Permissions created.",
+          "type": "array",
+          "items": {
+            "$ref": "Permission"
+          }
+        }
+      }
+    },
+    "BatchDeletePermissionsRequest": {
+      "properties": {
+        "names": {
+          "items": {
+            "type": "string"
+          },
+          "description": "Required. The names of the permissions to delete. Format: `notes/{note}/permissions/{permission}`",
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "description": "The request to remove one or more permissions from a note. A permission with the `OWNER` role can't be removed. If removing a permission fails, then the entire request fails and no changes are made. Returns a 400 bad request error if a specified permission does not exist on the note.",
+      "id": "BatchDeletePermissionsRequest"
+    },
+    "TextContent": {
+      "id": "TextContent",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The text of the note. The limits on this vary with the specific field using this type."
+        }
+      },
+      "type": "object",
+      "description": "The block of text for a single text section or list item."
+    },
+    "User": {
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "The user's email."
+        }
+      },
+      "description": "Describes a single user.",
+      "id": "User",
+      "type": "object"
+    }
+  },
+  "icons": {
+    "x16": "http://www.google.com/images/icons/product/search-16.gif",
+    "x32": "http://www.google.com/images/icons/product/search-32.gif"
+  },
+  "mtlsRootUrl": "https://keep.mtls.googleapis.com/",
+  "batchPath": "batch",
+  "name": "keep",
+  "baseUrl": "https://keep.googleapis.com/",
+  "resources": {
+    "notes": {
+      "resources": {
+        "permissions": {
+          "methods": {
+            "batchCreate": {
+              "parameterOrder": [
+                "parent"
+              ],
+              "request": {
+                "$ref": "BatchCreatePermissionsRequest"
+              },
+              "parameters": {
+                "parent": {
+                  "description": "The parent resource shared by all Permissions being created. Format: `notes/{note}` If this is set, the parent field in the CreatePermission messages must either be empty or match this field.",
+                  "location": "path",
+                  "required": true,
+                  "pattern": "^notes/[^/]+$",
+                  "type": "string"
+                }
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/keep"
+              ],
+              "flatPath": "v1/notes/{notesId}/permissions:batchCreate",
+              "description": "Creates one or more permissions on the note. Only permissions with the `WRITER` role may be created. If adding any permission fails, then the entire request fails and no changes are made.",
+              "response": {
+                "$ref": "BatchCreatePermissionsResponse"
+              },
+              "path": "v1/{+parent}/permissions:batchCreate",
+              "id": "keep.notes.permissions.batchCreate",
+              "httpMethod": "POST"
+            },
+            "batchDelete": {
+              "parameters": {
+                "parent": {
+                  "type": "string",
+                  "description": "The parent resource shared by all permissions being deleted. Format: `notes/{note}` If this is set, the parent of all of the permissions specified in the DeletePermissionRequest messages must match this field.",
+                  "pattern": "^notes/[^/]+$",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "id": "keep.notes.permissions.batchDelete",
+              "parameterOrder": [
+                "parent"
+              ],
+              "description": "Deletes one or more permissions on the note. The specified entities will immediately lose access. A permission with the `OWNER` role can't be removed. If removing a permission fails, then the entire request fails and no changes are made. Returns a 400 bad request error if a specified permission does not exist on the note.",
+              "response": {
+                "$ref": "Empty"
+              },
+              "httpMethod": "POST",
+              "path": "v1/{+parent}/permissions:batchDelete",
+              "request": {
+                "$ref": "BatchDeletePermissionsRequest"
+              },
+              "flatPath": "v1/notes/{notesId}/permissions:batchDelete",
+              "scopes": [
+                "https://www.googleapis.com/auth/keep"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "get": {
+          "parameters": {
+            "name": {
+              "type": "string",
+              "location": "path",
+              "required": true,
+              "pattern": "^notes/[^/]+$",
+              "description": "Required. Name of the resource."
+            }
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/keep",
+            "https://www.googleapis.com/auth/keep.readonly"
+          ],
+          "flatPath": "v1/notes/{notesId}",
+          "id": "keep.notes.get",
+          "parameterOrder": [
+            "name"
+          ],
+          "description": "Gets a note.",
+          "httpMethod": "GET",
+          "response": {
+            "$ref": "Note"
+          },
+          "path": "v1/{+name}"
+        },
+        "list": {
+          "flatPath": "v1/notes",
+          "httpMethod": "GET",
+          "description": "Lists notes. Every list call returns a page of results with `page_size` as the upper bound of returned items. A `page_size` of zero allows the server to choose the upper bound. The ListNotesResponse contains at most `page_size` entries. If there are more things left to list, it provides a `next_page_token` value. (Page tokens are opaque values.) To get the next page of results, copy the result's `next_page_token` into the next request's `page_token`. Repeat until the `next_page_token` returned with a page of results is empty. ListNotes return consistent results in the face of concurrent changes, or signals that it cannot with an ABORTED error.",
+          "response": {
+            "$ref": "ListNotesResponse"
+          },
+          "path": "v1/notes",
+          "id": "keep.notes.list",
+          "parameters": {
+            "pageSize": {
+              "format": "int32",
+              "description": "The maximum number of results to return.",
+              "location": "query",
+              "type": "integer"
+            },
+            "pageToken": {
+              "location": "query",
+              "type": "string",
+              "description": "The previous page's `next_page_token` field."
+            },
+            "filter": {
+              "location": "query",
+              "type": "string",
+              "description": "Filter for list results. If no filter is supplied, the `trashed` filter is applied by default. Valid fields to filter by are: `create_time`, `update_time`, `trash_time`, and `trashed`. Filter syntax follows the [Google AIP filtering spec](https://aip.dev/160)."
+            }
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/keep",
+            "https://www.googleapis.com/auth/keep.readonly"
+          ],
+          "parameterOrder": []
+        },
+        "create": {
+          "response": {
+            "$ref": "Note"
+          },
+          "flatPath": "v1/notes",
+          "httpMethod": "POST",
+          "path": "v1/notes",
+          "request": {
+            "$ref": "Note"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/keep"
+          ],
+          "id": "keep.notes.create",
+          "parameters": {},
+          "parameterOrder": [],
+          "description": "Creates a new note."
+        },
+        "delete": {
+          "parameterOrder": [
+            "name"
+          ],
+          "parameters": {
+            "name": {
+              "location": "path",
+              "required": true,
+              "pattern": "^notes/[^/]+$",
+              "type": "string",
+              "description": "Required. Name of the note to delete."
+            }
+          },
+          "id": "keep.notes.delete",
+          "description": "Deletes a note. Caller must have the `OWNER` role on the note to delete. Deleting a note removes the resource immediately and cannot be undone. Any collaborators will lose access to the note.",
+          "path": "v1/{+name}",
+          "flatPath": "v1/notes/{notesId}",
+          "response": {
+            "$ref": "Empty"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/keep"
+          ],
+          "httpMethod": "DELETE"
+        }
+      }
+    },
+    "media": {
+      "methods": {
+        "download": {
+          "scopes": [
+            "https://www.googleapis.com/auth/keep",
+            "https://www.googleapis.com/auth/keep.readonly"
+          ],
+          "parameters": {
+            "mimeType": {
+              "description": "The IANA MIME type format requested. The requested MIME type must be one specified in the attachment.mime_type. Required when downloading attachment media and ignored otherwise.",
+              "type": "string",
+              "location": "query"
+            },
+            "name": {
+              "type": "string",
+              "location": "path",
+              "required": true,
+              "description": "Required. The name of the attachment.",
+              "pattern": "^notes/[^/]+/attachments/[^/]+$"
+            }
+          },
+          "parameterOrder": [
+            "name"
+          ],
+          "flatPath": "v1/notes/{notesId}/attachments/{attachmentsId}",
+          "response": {
+            "$ref": "Attachment"
+          },
+          "description": "Gets an attachment. To download attachment media via REST requires the alt=media query parameter. Returns a 400 bad request error if attachment media is not available in the requested MIME type.",
+          "httpMethod": "GET",
+          "id": "keep.media.download",
+          "path": "v1/{+name}",
+          "useMediaDownloadService": true,
+          "supportsMediaDownload": true
+        }
+      }
+    }
+  },
+  "version": "v1"
 }
