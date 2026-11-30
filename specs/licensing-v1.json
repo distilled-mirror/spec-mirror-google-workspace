@@ -1,90 +1,394 @@
 {
-  "mtlsRootUrl": "https://licensing.mtls.googleapis.com/",
-  "name": "licensing",
   "icons": {
-    "x32": "http://www.google.com/images/icons/product/search-32.gif",
-    "x16": "http://www.google.com/images/icons/product/search-16.gif"
+    "x16": "http://www.google.com/images/icons/product/search-16.gif",
+    "x32": "http://www.google.com/images/icons/product/search-32.gif"
   },
+  "mtlsRootUrl": "https://licensing.mtls.googleapis.com/",
+  "protocol": "rest",
+  "id": "licensing:v1",
+  "version": "v1",
+  "fullyEncodeReservedExpansion": true,
+  "batchPath": "batch",
+  "discoveryVersion": "v1",
+  "name": "licensing",
+  "resources": {
+    "licenseAssignments": {
+      "methods": {
+        "get": {
+          "id": "licensing.licenseAssignments.get",
+          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
+          "httpMethod": "GET",
+          "parameters": {
+            "skuId": {
+              "required": true,
+              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs.",
+              "type": "string",
+              "location": "path"
+            },
+            "productId": {
+              "required": true,
+              "type": "string",
+              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
+              "location": "path"
+            },
+            "userId": {
+              "required": true,
+              "type": "string",
+              "location": "path",
+              "description": "The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes."
+            }
+          },
+          "parameterOrder": [
+            "productId",
+            "skuId",
+            "userId"
+          ],
+          "response": {
+            "$ref": "LicenseAssignment"
+          },
+          "description": "Get a specific user's license by product SKU.",
+          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
+          "scopes": [
+            "https://www.googleapis.com/auth/apps.licensing"
+          ]
+        },
+        "delete": {
+          "response": {
+            "$ref": "Empty"
+          },
+          "description": "Revoke a license.",
+          "parameterOrder": [
+            "productId",
+            "skuId",
+            "userId"
+          ],
+          "id": "licensing.licenseAssignments.delete",
+          "scopes": [
+            "https://www.googleapis.com/auth/apps.licensing"
+          ],
+          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
+          "httpMethod": "DELETE",
+          "parameters": {
+            "userId": {
+              "location": "path",
+              "description": "The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes.",
+              "required": true,
+              "type": "string"
+            },
+            "skuId": {
+              "required": true,
+              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs.",
+              "type": "string",
+              "location": "path"
+            },
+            "productId": {
+              "required": true,
+              "type": "string",
+              "location": "path",
+              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs."
+            }
+          },
+          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}"
+        },
+        "listForProductAndSku": {
+          "response": {
+            "$ref": "LicenseAssignmentList"
+          },
+          "parameterOrder": [
+            "productId",
+            "skuId",
+            "customerId"
+          ],
+          "scopes": [
+            "https://www.googleapis.com/auth/apps.licensing"
+          ],
+          "httpMethod": "GET",
+          "parameters": {
+            "pageToken": {
+              "type": "string",
+              "default": "",
+              "location": "query",
+              "description": "Token to fetch the next page of data. The `maxResults` query string is related to the `pageToken` since `maxResults` determines how many entries are returned on each page. This is an optional query string. If not specified, the server returns the first page."
+            },
+            "customerId": {
+              "description": "The customer's unique ID as defined in the Admin console, such as `C00000000`. If the customer is suspended, the server returns an error.",
+              "required": true,
+              "type": "string",
+              "location": "query"
+            },
+            "maxResults": {
+              "format": "uint32",
+              "default": "100",
+              "minimum": "1",
+              "description": "The `maxResults` query string determines how many entries are returned on each page of a large response. This is an optional parameter. The value must be a positive number.",
+              "type": "integer",
+              "maximum": "1000",
+              "location": "query"
+            },
+            "productId": {
+              "location": "path",
+              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
+              "type": "string",
+              "required": true
+            },
+            "skuId": {
+              "location": "path",
+              "type": "string",
+              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs.",
+              "required": true
+            }
+          },
+          "description": "List all users assigned licenses for a specific product SKU.",
+          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/users",
+          "id": "licensing.licenseAssignments.listForProductAndSku",
+          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/users"
+        },
+        "insert": {
+          "id": "licensing.licenseAssignments.insert",
+          "response": {
+            "$ref": "LicenseAssignment"
+          },
+          "request": {
+            "$ref": "LicenseAssignmentInsert"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/apps.licensing"
+          ],
+          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/user",
+          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/user",
+          "parameterOrder": [
+            "productId",
+            "skuId"
+          ],
+          "httpMethod": "POST",
+          "parameters": {
+            "productId": {
+              "required": true,
+              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
+              "type": "string",
+              "location": "path"
+            },
+            "skuId": {
+              "location": "path",
+              "required": true,
+              "type": "string",
+              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs."
+            }
+          },
+          "description": "Assign a license."
+        },
+        "update": {
+          "httpMethod": "PUT",
+          "parameters": {
+            "userId": {
+              "required": true,
+              "description": "The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes.",
+              "type": "string",
+              "location": "path"
+            },
+            "skuId": {
+              "location": "path",
+              "required": true,
+              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs.",
+              "type": "string"
+            },
+            "productId": {
+              "type": "string",
+              "required": true,
+              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
+              "location": "path"
+            }
+          },
+          "parameterOrder": [
+            "productId",
+            "skuId",
+            "userId"
+          ],
+          "request": {
+            "$ref": "LicenseAssignment"
+          },
+          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
+          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
+          "scopes": [
+            "https://www.googleapis.com/auth/apps.licensing"
+          ],
+          "response": {
+            "$ref": "LicenseAssignment"
+          },
+          "description": "Reassign a user's product SKU with a different SKU in the same product.",
+          "id": "licensing.licenseAssignments.update"
+        },
+        "patch": {
+          "response": {
+            "$ref": "LicenseAssignment"
+          },
+          "parameterOrder": [
+            "productId",
+            "skuId",
+            "userId"
+          ],
+          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
+          "httpMethod": "PATCH",
+          "parameters": {
+            "skuId": {
+              "location": "path",
+              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs.",
+              "type": "string",
+              "required": true
+            },
+            "userId": {
+              "location": "path",
+              "description": "The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes.",
+              "required": true,
+              "type": "string"
+            },
+            "productId": {
+              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
+              "required": true,
+              "location": "path",
+              "type": "string"
+            }
+          },
+          "id": "licensing.licenseAssignments.patch",
+          "request": {
+            "$ref": "LicenseAssignment"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/apps.licensing"
+          ],
+          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
+          "description": "Reassign a user's product SKU with a different SKU in the same product. This method supports patch semantics."
+        },
+        "listForProduct": {
+          "path": "apps/licensing/v1/product/{productId}/users",
+          "id": "licensing.licenseAssignments.listForProduct",
+          "scopes": [
+            "https://www.googleapis.com/auth/apps.licensing"
+          ],
+          "response": {
+            "$ref": "LicenseAssignmentList"
+          },
+          "description": "List all users assigned licenses for a specific product SKU.",
+          "httpMethod": "GET",
+          "parameters": {
+            "maxResults": {
+              "type": "integer",
+              "default": "100",
+              "minimum": "1",
+              "format": "uint32",
+              "maximum": "1000",
+              "description": "The `maxResults` query string determines how many entries are returned on each page of a large response. This is an optional parameter. The value must be a positive number.",
+              "location": "query"
+            },
+            "customerId": {
+              "type": "string",
+              "required": true,
+              "location": "query",
+              "description": "The customer's unique ID as defined in the Admin console, such as `C00000000`. If the customer is suspended, the server returns an error."
+            },
+            "productId": {
+              "required": true,
+              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
+              "location": "path",
+              "type": "string"
+            },
+            "pageToken": {
+              "default": "",
+              "type": "string",
+              "location": "query",
+              "description": "Token to fetch the next page of data. The `maxResults` query string is related to the `pageToken` since `maxResults` determines how many entries are returned on each page. This is an optional query string. If not specified, the server returns the first page."
+            }
+          },
+          "parameterOrder": [
+            "productId",
+            "customerId"
+          ],
+          "flatPath": "apps/licensing/v1/product/{productId}/users"
+        }
+      }
+    }
+  },
+  "parameters": {
+    "callback": {
+      "description": "JSONP",
+      "type": "string",
+      "location": "query"
+    },
+    "prettyPrint": {
+      "default": "true",
+      "description": "Returns response with indentations and line breaks.",
+      "location": "query",
+      "type": "boolean"
+    },
+    "alt": {
+      "default": "json",
+      "enumDescriptions": [
+        "Responses with Content-Type of application/json",
+        "Media download with context-dependent Content-Type",
+        "Responses with Content-Type of application/x-protobuf"
+      ],
+      "enum": [
+        "json",
+        "media",
+        "proto"
+      ],
+      "description": "Data format for response.",
+      "type": "string",
+      "location": "query"
+    },
+    "upload_protocol": {
+      "type": "string",
+      "description": "Upload protocol for media (e.g. \"raw\", \"multipart\").",
+      "location": "query"
+    },
+    "key": {
+      "location": "query",
+      "description": "API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token.",
+      "type": "string"
+    },
+    "access_token": {
+      "location": "query",
+      "description": "OAuth access token.",
+      "type": "string"
+    },
+    "oauth_token": {
+      "description": "OAuth 2.0 token for the current user.",
+      "type": "string",
+      "location": "query"
+    },
+    "fields": {
+      "description": "Selector specifying which fields to include in a partial response.",
+      "type": "string",
+      "location": "query"
+    },
+    "quotaUser": {
+      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters.",
+      "location": "query",
+      "type": "string"
+    },
+    "$.xgafv": {
+      "type": "string",
+      "enumDescriptions": [
+        "v1 error format",
+        "v2 error format"
+      ],
+      "location": "query",
+      "enum": [
+        "1",
+        "2"
+      ],
+      "description": "V1 error format."
+    },
+    "uploadType": {
+      "location": "query",
+      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\").",
+      "type": "string"
+    }
+  },
+  "description": "The Google Enterprise License Manager API lets you manage Google Workspace and related licenses for all users of a customer that you manage.",
+  "revision": "20261116",
   "schemas": {
-    "LicenseAssignment": {
-      "description": "Representation of a license assignment.",
-      "properties": {
-        "productName": {
-          "type": "string",
-          "description": "Display Name of the product."
-        },
-        "productId": {
-          "annotations": {
-            "required": [
-              "licensing.licenseAssignments.update"
-            ]
-          },
-          "description": "A product's unique identifier. For more information about products in this version of the API, see Product and SKU IDs.",
-          "type": "string"
-        },
-        "skuId": {
-          "type": "string",
-          "annotations": {
-            "required": [
-              "licensing.licenseAssignments.update"
-            ]
-          },
-          "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs."
-        },
-        "kind": {
-          "default": "licensing#licenseAssignment",
-          "type": "string",
-          "description": "Identifies the resource as a LicenseAssignment, which is `licensing#licenseAssignment`."
-        },
-        "skuName": {
-          "description": "Display Name of the sku of the product.",
-          "type": "string"
-        },
-        "etags": {
-          "description": "ETag of the resource.",
-          "type": "string"
-        },
-        "selfLink": {
-          "type": "string",
-          "description": "Link to this page."
-        },
-        "userId": {
-          "annotations": {
-            "required": [
-              "licensing.licenseAssignments.update"
-            ]
-          },
-          "type": "string",
-          "description": "The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes."
-        }
-      },
-      "id": "LicenseAssignment",
-      "type": "object"
-    },
-    "Empty": {
-      "description": "A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }",
-      "type": "object",
-      "id": "Empty",
-      "properties": {}
-    },
-    "LicenseAssignmentInsert": {
-      "id": "LicenseAssignmentInsert",
-      "description": "Representation of a license assignment.",
-      "properties": {
-        "userId": {
-          "annotations": {
-            "required": [
-              "licensing.licenseAssignments.insert"
-            ]
-          },
-          "description": "Email id of the user",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
     "LicenseAssignmentList": {
-      "id": "LicenseAssignmentList",
       "properties": {
         "items": {
           "type": "array",
@@ -93,413 +397,110 @@
           },
           "description": "The LicenseAssignments in this page of results."
         },
-        "nextPageToken": {
-          "type": "string",
-          "description": "The token that you must submit in a subsequent request to retrieve additional license results matching your query parameters. The `maxResults` query string is related to the `nextPageToken` since `maxResults` determines how many entries are returned on each next page."
-        },
-        "kind": {
-          "type": "string",
-          "description": "Identifies the resource as a collection of LicenseAssignments.",
-          "default": "licensing#licenseAssignmentList"
-        },
         "etag": {
           "type": "string",
           "description": "ETag of the resource."
+        },
+        "nextPageToken": {
+          "description": "The token that you must submit in a subsequent request to retrieve additional license results matching your query parameters. The `maxResults` query string is related to the `nextPageToken` since `maxResults` determines how many entries are returned on each next page.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Identifies the resource as a collection of LicenseAssignments.",
+          "default": "licensing#licenseAssignmentList",
+          "type": "string"
         }
       },
-      "type": "object"
-    }
-  },
-  "discoveryVersion": "v1",
-  "parameters": {
-    "upload_protocol": {
-      "description": "Upload protocol for media (e.g. \"raw\", \"multipart\").",
-      "location": "query",
-      "type": "string"
+      "type": "object",
+      "id": "LicenseAssignmentList"
     },
-    "oauth_token": {
-      "type": "string",
-      "location": "query",
-      "description": "OAuth 2.0 token for the current user."
+    "Empty": {
+      "id": "Empty",
+      "type": "object",
+      "description": "A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }",
+      "properties": {}
     },
-    "prettyPrint": {
-      "location": "query",
-      "description": "Returns response with indentations and line breaks.",
-      "default": "true",
-      "type": "boolean"
-    },
-    "uploadType": {
-      "type": "string",
-      "location": "query",
-      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\")."
-    },
-    "fields": {
-      "description": "Selector specifying which fields to include in a partial response.",
-      "location": "query",
-      "type": "string"
-    },
-    "alt": {
-      "enum": [
-        "json",
-        "media",
-        "proto"
-      ],
-      "location": "query",
-      "description": "Data format for response.",
-      "default": "json",
-      "enumDescriptions": [
-        "Responses with Content-Type of application/json",
-        "Media download with context-dependent Content-Type",
-        "Responses with Content-Type of application/x-protobuf"
-      ],
-      "type": "string"
-    },
-    "callback": {
-      "location": "query",
-      "type": "string",
-      "description": "JSONP"
-    },
-    "key": {
-      "description": "API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token.",
-      "type": "string",
-      "location": "query"
-    },
-    "access_token": {
-      "description": "OAuth access token.",
-      "type": "string",
-      "location": "query"
-    },
-    "quotaUser": {
-      "type": "string",
-      "location": "query",
-      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters."
-    },
-    "$.xgafv": {
-      "enumDescriptions": [
-        "v1 error format",
-        "v2 error format"
-      ],
-      "type": "string",
-      "location": "query",
-      "description": "V1 error format.",
-      "enum": [
-        "1",
-        "2"
-      ]
-    }
-  },
-  "baseUrl": "https://licensing.googleapis.com/",
-  "protocol": "rest",
-  "fullyEncodeReservedExpansion": true,
-  "title": "Enterprise License Manager API",
-  "revision": "20261116",
-  "version": "v1",
-  "resources": {
-    "licenseAssignments": {
-      "methods": {
-        "listForProductAndSku": {
-          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/users",
-          "id": "licensing.licenseAssignments.listForProductAndSku",
-          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/users",
-          "response": {
-            "$ref": "LicenseAssignmentList"
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/apps.licensing"
-          ],
-          "parameters": {
-            "maxResults": {
-              "minimum": "1",
-              "format": "uint32",
-              "type": "integer",
-              "description": "The `maxResults` query string determines how many entries are returned on each page of a large response. This is an optional parameter. The value must be a positive number.",
-              "location": "query",
-              "default": "100",
-              "maximum": "1000"
-            },
-            "customerId": {
-              "description": "The customer's unique ID as defined in the Admin console, such as `C00000000`. If the customer is suspended, the server returns an error.",
-              "type": "string",
-              "location": "query",
-              "required": true
-            },
-            "pageToken": {
-              "type": "string",
-              "description": "Token to fetch the next page of data. The `maxResults` query string is related to the `pageToken` since `maxResults` determines how many entries are returned on each page. This is an optional query string. If not specified, the server returns the first page.",
-              "location": "query",
-              "default": ""
-            },
-            "skuId": {
-              "type": "string",
-              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs.",
-              "location": "path",
-              "required": true
-            },
-            "productId": {
-              "location": "path",
-              "required": true,
-              "type": "string",
-              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs."
-            }
-          },
-          "parameterOrder": [
-            "productId",
-            "skuId",
-            "customerId"
-          ],
-          "httpMethod": "GET",
-          "description": "List all users assigned licenses for a specific product SKU."
+    "LicenseAssignment": {
+      "properties": {
+        "etags": {
+          "type": "string",
+          "description": "ETag of the resource."
         },
-        "delete": {
-          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
-          "response": {
-            "$ref": "Empty"
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/apps.licensing"
-          ],
-          "description": "Revoke a license.",
-          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
-          "parameters": {
-            "productId": {
-              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
-              "type": "string",
-              "location": "path",
-              "required": true
-            },
-            "userId": {
-              "description": "The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes.",
-              "location": "path",
-              "required": true,
-              "type": "string"
-            },
-            "skuId": {
-              "type": "string",
-              "location": "path",
-              "required": true,
-              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs."
-            }
-          },
-          "parameterOrder": [
-            "productId",
-            "skuId",
-            "userId"
-          ],
-          "httpMethod": "DELETE",
-          "id": "licensing.licenseAssignments.delete"
-        },
-        "insert": {
-          "id": "licensing.licenseAssignments.insert",
-          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/user",
-          "response": {
-            "$ref": "LicenseAssignment"
-          },
-          "httpMethod": "POST",
-          "parameters": {
-            "productId": {
-              "type": "string",
-              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
-              "location": "path",
-              "required": true
-            },
-            "skuId": {
-              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs.",
-              "location": "path",
-              "required": true,
-              "type": "string"
-            }
-          },
-          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/user",
-          "request": {
-            "$ref": "LicenseAssignmentInsert"
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/apps.licensing"
-          ],
-          "description": "Assign a license.",
-          "parameterOrder": [
-            "productId",
-            "skuId"
-          ]
-        },
-        "patch": {
-          "id": "licensing.licenseAssignments.patch",
-          "httpMethod": "PATCH",
-          "parameters": {
-            "productId": {
-              "location": "path",
-              "required": true,
-              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
-              "type": "string"
-            },
-            "skuId": {
-              "type": "string",
-              "location": "path",
-              "required": true,
-              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs."
-            },
-            "userId": {
-              "location": "path",
-              "required": true,
-              "description": "The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes.",
-              "type": "string"
-            }
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/apps.licensing"
-          ],
-          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
-          "description": "Reassign a user's product SKU with a different SKU in the same product. This method supports patch semantics.",
-          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
-          "request": {
-            "$ref": "LicenseAssignment"
-          },
-          "parameterOrder": [
-            "productId",
-            "skuId",
-            "userId"
-          ],
-          "response": {
-            "$ref": "LicenseAssignment"
+        "skuId": {
+          "type": "string",
+          "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs.",
+          "annotations": {
+            "required": [
+              "licensing.licenseAssignments.update"
+            ]
           }
         },
-        "get": {
-          "parameterOrder": [
-            "productId",
-            "skuId",
-            "userId"
-          ],
-          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
-          "description": "Get a specific user's license by product SKU.",
-          "scopes": [
-            "https://www.googleapis.com/auth/apps.licensing"
-          ],
-          "httpMethod": "GET",
-          "parameters": {
-            "productId": {
-              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
-              "location": "path",
-              "required": true,
-              "type": "string"
-            },
-            "skuId": {
-              "type": "string",
-              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs.",
-              "location": "path",
-              "required": true
-            },
-            "userId": {
-              "description": "The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes.",
-              "location": "path",
-              "required": true,
-              "type": "string"
-            }
-          },
-          "id": "licensing.licenseAssignments.get",
-          "response": {
-            "$ref": "LicenseAssignment"
-          },
-          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}"
+        "productId": {
+          "type": "string",
+          "description": "A product's unique identifier. For more information about products in this version of the API, see Product and SKU IDs.",
+          "annotations": {
+            "required": [
+              "licensing.licenseAssignments.update"
+            ]
+          }
         },
-        "update": {
-          "request": {
-            "$ref": "LicenseAssignment"
-          },
-          "description": "Reassign a user's product SKU with a different SKU in the same product.",
-          "scopes": [
-            "https://www.googleapis.com/auth/apps.licensing"
-          ],
-          "parameterOrder": [
-            "productId",
-            "skuId",
-            "userId"
-          ],
-          "parameters": {
-            "userId": {
-              "description": "The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes.",
-              "location": "path",
-              "required": true,
-              "type": "string"
-            },
-            "productId": {
-              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
-              "location": "path",
-              "required": true,
-              "type": "string"
-            },
-            "skuId": {
-              "type": "string",
-              "description": "A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs.",
-              "location": "path",
-              "required": true
-            }
-          },
-          "path": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
-          "flatPath": "apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}",
-          "httpMethod": "PUT",
-          "response": {
-            "$ref": "LicenseAssignment"
-          },
-          "id": "licensing.licenseAssignments.update"
+        "productName": {
+          "description": "Display Name of the product.",
+          "type": "string"
         },
-        "listForProduct": {
-          "scopes": [
-            "https://www.googleapis.com/auth/apps.licensing"
-          ],
-          "description": "List all users assigned licenses for a specific product SKU.",
-          "parameters": {
-            "customerId": {
-              "description": "The customer's unique ID as defined in the Admin console, such as `C00000000`. If the customer is suspended, the server returns an error.",
-              "type": "string",
-              "location": "query",
-              "required": true
-            },
-            "productId": {
-              "type": "string",
-              "description": "A product's unique identifier. For more information about products in this version of the API, see Products and SKUs.",
-              "location": "path",
-              "required": true
-            },
-            "maxResults": {
-              "location": "query",
-              "default": "100",
-              "maximum": "1000",
-              "type": "integer",
-              "minimum": "1",
-              "format": "uint32",
-              "description": "The `maxResults` query string determines how many entries are returned on each page of a large response. This is an optional parameter. The value must be a positive number."
-            },
-            "pageToken": {
-              "default": "",
-              "location": "query",
-              "description": "Token to fetch the next page of data. The `maxResults` query string is related to the `pageToken` since `maxResults` determines how many entries are returned on each page. This is an optional query string. If not specified, the server returns the first page.",
-              "type": "string"
-            }
-          },
-          "flatPath": "apps/licensing/v1/product/{productId}/users",
-          "path": "apps/licensing/v1/product/{productId}/users",
-          "id": "licensing.licenseAssignments.listForProduct",
-          "httpMethod": "GET",
-          "response": {
-            "$ref": "LicenseAssignmentList"
-          },
-          "parameterOrder": [
-            "productId",
-            "customerId"
-          ]
+        "kind": {
+          "description": "Identifies the resource as a LicenseAssignment, which is `licensing#licenseAssignment`.",
+          "default": "licensing#licenseAssignment",
+          "type": "string"
+        },
+        "selfLink": {
+          "type": "string",
+          "description": "Link to this page."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes.",
+          "annotations": {
+            "required": [
+              "licensing.licenseAssignments.update"
+            ]
+          }
+        },
+        "skuName": {
+          "type": "string",
+          "description": "Display Name of the sku of the product."
         }
-      }
+      },
+      "type": "object",
+      "description": "Representation of a license assignment.",
+      "id": "LicenseAssignment"
+    },
+    "LicenseAssignmentInsert": {
+      "description": "Representation of a license assignment.",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Email id of the user",
+          "annotations": {
+            "required": [
+              "licensing.licenseAssignments.insert"
+            ]
+          }
+        }
+      },
+      "type": "object",
+      "id": "LicenseAssignmentInsert"
     }
   },
-  "ownerName": "Google",
-  "batchPath": "batch",
   "ownerDomain": "google.com",
-  "rootUrl": "https://licensing.googleapis.com/",
-  "servicePath": "",
-  "id": "licensing:v1",
+  "ownerName": "Google",
   "basePath": "",
+  "baseUrl": "https://licensing.googleapis.com/",
+  "servicePath": "",
   "kind": "discovery#restDescription",
   "documentationLink": "https://developers.google.com/workspace/admin/licensing/",
+  "rootUrl": "https://licensing.googleapis.com/",
+  "title": "Enterprise License Manager API",
   "auth": {
     "oauth2": {
       "scopes": {
@@ -508,6 +509,5 @@
         }
       }
     }
-  },
-  "description": "The Google Enterprise License Manager API lets you manage Google Workspace and related licenses for all users of a customer that you manage."
+  }
 }
