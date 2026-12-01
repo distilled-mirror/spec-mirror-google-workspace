@@ -1,120 +1,4 @@
 {
-  "batchPath": "batch",
-  "mtlsRootUrl": "https://appsmarket.mtls.googleapis.com/",
-  "fullyEncodeReservedExpansion": true,
-  "icons": {
-    "x16": "http://www.google.com/images/icons/product/search-16.gif",
-    "x32": "http://www.google.com/images/icons/product/search-32.gif"
-  },
-  "ownerName": "Google",
-  "version_module": true,
-  "ownerDomain": "google.com",
-  "discoveryVersion": "v1",
-  "rootUrl": "https://appsmarket.googleapis.com/",
-  "version": "v2",
-  "schemas": {
-    "Editions": {
-      "id": "Editions",
-      "properties": {
-        "editionId": {
-          "deprecated": true,
-          "type": "string",
-          "description": "(Deprecated)"
-        },
-        "seatCount": {
-          "type": "integer",
-          "format": "int32",
-          "deprecated": true,
-          "description": "(Deprecated)"
-        },
-        "assignedSeats": {
-          "format": "int32",
-          "type": "integer",
-          "description": "(Deprecated)",
-          "deprecated": true
-        }
-      },
-      "type": "object"
-    },
-    "CustomerLicense": {
-      "type": "object",
-      "id": "CustomerLicense",
-      "properties": {
-        "id": {
-          "description": "The ID of the customer license.",
-          "type": "string"
-        },
-        "customerId": {
-          "description": "The domain name of the customer.",
-          "type": "string"
-        },
-        "kind": {
-          "description": "The type of API resource. This is always `appsmarket#customerLicense`.",
-          "type": "string"
-        },
-        "state": {
-          "type": "string",
-          "description": "The customer's license status. One of: - `ACTIVE`: The customer has a valid license. - `UNLICENSED`: There is no license. Either this customer has never installed your application or has deleted it."
-        },
-        "applicationId": {
-          "description": "The ID of the application corresponding to this license query.",
-          "type": "string"
-        },
-        "editions": {
-          "description": "(Deprecated)",
-          "items": {
-            "$ref": "Editions"
-          },
-          "type": "array",
-          "deprecated": true
-        }
-      }
-    },
-    "UserLicense": {
-      "properties": {
-        "id": {
-          "description": "The ID of the user license.",
-          "type": "string"
-        },
-        "customerId": {
-          "type": "string",
-          "description": "The domain name of the user."
-        },
-        "state": {
-          "description": "The user's licensing status. One of: - `ACTIVE`: The user has a valid license and should be permitted to use the application. - `UNLICENSED`: The administrator of this user's domain never assigned a seat for the application to this user. - `EXPIRED`: The administrator assigned a seat to this user, but the license is expired.",
-          "type": "string"
-        },
-        "editionId": {
-          "type": "string",
-          "deprecated": true,
-          "description": "(Deprecated)"
-        },
-        "enabled": {
-          "description": "The domain administrator has activated the application for this domain.",
-          "type": "boolean"
-        },
-        "kind": {
-          "description": "The type of API resource. This is always `appsmarket#userLicense`.",
-          "type": "string"
-        },
-        "applicationId": {
-          "type": "string",
-          "description": "The ID of the application corresponding to the license query."
-        },
-        "userId": {
-          "description": "The email address of the user.",
-          "type": "string"
-        }
-      },
-      "type": "object",
-      "id": "UserLicense"
-    }
-  },
-  "id": "appsmarket:v2",
-  "description": "Lets your Google Workspace Marketplace applications integrate with Google's installtion and licensing services. ",
-  "servicePath": "",
-  "title": "Google Workspace Marketplace API",
-  "protocol": "rest",
   "resources": {
     "userLicense": {
       "methods": {
@@ -122,89 +6,96 @@
           "response": {
             "$ref": "UserLicense"
           },
-          "httpMethod": "GET",
-          "path": "appsmarket/v2/userLicense/{applicationId}/{userId}",
+          "scopes": [
+            "https://www.googleapis.com/auth/appsmarketplace.license"
+          ],
           "parameterOrder": [
             "applicationId",
             "userId"
           ],
-          "id": "appsmarket.userLicense.get",
+          "httpMethod": "GET",
+          "path": "appsmarket/v2/userLicense/{applicationId}/{userId}",
+          "description": "Gets the user's licensing status to determine if they have permission to use a given app. For more information, see [Getting app installation and licensing details](https://developers.google.com/workspace/marketplace/example-calls-marketplace-api).",
+          "flatPath": "appsmarket/v2/userLicense/{applicationId}/{userId}",
           "parameters": {
-            "userId": {
+            "applicationId": {
+              "description": "The ID of the application.",
               "required": true,
               "type": "string",
-              "location": "path",
-              "description": "The ID of the user."
+              "location": "path"
             },
-            "applicationId": {
+            "userId": {
+              "description": "The ID of the user.",
+              "required": true,
               "location": "path",
-              "description": "The ID of the application.",
-              "type": "string",
-              "required": true
+              "type": "string"
             }
           },
-          "scopes": [
-            "https://www.googleapis.com/auth/appsmarketplace.license"
-          ],
-          "flatPath": "appsmarket/v2/userLicense/{applicationId}/{userId}",
-          "description": "Gets the user's licensing status to determine if they have permission to use a given app. For more information, see [Getting app installation and licensing details](https://developers.google.com/workspace/marketplace/example-calls-marketplace-api)."
+          "id": "appsmarket.userLicense.get"
         }
       }
     },
     "customerLicense": {
       "methods": {
         "get": {
-          "httpMethod": "GET",
-          "path": "appsmarket/v2/customerLicense/{applicationId}/{customerId}",
+          "id": "appsmarket.customerLicense.get",
+          "scopes": [
+            "https://www.googleapis.com/auth/appsmarketplace.license"
+          ],
           "parameters": {
             "applicationId": {
               "required": true,
+              "type": "string",
               "description": "The ID of the application.",
-              "location": "path",
-              "type": "string"
+              "location": "path"
             },
             "customerId": {
-              "description": "The ID of the customer.",
-              "location": "path",
               "required": true,
-              "type": "string"
+              "description": "The ID of the customer.",
+              "type": "string",
+              "location": "path"
             }
           },
           "parameterOrder": [
             "applicationId",
             "customerId"
           ],
+          "flatPath": "appsmarket/v2/customerLicense/{applicationId}/{customerId}",
+          "httpMethod": "GET",
+          "description": "Gets the customer's licensing status to determine if they have access to a given app. For more information, see [Getting app installation and licensing details](https://developers.google.com/workspace/marketplace/example-calls-marketplace-api).",
           "response": {
             "$ref": "CustomerLicense"
           },
-          "scopes": [
-            "https://www.googleapis.com/auth/appsmarketplace.license"
-          ],
-          "id": "appsmarket.customerLicense.get",
-          "description": "Gets the customer's licensing status to determine if they have access to a given app. For more information, see [Getting app installation and licensing details](https://developers.google.com/workspace/marketplace/example-calls-marketplace-api).",
-          "flatPath": "appsmarket/v2/customerLicense/{applicationId}/{customerId}"
+          "path": "appsmarket/v2/customerLicense/{applicationId}/{customerId}"
         }
       }
     }
   },
-  "documentationLink": "https://developers.google.com/workspace/marketplace",
-  "kind": "discovery#restDescription",
+  "batchPath": "batch",
   "revision": "20261116",
-  "baseUrl": "https://appsmarket.googleapis.com/",
+  "ownerDomain": "google.com",
+  "basePath": "",
+  "rootUrl": "https://appsmarket.googleapis.com/",
+  "id": "appsmarket:v2",
+  "mtlsRootUrl": "https://appsmarket.mtls.googleapis.com/",
+  "version": "v2",
+  "documentationLink": "https://developers.google.com/workspace/marketplace",
+  "name": "appsmarket",
   "parameters": {
-    "callback": {
-      "type": "string",
-      "description": "JSONP",
-      "location": "query"
-    },
-    "quotaUser": {
-      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters.",
+    "prettyPrint": {
+      "type": "boolean",
       "location": "query",
-      "type": "string"
+      "default": "true",
+      "description": "Returns response with indentations and line breaks."
     },
-    "uploadType": {
-      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\").",
+    "callback": {
+      "location": "query",
       "type": "string",
+      "description": "JSONP"
+    },
+    "oauth_token": {
+      "type": "string",
+      "description": "OAuth 2.0 token for the current user.",
       "location": "query"
     },
     "key": {
@@ -212,63 +103,64 @@
       "type": "string",
       "description": "API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token."
     },
-    "$.xgafv": {
-      "enum": [
-        "1",
-        "2"
-      ],
-      "enumDescriptions": [
-        "v1 error format",
-        "v2 error format"
-      ],
-      "type": "string",
+    "quotaUser": {
       "location": "query",
-      "description": "V1 error format."
-    },
-    "oauth_token": {
-      "location": "query",
-      "type": "string",
-      "description": "OAuth 2.0 token for the current user."
-    },
-    "prettyPrint": {
-      "description": "Returns response with indentations and line breaks.",
-      "default": "true",
-      "location": "query",
-      "type": "boolean"
-    },
-    "access_token": {
-      "location": "query",
-      "description": "OAuth access token.",
+      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters.",
       "type": "string"
-    },
-    "fields": {
-      "type": "string",
-      "location": "query",
-      "description": "Selector specifying which fields to include in a partial response."
     },
     "upload_protocol": {
       "location": "query",
       "description": "Upload protocol for media (e.g. \"raw\", \"multipart\").",
       "type": "string"
     },
-    "alt": {
-      "description": "Data format for response.",
+    "fields": {
       "location": "query",
-      "default": "json",
+      "description": "Selector specifying which fields to include in a partial response.",
+      "type": "string"
+    },
+    "uploadType": {
+      "type": "string",
+      "location": "query",
+      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\")."
+    },
+    "access_token": {
+      "type": "string",
+      "description": "OAuth access token.",
+      "location": "query"
+    },
+    "$.xgafv": {
+      "enumDescriptions": [
+        "v1 error format",
+        "v2 error format"
+      ],
+      "description": "V1 error format.",
+      "enum": [
+        "1",
+        "2"
+      ],
+      "type": "string",
+      "location": "query"
+    },
+    "alt": {
+      "type": "string",
+      "description": "Data format for response.",
       "enumDescriptions": [
         "Responses with Content-Type of application/json",
         "Media download with context-dependent Content-Type",
         "Responses with Content-Type of application/x-protobuf"
       ],
-      "type": "string",
       "enum": [
         "json",
         "media",
         "proto"
-      ]
+      ],
+      "location": "query",
+      "default": "json"
     }
   },
-  "name": "appsmarket",
+  "fullyEncodeReservedExpansion": true,
+  "canonicalName": "G Suite Marketplace API",
+  "ownerName": "Google",
   "auth": {
     "oauth2": {
       "scopes": {
@@ -278,6 +170,114 @@
       }
     }
   },
-  "basePath": "",
-  "canonicalName": "G Suite Marketplace API"
+  "version_module": true,
+  "baseUrl": "https://appsmarket.googleapis.com/",
+  "discoveryVersion": "v1",
+  "title": "Google Workspace Marketplace API",
+  "servicePath": "",
+  "kind": "discovery#restDescription",
+  "protocol": "rest",
+  "icons": {
+    "x16": "http://www.google.com/images/icons/product/search-16.gif",
+    "x32": "http://www.google.com/images/icons/product/search-32.gif"
+  },
+  "description": "Lets your Google Workspace Marketplace applications integrate with Google's installtion and licensing services. ",
+  "schemas": {
+    "Editions": {
+      "properties": {
+        "editionId": {
+          "description": "(Deprecated)",
+          "deprecated": true,
+          "type": "string"
+        },
+        "seatCount": {
+          "description": "(Deprecated)",
+          "format": "int32",
+          "type": "integer",
+          "deprecated": true
+        },
+        "assignedSeats": {
+          "deprecated": true,
+          "description": "(Deprecated)",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object",
+      "id": "Editions"
+    },
+    "CustomerLicense": {
+      "properties": {
+        "kind": {
+          "description": "The type of API resource. This is always `appsmarket#customerLicense`.",
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "description": "The ID of the customer license."
+        },
+        "editions": {
+          "description": "(Deprecated)",
+          "type": "array",
+          "items": {
+            "$ref": "Editions"
+          },
+          "deprecated": true
+        },
+        "state": {
+          "description": "The customer's license status. One of: - `ACTIVE`: The customer has a valid license. - `UNLICENSED`: There is no license. Either this customer has never installed your application or has deleted it.",
+          "type": "string"
+        },
+        "applicationId": {
+          "description": "The ID of the application corresponding to this license query.",
+          "type": "string"
+        },
+        "customerId": {
+          "description": "The domain name of the customer.",
+          "type": "string"
+        }
+      },
+      "id": "CustomerLicense",
+      "type": "object"
+    },
+    "UserLicense": {
+      "id": "UserLicense",
+      "properties": {
+        "userId": {
+          "description": "The email address of the user.",
+          "type": "string"
+        },
+        "enabled": {
+          "description": "The domain administrator has activated the application for this domain.",
+          "type": "boolean"
+        },
+        "state": {
+          "description": "The user's licensing status. One of: - `ACTIVE`: The user has a valid license and should be permitted to use the application. - `UNLICENSED`: The administrator of this user's domain never assigned a seat for the application to this user. - `EXPIRED`: The administrator assigned a seat to this user, but the license is expired.",
+          "type": "string"
+        },
+        "customerId": {
+          "type": "string",
+          "description": "The domain name of the user."
+        },
+        "kind": {
+          "type": "string",
+          "description": "The type of API resource. This is always `appsmarket#userLicense`."
+        },
+        "applicationId": {
+          "type": "string",
+          "description": "The ID of the application corresponding to the license query."
+        },
+        "id": {
+          "description": "The ID of the user license.",
+          "type": "string"
+        },
+        "editionId": {
+          "description": "(Deprecated)",
+          "deprecated": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
 }
