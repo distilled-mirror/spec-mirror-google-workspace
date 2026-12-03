@@ -1,764 +1,17 @@
 {
-  "mtlsRootUrl": "https://script.mtls.googleapis.com/",
-  "resources": {
-    "scripts": {
-      "methods": {
-        "run": {
-          "parameters": {
-            "scriptId": {
-              "description": "The script ID of the script to be executed. Find the script ID on the **Project settings** page under \"IDs.\" As multiple executable APIs can be deployed in new IDE for same script, this field should be populated with DeploymentID generated while deploying in new IDE instead of script ID.",
-              "type": "string",
-              "required": true,
-              "location": "path"
-            }
-          },
-          "httpMethod": "POST",
-          "request": {
-            "$ref": "ExecutionRequest"
-          },
-          "path": "v1/scripts/{scriptId}:run",
-          "description": "",
-          "parameterOrder": [
-            "scriptId"
-          ],
-          "scopes": [
-            "https://mail.google.com/",
-            "https://www.google.com/calendar/feeds",
-            "https://www.google.com/m8/feeds",
-            "https://www.googleapis.com/auth/admin.directory.group",
-            "https://www.googleapis.com/auth/admin.directory.user",
-            "https://www.googleapis.com/auth/documents",
-            "https://www.googleapis.com/auth/drive",
-            "https://www.googleapis.com/auth/forms",
-            "https://www.googleapis.com/auth/forms.currentonly",
-            "https://www.googleapis.com/auth/groups",
-            "https://www.googleapis.com/auth/spreadsheets",
-            "https://www.googleapis.com/auth/userinfo.email"
-          ],
-          "flatPath": "v1/scripts/{scriptId}:run",
-          "id": "script.scripts.run",
-          "response": {
-            "$ref": "Operation"
-          }
-        }
-      }
-    },
-    "projects": {
-      "methods": {
-        "getMetrics": {
-          "response": {
-            "$ref": "Metrics"
-          },
-          "parameters": {
-            "metricsFilter.deploymentId": {
-              "location": "query",
-              "type": "string",
-              "description": "Optional field indicating a specific deployment to retrieve metrics from."
-            },
-            "metricsGranularity": {
-              "type": "string",
-              "location": "query",
-              "description": "Required field indicating what granularity of metrics are returned.",
-              "enumDescriptions": [
-                "Default metric granularity used to query no metrics.",
-                "Represents weekly metrics.",
-                "Represents daily metrics over a period of 7 days."
-              ],
-              "enum": [
-                "UNSPECIFIED_GRANULARITY",
-                "WEEKLY",
-                "DAILY"
-              ]
-            },
-            "scriptId": {
-              "type": "string",
-              "description": "Required field indicating the script to get metrics for.",
-              "required": true,
-              "location": "path"
-            }
-          },
-          "httpMethod": "GET",
-          "flatPath": "v1/projects/{scriptId}/metrics",
-          "description": "Get metrics data for scripts, such as number of executions and active users.",
-          "scopes": [
-            "https://www.googleapis.com/auth/script.metrics"
-          ],
-          "id": "script.projects.getMetrics",
-          "parameterOrder": [
-            "scriptId"
-          ],
-          "path": "v1/projects/{scriptId}/metrics"
-        },
-        "create": {
-          "request": {
-            "$ref": "CreateProjectRequest"
-          },
-          "parameters": {},
-          "flatPath": "v1/projects",
-          "scopes": [
-            "https://www.googleapis.com/auth/script.projects"
-          ],
-          "response": {
-            "$ref": "Project"
-          },
-          "description": "Creates a new, empty script project with no script files and a base manifest file.",
-          "httpMethod": "POST",
-          "parameterOrder": [],
-          "id": "script.projects.create",
-          "path": "v1/projects"
-        },
-        "getContent": {
-          "id": "script.projects.getContent",
-          "path": "v1/projects/{scriptId}/content",
-          "description": "Gets the content of the script project, including the code source and metadata for each script file.",
-          "response": {
-            "$ref": "Content"
-          },
-          "parameterOrder": [
-            "scriptId"
-          ],
-          "flatPath": "v1/projects/{scriptId}/content",
-          "httpMethod": "GET",
-          "scopes": [
-            "https://www.googleapis.com/auth/script.projects",
-            "https://www.googleapis.com/auth/script.projects.readonly"
-          ],
-          "parameters": {
-            "scriptId": {
-              "location": "path",
-              "required": true,
-              "type": "string",
-              "description": "The script project's Drive ID."
-            },
-            "versionNumber": {
-              "format": "int32",
-              "location": "query",
-              "description": "The version number of the project to retrieve. If not provided, the project's HEAD version is returned.",
-              "type": "integer"
-            }
-          }
-        },
-        "updateContent": {
-          "description": "Updates the content of the specified script project. This content is stored as the HEAD version, and is used when the script is executed as a trigger, in the script editor, in add-on preview mode, or as a web app or Apps Script API in development mode. This clears all the existing files in the project.",
-          "path": "v1/projects/{scriptId}/content",
-          "parameters": {
-            "scriptId": {
-              "required": true,
-              "type": "string",
-              "description": "The script project's Drive ID.",
-              "location": "path"
-            }
-          },
-          "flatPath": "v1/projects/{scriptId}/content",
-          "httpMethod": "PUT",
-          "response": {
-            "$ref": "Content"
-          },
-          "id": "script.projects.updateContent",
-          "scopes": [
-            "https://www.googleapis.com/auth/script.projects"
-          ],
-          "request": {
-            "$ref": "Content"
-          },
-          "parameterOrder": [
-            "scriptId"
-          ]
-        },
-        "get": {
-          "id": "script.projects.get",
-          "scopes": [
-            "https://www.googleapis.com/auth/script.projects",
-            "https://www.googleapis.com/auth/script.projects.readonly"
-          ],
-          "description": "Gets a script project's metadata.",
-          "flatPath": "v1/projects/{scriptId}",
-          "path": "v1/projects/{scriptId}",
-          "response": {
-            "$ref": "Project"
-          },
-          "httpMethod": "GET",
-          "parameterOrder": [
-            "scriptId"
-          ],
-          "parameters": {
-            "scriptId": {
-              "location": "path",
-              "description": "The script project's Drive ID.",
-              "required": true,
-              "type": "string"
-            }
-          }
-        }
-      },
-      "resources": {
-        "deployments": {
-          "methods": {
-            "list": {
-              "httpMethod": "GET",
-              "parameterOrder": [
-                "scriptId"
-              ],
-              "path": "v1/projects/{scriptId}/deployments",
-              "parameters": {
-                "pageToken": {
-                  "location": "query",
-                  "description": "The token for continuing a previous list request on the next page. This should be set to the value of `nextPageToken` from a previous response.",
-                  "type": "string"
-                },
-                "pageSize": {
-                  "format": "int32",
-                  "description": "The maximum number of deployments on each returned page. Defaults to 50.",
-                  "type": "integer",
-                  "location": "query"
-                },
-                "scriptId": {
-                  "type": "string",
-                  "location": "path",
-                  "description": "The script project's Drive ID.",
-                  "required": true
-                }
-              },
-              "scopes": [
-                "https://www.googleapis.com/auth/script.deployments",
-                "https://www.googleapis.com/auth/script.deployments.readonly"
-              ],
-              "id": "script.projects.deployments.list",
-              "response": {
-                "$ref": "ListDeploymentsResponse"
-              },
-              "description": "Lists the deployments of an Apps Script project.",
-              "flatPath": "v1/projects/{scriptId}/deployments"
-            },
-            "get": {
-              "id": "script.projects.deployments.get",
-              "path": "v1/projects/{scriptId}/deployments/{deploymentId}",
-              "description": "Gets a deployment of an Apps Script project.",
-              "parameters": {
-                "deploymentId": {
-                  "required": true,
-                  "location": "path",
-                  "type": "string",
-                  "description": "The deployment ID."
-                },
-                "scriptId": {
-                  "description": "The script project's Drive ID.",
-                  "required": true,
-                  "location": "path",
-                  "type": "string"
-                }
-              },
-              "response": {
-                "$ref": "Deployment"
-              },
-              "scopes": [
-                "https://www.googleapis.com/auth/script.deployments",
-                "https://www.googleapis.com/auth/script.deployments.readonly"
-              ],
-              "parameterOrder": [
-                "scriptId",
-                "deploymentId"
-              ],
-              "httpMethod": "GET",
-              "flatPath": "v1/projects/{scriptId}/deployments/{deploymentId}"
-            },
-            "create": {
-              "parameterOrder": [
-                "scriptId"
-              ],
-              "scopes": [
-                "https://www.googleapis.com/auth/script.deployments"
-              ],
-              "path": "v1/projects/{scriptId}/deployments",
-              "description": "Creates a deployment of an Apps Script project.",
-              "response": {
-                "$ref": "Deployment"
-              },
-              "httpMethod": "POST",
-              "request": {
-                "$ref": "DeploymentConfig"
-              },
-              "flatPath": "v1/projects/{scriptId}/deployments",
-              "id": "script.projects.deployments.create",
-              "parameters": {
-                "scriptId": {
-                  "type": "string",
-                  "description": "The script project's Drive ID.",
-                  "required": true,
-                  "location": "path"
-                }
-              }
-            },
-            "delete": {
-              "description": "Deletes a deployment of an Apps Script project.",
-              "id": "script.projects.deployments.delete",
-              "parameterOrder": [
-                "scriptId",
-                "deploymentId"
-              ],
-              "scopes": [
-                "https://www.googleapis.com/auth/script.deployments"
-              ],
-              "path": "v1/projects/{scriptId}/deployments/{deploymentId}",
-              "response": {
-                "$ref": "Empty"
-              },
-              "parameters": {
-                "scriptId": {
-                  "type": "string",
-                  "required": true,
-                  "description": "The script project's Drive ID.",
-                  "location": "path"
-                },
-                "deploymentId": {
-                  "description": "The deployment ID to be undeployed.",
-                  "type": "string",
-                  "required": true,
-                  "location": "path"
-                }
-              },
-              "flatPath": "v1/projects/{scriptId}/deployments/{deploymentId}",
-              "httpMethod": "DELETE"
-            },
-            "update": {
-              "request": {
-                "$ref": "UpdateDeploymentRequest"
-              },
-              "flatPath": "v1/projects/{scriptId}/deployments/{deploymentId}",
-              "parameters": {
-                "deploymentId": {
-                  "description": "The deployment ID for this deployment.",
-                  "type": "string",
-                  "required": true,
-                  "location": "path"
-                },
-                "scriptId": {
-                  "location": "path",
-                  "description": "The script project's Drive ID.",
-                  "type": "string",
-                  "required": true
-                }
-              },
-              "scopes": [
-                "https://www.googleapis.com/auth/script.deployments"
-              ],
-              "id": "script.projects.deployments.update",
-              "response": {
-                "$ref": "Deployment"
-              },
-              "description": "Updates a deployment of an Apps Script project.",
-              "httpMethod": "PUT",
-              "path": "v1/projects/{scriptId}/deployments/{deploymentId}",
-              "parameterOrder": [
-                "scriptId",
-                "deploymentId"
-              ]
-            }
-          }
-        },
-        "versions": {
-          "methods": {
-            "get": {
-              "response": {
-                "$ref": "Version"
-              },
-              "description": "Gets a version of a script project.",
-              "flatPath": "v1/projects/{scriptId}/versions/{versionNumber}",
-              "path": "v1/projects/{scriptId}/versions/{versionNumber}",
-              "parameters": {
-                "versionNumber": {
-                  "required": true,
-                  "location": "path",
-                  "type": "integer",
-                  "description": "The version number.",
-                  "format": "int32"
-                },
-                "scriptId": {
-                  "type": "string",
-                  "required": true,
-                  "description": "The script project's Drive ID.",
-                  "location": "path"
-                }
-              },
-              "scopes": [
-                "https://www.googleapis.com/auth/script.projects",
-                "https://www.googleapis.com/auth/script.projects.readonly"
-              ],
-              "parameterOrder": [
-                "scriptId",
-                "versionNumber"
-              ],
-              "httpMethod": "GET",
-              "id": "script.projects.versions.get"
-            },
-            "create": {
-              "parameterOrder": [
-                "scriptId"
-              ],
-              "parameters": {
-                "scriptId": {
-                  "location": "path",
-                  "required": true,
-                  "description": "The script project's Drive ID.",
-                  "type": "string"
-                }
-              },
-              "flatPath": "v1/projects/{scriptId}/versions",
-              "httpMethod": "POST",
-              "response": {
-                "$ref": "Version"
-              },
-              "scopes": [
-                "https://www.googleapis.com/auth/script.projects"
-              ],
-              "id": "script.projects.versions.create",
-              "request": {
-                "$ref": "Version"
-              },
-              "path": "v1/projects/{scriptId}/versions",
-              "description": "Creates a new immutable version using the current code, with a unique version number."
-            },
-            "list": {
-              "response": {
-                "$ref": "ListVersionsResponse"
-              },
-              "path": "v1/projects/{scriptId}/versions",
-              "httpMethod": "GET",
-              "parameters": {
-                "scriptId": {
-                  "description": "The script project's Drive ID.",
-                  "location": "path",
-                  "required": true,
-                  "type": "string"
-                },
-                "pageSize": {
-                  "type": "integer",
-                  "description": "The maximum number of versions on each returned page. Defaults to 50.",
-                  "location": "query",
-                  "format": "int32"
-                },
-                "pageToken": {
-                  "location": "query",
-                  "description": "The token for continuing a previous list request on the next page. This should be set to the value of `nextPageToken` from a previous response.",
-                  "type": "string"
-                }
-              },
-              "flatPath": "v1/projects/{scriptId}/versions",
-              "id": "script.projects.versions.list",
-              "parameterOrder": [
-                "scriptId"
-              ],
-              "scopes": [
-                "https://www.googleapis.com/auth/script.projects",
-                "https://www.googleapis.com/auth/script.projects.readonly"
-              ],
-              "description": "List the versions of a script project."
-            }
-          }
-        }
-      }
-    },
-    "processes": {
-      "methods": {
-        "listScriptProcesses": {
-          "id": "script.processes.listScriptProcesses",
-          "parameterOrder": [],
-          "flatPath": "v1/processes:listScriptProcesses",
-          "response": {
-            "$ref": "ListScriptProcessesResponse"
-          },
-          "httpMethod": "GET",
-          "description": "List information about a script's executed processes, such as process type and current status.",
-          "scopes": [
-            "https://www.googleapis.com/auth/script.processes"
-          ],
-          "parameters": {
-            "scriptProcessFilter.deploymentId": {
-              "description": "Optional field used to limit returned processes to those originating from projects with a specific deployment ID.",
-              "type": "string",
-              "location": "query"
-            },
-            "scriptProcessFilter.startTime": {
-              "location": "query",
-              "format": "google-datetime",
-              "type": "string",
-              "description": "Optional field used to limit returned processes to those that were started on or after the given timestamp."
-            },
-            "scriptProcessFilter.statuses": {
-              "location": "query",
-              "enumDescriptions": [
-                "Unspecified status.",
-                "The process is currently running.",
-                "The process has paused.",
-                "The process has completed.",
-                "The process was cancelled.",
-                "The process failed.",
-                "The process timed out.",
-                "Process status unknown.",
-                "The process is delayed, waiting for quota.",
-                "AppsScript executions are disabled by Admin."
-              ],
-              "enum": [
-                "PROCESS_STATUS_UNSPECIFIED",
-                "RUNNING",
-                "PAUSED",
-                "COMPLETED",
-                "CANCELED",
-                "FAILED",
-                "TIMED_OUT",
-                "UNKNOWN",
-                "DELAYED",
-                "EXECUTION_DISABLED"
-              ],
-              "type": "string",
-              "description": "Optional field used to limit returned processes to those having one of the specified process statuses.",
-              "repeated": true
-            },
-            "pageSize": {
-              "type": "integer",
-              "description": "The maximum number of returned processes per page of results. Defaults to 50.",
-              "location": "query",
-              "format": "int32"
-            },
-            "scriptProcessFilter.functionName": {
-              "location": "query",
-              "type": "string",
-              "description": "Optional field used to limit returned processes to those originating from a script function with the given function name."
-            },
-            "scriptId": {
-              "description": "The script ID of the project whose processes are listed.",
-              "location": "query",
-              "type": "string"
-            },
-            "scriptProcessFilter.endTime": {
-              "type": "string",
-              "location": "query",
-              "description": "Optional field used to limit returned processes to those that completed on or before the given timestamp.",
-              "format": "google-datetime"
-            },
-            "pageToken": {
-              "location": "query",
-              "type": "string",
-              "description": "The token for continuing a previous list request on the next page. This should be set to the value of `nextPageToken` from a previous response."
-            },
-            "scriptProcessFilter.userAccessLevels": {
-              "location": "query",
-              "description": "Optional field used to limit returned processes to those having one of the specified user access levels.",
-              "enum": [
-                "USER_ACCESS_LEVEL_UNSPECIFIED",
-                "NONE",
-                "READ",
-                "WRITE",
-                "OWNER"
-              ],
-              "enumDescriptions": [
-                "User access level unspecified",
-                "The user has no access.",
-                "The user has read-only access.",
-                "The user has write access.",
-                "The user is an owner."
-              ],
-              "repeated": true,
-              "type": "string"
-            },
-            "scriptProcessFilter.types": {
-              "repeated": true,
-              "enumDescriptions": [
-                "Unspecified type.",
-                "The process was started from an add-on entry point.",
-                "The process was started using the Apps Script API.",
-                "The process was started from a time-based trigger.",
-                "The process was started from an event-based trigger.",
-                "The process was started from a web app entry point.",
-                "The process was started using the Apps Script IDE.",
-                "The process was started from a G Suite simple trigger.",
-                "The process was started from a G Suite menu item.",
-                "The process was started as a task in a batch job."
-              ],
-              "enum": [
-                "PROCESS_TYPE_UNSPECIFIED",
-                "ADD_ON",
-                "EXECUTION_API",
-                "TIME_DRIVEN",
-                "TRIGGER",
-                "WEBAPP",
-                "EDITOR",
-                "SIMPLE_TRIGGER",
-                "MENU",
-                "BATCH_TASK"
-              ],
-              "location": "query",
-              "description": "Optional field used to limit returned processes to those having one of the specified process types.",
-              "type": "string"
-            }
-          },
-          "path": "v1/processes:listScriptProcesses"
-        },
-        "list": {
-          "parameterOrder": [],
-          "description": "List information about processes made by or on behalf of a user, such as process type and current status.",
-          "response": {
-            "$ref": "ListUserProcessesResponse"
-          },
-          "parameters": {
-            "pageSize": {
-              "description": "The maximum number of returned processes per page of results. Defaults to 50.",
-              "type": "integer",
-              "location": "query",
-              "format": "int32"
-            },
-            "userProcessFilter.projectName": {
-              "type": "string",
-              "location": "query",
-              "description": "Optional field used to limit returned processes to those originating from projects with project names containing a specific string."
-            },
-            "userProcessFilter.endTime": {
-              "location": "query",
-              "format": "google-datetime",
-              "type": "string",
-              "description": "Optional field used to limit returned processes to those that completed on or before the given timestamp."
-            },
-            "userProcessFilter.scriptId": {
-              "type": "string",
-              "description": "Optional field used to limit returned processes to those originating from projects with a specific script ID.",
-              "location": "query"
-            },
-            "userProcessFilter.statuses": {
-              "description": "Optional field used to limit returned processes to those having one of the specified process statuses.",
-              "repeated": true,
-              "enum": [
-                "PROCESS_STATUS_UNSPECIFIED",
-                "RUNNING",
-                "PAUSED",
-                "COMPLETED",
-                "CANCELED",
-                "FAILED",
-                "TIMED_OUT",
-                "UNKNOWN",
-                "DELAYED",
-                "EXECUTION_DISABLED"
-              ],
-              "enumDescriptions": [
-                "Unspecified status.",
-                "The process is currently running.",
-                "The process has paused.",
-                "The process has completed.",
-                "The process was cancelled.",
-                "The process failed.",
-                "The process timed out.",
-                "Process status unknown.",
-                "The process is delayed, waiting for quota.",
-                "AppsScript executions are disabled by Admin."
-              ],
-              "type": "string",
-              "location": "query"
-            },
-            "userProcessFilter.deploymentId": {
-              "location": "query",
-              "description": "Optional field used to limit returned processes to those originating from projects with a specific deployment ID.",
-              "type": "string"
-            },
-            "userProcessFilter.types": {
-              "enum": [
-                "PROCESS_TYPE_UNSPECIFIED",
-                "ADD_ON",
-                "EXECUTION_API",
-                "TIME_DRIVEN",
-                "TRIGGER",
-                "WEBAPP",
-                "EDITOR",
-                "SIMPLE_TRIGGER",
-                "MENU",
-                "BATCH_TASK"
-              ],
-              "enumDescriptions": [
-                "Unspecified type.",
-                "The process was started from an add-on entry point.",
-                "The process was started using the Apps Script API.",
-                "The process was started from a time-based trigger.",
-                "The process was started from an event-based trigger.",
-                "The process was started from a web app entry point.",
-                "The process was started using the Apps Script IDE.",
-                "The process was started from a G Suite simple trigger.",
-                "The process was started from a G Suite menu item.",
-                "The process was started as a task in a batch job."
-              ],
-              "repeated": true,
-              "description": "Optional field used to limit returned processes to those having one of the specified process types.",
-              "type": "string",
-              "location": "query"
-            },
-            "userProcessFilter.userAccessLevels": {
-              "description": "Optional field used to limit returned processes to those having one of the specified user access levels.",
-              "enumDescriptions": [
-                "User access level unspecified",
-                "The user has no access.",
-                "The user has read-only access.",
-                "The user has write access.",
-                "The user is an owner."
-              ],
-              "location": "query",
-              "type": "string",
-              "repeated": true,
-              "enum": [
-                "USER_ACCESS_LEVEL_UNSPECIFIED",
-                "NONE",
-                "READ",
-                "WRITE",
-                "OWNER"
-              ]
-            },
-            "userProcessFilter.functionName": {
-              "location": "query",
-              "type": "string",
-              "description": "Optional field used to limit returned processes to those originating from a script function with the given function name."
-            },
-            "userProcessFilter.startTime": {
-              "type": "string",
-              "location": "query",
-              "format": "google-datetime",
-              "description": "Optional field used to limit returned processes to those that were started on or after the given timestamp."
-            },
-            "pageToken": {
-              "type": "string",
-              "location": "query",
-              "description": "The token for continuing a previous list request on the next page. This should be set to the value of `nextPageToken` from a previous response."
-            }
-          },
-          "flatPath": "v1/processes",
-          "httpMethod": "GET",
-          "path": "v1/processes",
-          "scopes": [
-            "https://www.googleapis.com/auth/script.processes"
-          ],
-          "id": "script.processes.list"
-        }
-      }
-    }
+  "id": "script:v1",
+  "documentationLink": "https://developers.google.com/apps-script/api/",
+  "icons": {
+    "x16": "http://www.google.com/images/icons/product/search-16.gif",
+    "x32": "http://www.google.com/images/icons/product/search-32.gif"
   },
+  "kind": "discovery#restDescription",
+  "rootUrl": "https://script.googleapis.com/",
   "auth": {
     "oauth2": {
       "scopes": {
-        "https://www.googleapis.com/auth/documents": {
-          "description": "See, edit, create, and delete all your Google Docs documents"
-        },
-        "https://www.googleapis.com/auth/script.deployments": {
-          "description": "Create and update Google Apps Script deployments"
-        },
-        "https://www.google.com/m8/feeds": {
-          "description": "See, edit, download, and permanently delete your contacts"
-        },
-        "https://www.googleapis.com/auth/groups": {
-          "description": "View and manage your Google Groups"
-        },
-        "https://www.googleapis.com/auth/userinfo.email": {
-          "description": "See your primary Google Account email address"
-        },
-        "https://www.googleapis.com/auth/script.metrics": {
-          "description": "View Google Apps Script project's metrics"
-        },
-        "https://www.googleapis.com/auth/script.projects.readonly": {
-          "description": "View Google Apps Script projects"
+        "https://www.googleapis.com/auth/forms.currentonly": {
+          "description": "View and manage forms that this application has been installed in"
         },
         "https://mail.google.com/": {
           "description": "Read, compose, send, and permanently delete all your email from Gmail"
@@ -766,173 +19,167 @@
         "https://www.googleapis.com/auth/script.processes": {
           "description": "View Google Apps Script processes"
         },
-        "https://www.googleapis.com/auth/forms.currentonly": {
-          "description": "View and manage forms that this application has been installed in"
+        "https://www.googleapis.com/auth/admin.directory.user": {
+          "description": "View and manage the provisioning of users on your domain"
         },
-        "https://www.google.com/calendar/feeds": {
-          "description": "See, edit, share, and permanently delete all the calendars you can access using Google Calendar"
+        "https://www.googleapis.com/auth/script.metrics": {
+          "description": "View Google Apps Script project's metrics"
         },
-        "https://www.googleapis.com/auth/script.deployments.readonly": {
-          "description": "View Google Apps Script deployments"
-        },
-        "https://www.googleapis.com/auth/forms": {
-          "description": "View and manage your forms in Google Drive"
+        "https://www.google.com/m8/feeds": {
+          "description": "See, edit, download, and permanently delete your contacts"
         },
         "https://www.googleapis.com/auth/spreadsheets": {
           "description": "See, edit, create, and delete all your Google Sheets spreadsheets"
         },
-        "https://www.googleapis.com/auth/script.projects": {
-          "description": "Create and update Google Apps Script projects"
-        },
-        "https://www.googleapis.com/auth/admin.directory.user": {
-          "description": "View and manage the provisioning of users on your domain"
+        "https://www.googleapis.com/auth/groups": {
+          "description": "View and manage your Google Groups"
         },
         "https://www.googleapis.com/auth/admin.directory.group": {
           "description": "View and manage the provisioning of groups on your domain"
         },
+        "https://www.googleapis.com/auth/script.projects": {
+          "description": "Create and update Google Apps Script projects"
+        },
+        "https://www.googleapis.com/auth/script.deployments.readonly": {
+          "description": "View Google Apps Script deployments"
+        },
         "https://www.googleapis.com/auth/drive": {
           "description": "See, edit, create, and delete all of your Google Drive files"
+        },
+        "https://www.googleapis.com/auth/documents": {
+          "description": "See, edit, create, and delete all your Google Docs documents"
+        },
+        "https://www.googleapis.com/auth/userinfo.email": {
+          "description": "See your primary Google Account email address"
+        },
+        "https://www.googleapis.com/auth/script.projects.readonly": {
+          "description": "View Google Apps Script projects"
+        },
+        "https://www.google.com/calendar/feeds": {
+          "description": "See, edit, share, and permanently delete all the calendars you can access using Google Calendar"
+        },
+        "https://www.googleapis.com/auth/script.deployments": {
+          "description": "Create and update Google Apps Script deployments"
+        },
+        "https://www.googleapis.com/auth/forms": {
+          "description": "View and manage your forms in Google Drive"
         }
       }
     }
   },
-  "baseUrl": "https://script.googleapis.com/",
-  "servicePath": "",
-  "kind": "discovery#restDescription",
-  "basePath": "",
-  "description": "Manages and executes Google Apps Script projects. ",
-  "documentationLink": "https://developers.google.com/apps-script/api/",
-  "revision": "20261106",
-  "rootUrl": "https://script.googleapis.com/",
-  "fullyEncodeReservedExpansion": true,
-  "parameters": {
-    "callback": {
-      "description": "JSONP",
-      "location": "query",
-      "type": "string"
-    },
-    "oauth_token": {
-      "description": "OAuth 2.0 token for the current user.",
-      "location": "query",
-      "type": "string"
-    },
-    "key": {
-      "location": "query",
-      "type": "string",
-      "description": "API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token."
-    },
-    "$.xgafv": {
-      "description": "V1 error format.",
-      "enum": [
-        "1",
-        "2"
-      ],
-      "enumDescriptions": [
-        "v1 error format",
-        "v2 error format"
-      ],
-      "location": "query",
-      "type": "string"
-    },
-    "quotaUser": {
-      "location": "query",
-      "type": "string",
-      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters."
-    },
-    "alt": {
-      "description": "Data format for response.",
-      "enumDescriptions": [
-        "Responses with Content-Type of application/json",
-        "Media download with context-dependent Content-Type",
-        "Responses with Content-Type of application/x-protobuf"
-      ],
-      "type": "string",
-      "default": "json",
-      "location": "query",
-      "enum": [
-        "json",
-        "media",
-        "proto"
-      ]
-    },
-    "upload_protocol": {
-      "description": "Upload protocol for media (e.g. \"raw\", \"multipart\").",
-      "type": "string",
-      "location": "query"
-    },
-    "access_token": {
-      "description": "OAuth access token.",
-      "type": "string",
-      "location": "query"
-    },
-    "uploadType": {
-      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\").",
-      "location": "query",
-      "type": "string"
-    },
-    "prettyPrint": {
-      "default": "true",
-      "type": "boolean",
-      "location": "query",
-      "description": "Returns response with indentations and line breaks."
-    },
-    "fields": {
-      "description": "Selector specifying which fields to include in a partial response.",
-      "location": "query",
-      "type": "string"
-    }
-  },
-  "batchPath": "batch",
-  "ownerDomain": "google.com",
-  "protocol": "rest",
-  "id": "script:v1",
-  "discoveryVersion": "v1",
-  "version": "v1",
-  "name": "script",
+  "canonicalName": "Script",
   "schemas": {
-    "EntryPoint": {
-      "type": "object",
+    "Deployment": {
+      "id": "Deployment",
       "properties": {
-        "addOn": {
-          "$ref": "GoogleAppsScriptTypeAddOnEntryPoint",
-          "description": "Add-on properties."
-        },
-        "entryPointType": {
+        "updateTime": {
+          "format": "google-datetime",
           "type": "string",
-          "enum": [
-            "ENTRY_POINT_TYPE_UNSPECIFIED",
-            "WEB_APP",
-            "EXECUTION_API",
-            "ADD_ON"
-          ],
-          "description": "The type of the entry point.",
-          "enumDescriptions": [
-            "An unspecified entry point.",
-            "A web application entry point.",
-            "An API executable entry point.",
-            "An Add-On entry point."
-          ]
+          "description": "Last modified date time stamp."
         },
-        "webApp": {
-          "description": "An entry point specification for web apps.",
-          "$ref": "GoogleAppsScriptTypeWebAppEntryPoint"
+        "deploymentConfig": {
+          "description": "The deployment configuration.",
+          "$ref": "DeploymentConfig"
         },
-        "executionApi": {
-          "$ref": "GoogleAppsScriptTypeExecutionApiEntryPoint",
-          "description": "An entry point specification for Apps Script API execution calls."
+        "entryPoints": {
+          "items": {
+            "$ref": "EntryPoint"
+          },
+          "description": "The deployment's entry points.",
+          "type": "array"
+        },
+        "deploymentId": {
+          "description": "The deployment ID for this deployment.",
+          "type": "string"
         }
       },
-      "id": "EntryPoint",
-      "description": "A configuration that defines how a deployment is accessed externally."
+      "description": "Representation of a single script deployment.",
+      "type": "object"
+    },
+    "ExecutionError": {
+      "id": "ExecutionError",
+      "description": "An object that provides information about the nature of an error resulting from an attempted execution of a script function using the Apps Script API. If a run call succeeds but the script function (or Apps Script itself) throws an exception, the response body's error field contains a Status object. The `Status` object's `details` field contains an array with a single one of these `ExecutionError` objects.",
+      "type": "object",
+      "properties": {
+        "errorType": {
+          "description": "The error type, for example `TypeError` or `ReferenceError`. If the error type is unavailable, this field is not included.",
+          "type": "string"
+        },
+        "errorMessage": {
+          "type": "string",
+          "description": "The error message thrown by Apps Script, usually localized into the user's language."
+        },
+        "scriptStackTraceElements": {
+          "description": "An array of objects that provide a stack trace through the script to show where the execution failed, with the deepest call first.",
+          "type": "array",
+          "items": {
+            "$ref": "ScriptStackTraceElement"
+          }
+        }
+      }
+    },
+    "Metrics": {
+      "id": "Metrics",
+      "properties": {
+        "failedExecutions": {
+          "type": "array",
+          "items": {
+            "$ref": "MetricsValue"
+          },
+          "description": "Number of failed executions."
+        },
+        "activeUsers": {
+          "type": "array",
+          "description": "Number of active users.",
+          "items": {
+            "$ref": "MetricsValue"
+          }
+        },
+        "totalExecutions": {
+          "description": "Number of total executions.",
+          "type": "array",
+          "items": {
+            "$ref": "MetricsValue"
+          }
+        }
+      },
+      "type": "object",
+      "description": "Resource containing usage stats for a given script, based on the supplied filter and mask present in the request."
+    },
+    "GoogleAppsScriptTypeUser": {
+      "id": "GoogleAppsScriptTypeUser",
+      "type": "object",
+      "description": "A simple user profile resource.",
+      "properties": {
+        "photoUrl": {
+          "description": "The user's photo.",
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's identifying email address."
+        },
+        "name": {
+          "description": "The user's display name.",
+          "type": "string"
+        },
+        "domain": {
+          "description": "The user's domain.",
+          "type": "string"
+        }
+      }
     },
     "Status": {
+      "id": "Status",
+      "type": "object",
+      "description": "If a `run` call succeeds but the script function (or Apps Script itself) throws an exception, the response body's error field contains this `Status` object.",
       "properties": {
-        "code": {
-          "type": "integer",
-          "description": "The status code. For this API, this value either: - 10, indicating a `SCRIPT_TIMEOUT` error, - 3, indicating an `INVALID_ARGUMENT` error, or - 1, indicating a `CANCELLED` execution. ",
-          "format": "int32"
+        "message": {
+          "type": "string",
+          "description": "A developer-facing error message, which is in English. Any user-facing error message is localized and sent in the details field, or localized by the client."
         },
         "details": {
+          "description": "An array that contains a single ExecutionError object that provides information about the nature of the error.",
           "items": {
             "additionalProperties": {
               "description": "Properties of the object. Contains field @type with type URL.",
@@ -940,159 +187,78 @@
             },
             "type": "object"
           },
-          "type": "array",
-          "description": "An array that contains a single ExecutionError object that provides information about the nature of the error."
+          "type": "array"
         },
-        "message": {
-          "description": "A developer-facing error message, which is in English. Any user-facing error message is localized and sent in the details field, or localized by the client.",
-          "type": "string"
-        }
-      },
-      "id": "Status",
-      "type": "object",
-      "description": "If a `run` call succeeds but the script function (or Apps Script itself) throws an exception, the response body's error field contains this `Status` object."
-    },
-    "DeploymentConfig": {
-      "description": "Metadata the defines how a deployment is configured.",
-      "properties": {
-        "versionNumber": {
+        "code": {
           "format": "int32",
-          "type": "integer",
-          "description": "The version number on which this deployment is based."
-        },
-        "scriptId": {
-          "type": "string",
-          "description": "The script project's Drive ID."
-        },
-        "manifestFileName": {
-          "type": "string",
-          "description": "The manifest file name for this deployment."
-        },
-        "description": {
-          "type": "string",
-          "description": "The description for this deployment."
-        }
-      },
-      "type": "object",
-      "id": "DeploymentConfig"
-    },
-    "ExecutionError": {
-      "id": "ExecutionError",
-      "properties": {
-        "errorType": {
-          "description": "The error type, for example `TypeError` or `ReferenceError`. If the error type is unavailable, this field is not included.",
-          "type": "string"
-        },
-        "errorMessage": {
-          "description": "The error message thrown by Apps Script, usually localized into the user's language.",
-          "type": "string"
-        },
-        "scriptStackTraceElements": {
-          "type": "array",
-          "items": {
-            "$ref": "ScriptStackTraceElement"
-          },
-          "description": "An array of objects that provide a stack trace through the script to show where the execution failed, with the deepest call first."
-        }
-      },
-      "type": "object",
-      "description": "An object that provides information about the nature of an error resulting from an attempted execution of a script function using the Apps Script API. If a run call succeeds but the script function (or Apps Script itself) throws an exception, the response body's error field contains a Status object. The `Status` object's `details` field contains an array with a single one of these `ExecutionError` objects."
-    },
-    "GoogleAppsScriptTypeUser": {
-      "id": "GoogleAppsScriptTypeUser",
-      "properties": {
-        "email": {
-          "description": "The user's identifying email address.",
-          "type": "string"
-        },
-        "name": {
-          "type": "string",
-          "description": "The user's display name."
-        },
-        "domain": {
-          "description": "The user's domain.",
-          "type": "string"
-        },
-        "photoUrl": {
-          "type": "string",
-          "description": "The user's photo."
-        }
-      },
-      "type": "object",
-      "description": "A simple user profile resource."
-    },
-    "ListVersionsResponse": {
-      "id": "ListVersionsResponse",
-      "description": "Response with the list of the versions for the specified script project.",
-      "type": "object",
-      "properties": {
-        "nextPageToken": {
-          "type": "string",
-          "description": "The token use to fetch the next page of records. if not exist in the response, that means no more versions to list."
-        },
-        "versions": {
-          "items": {
-            "$ref": "Version"
-          },
-          "type": "array",
-          "description": "The list of versions."
-        }
-      }
-    },
-    "ExecutionRequest": {
-      "type": "object",
-      "properties": {
-        "devMode": {
-          "type": "boolean",
-          "description": "If `true` and the user is an owner of the script, the script runs at the most recently saved version rather than the version deployed for use with the Apps Script API. Optional; default is `false`."
-        },
-        "function": {
-          "description": "The name of the function to execute in the given script. The name does not include parentheses or parameters. It can reference a function in an included library such as `Library.libFunction1`.",
-          "type": "string"
-        },
-        "sessionState": {
-          "description": "*Deprecated*. For use with Android add-ons only. An ID that represents the user's current session in the Android app for Google Docs or Sheets, included as extra data in the [Intent](https://developer.android.com/guide/components/intents-filters.html) that launches the add-on. When an Android add-on is run with a session state, it gains the privileges of a [bound](https://developers.google.com/apps-script/guides/bound) script—that is, it can access information like the user's current cursor position (in Docs) or selected cell (in Sheets). To retrieve the state, call `Intent.getStringExtra(\"com.google.android.apps.docs.addons.SessionState\")`. Optional.",
-          "type": "string"
-        },
-        "parameters": {
-          "type": "array",
-          "items": {
-            "type": "any"
-          },
-          "description": "The parameters to be passed to the function being executed. The object type for each parameter should match the expected type in Apps Script. Parameters cannot be Apps Script-specific object types (such as a `Document` or a `Calendar`); they can only be primitive types such as `string`, `number`, `array`, `object`, or `boolean`. Optional."
-        }
-      },
-      "description": "A request to run the function in a script. The script is identified by the specified `script_id`. Executing a function on a script returns results based on the implementation of the script.",
-      "id": "ExecutionRequest"
-    },
-    "CreateProjectRequest": {
-      "id": "CreateProjectRequest",
-      "description": "Request to create a script project.",
-      "type": "object",
-      "properties": {
-        "title": {
-          "type": "string",
-          "description": "The title for the project."
-        },
-        "parentId": {
-          "type": "string",
-          "description": "The Drive ID of a parent file that the created script project is bound to. This is usually the ID of a Google Doc, Google Sheet, Google Form, or Google Slides file. If not set, a standalone script project is created."
+          "description": "The status code. For this API, this value either: - 10, indicating a `SCRIPT_TIMEOUT` error, - 3, indicating an `INVALID_ARGUMENT` error, or - 1, indicating a `CANCELLED` execution. ",
+          "type": "integer"
         }
       }
     },
     "GoogleAppsScriptTypeProcess": {
-      "type": "object",
       "id": "GoogleAppsScriptTypeProcess",
       "description": "Representation of a single script process execution that was started from the script editor, a trigger, an application, or using the Apps Script API. This is distinct from the `Operation` resource, which only represents executions started via the Apps Script API.",
       "properties": {
-        "functionName": {
-          "description": "Name of the function the started the execution.",
+        "projectName": {
+          "type": "string",
+          "description": "Name of the script being executed."
+        },
+        "duration": {
+          "type": "string",
+          "description": "Duration the execution spent executing.",
+          "format": "google-duration"
+        },
+        "runtimeVersion": {
+          "enumDescriptions": [
+            "Runtime version unset / unknown.",
+            "Legacy rhino version of the Apps script runtime",
+            "Current default V8 version of the apps script runtime."
+          ],
+          "enum": [
+            "RUNTIME_VERSION_UNSPECIFIED",
+            "DEPRECATED_ES5",
+            "V8"
+          ],
+          "description": "Which version of maestro to use to execute the script.",
+          "type": "string"
+        },
+        "processStatus": {
+          "enumDescriptions": [
+            "Unspecified status.",
+            "The process is currently running.",
+            "The process has paused.",
+            "The process has completed.",
+            "The process was cancelled.",
+            "The process failed.",
+            "The process timed out.",
+            "Process status unknown.",
+            "The process is delayed, waiting for quota.",
+            "AppsScript executions are disabled by Admin."
+          ],
+          "enum": [
+            "PROCESS_STATUS_UNSPECIFIED",
+            "RUNNING",
+            "PAUSED",
+            "COMPLETED",
+            "CANCELED",
+            "FAILED",
+            "TIMED_OUT",
+            "UNKNOWN",
+            "DELAYED",
+            "EXECUTION_DISABLED"
+          ],
+          "description": "The executions status.",
           "type": "string"
         },
         "startTime": {
           "format": "google-datetime",
-          "type": "string",
-          "description": "Time the execution started."
+          "description": "Time the execution started.",
+          "type": "string"
+        },
+        "functionName": {
+          "description": "Name of the function the started the execution.",
+          "type": "string"
         },
         "processType": {
           "description": "The executions type.",
@@ -1122,117 +288,152 @@
             "The process was started as a task in a batch job."
           ]
         },
-        "duration": {
-          "format": "google-duration",
-          "description": "Duration the execution spent executing.",
-          "type": "string"
-        },
-        "processStatus": {
-          "description": "The executions status.",
-          "type": "string",
-          "enum": [
-            "PROCESS_STATUS_UNSPECIFIED",
-            "RUNNING",
-            "PAUSED",
-            "COMPLETED",
-            "CANCELED",
-            "FAILED",
-            "TIMED_OUT",
-            "UNKNOWN",
-            "DELAYED",
-            "EXECUTION_DISABLED"
-          ],
-          "enumDescriptions": [
-            "Unspecified status.",
-            "The process is currently running.",
-            "The process has paused.",
-            "The process has completed.",
-            "The process was cancelled.",
-            "The process failed.",
-            "The process timed out.",
-            "Process status unknown.",
-            "The process is delayed, waiting for quota.",
-            "AppsScript executions are disabled by Admin."
-          ]
-        },
-        "projectName": {
-          "type": "string",
-          "description": "Name of the script being executed."
-        },
         "userAccessLevel": {
           "description": "The executing users access level to the script.",
           "type": "string",
-          "enum": [
-            "USER_ACCESS_LEVEL_UNSPECIFIED",
-            "NONE",
-            "READ",
-            "WRITE",
-            "OWNER"
-          ],
           "enumDescriptions": [
             "User access level unspecified",
             "The user has no access.",
             "The user has read-only access.",
             "The user has write access.",
             "The user is an owner."
-          ]
-        },
-        "runtimeVersion": {
-          "enumDescriptions": [
-            "Runtime version unset / unknown.",
-            "Legacy rhino version of the Apps script runtime",
-            "Current default V8 version of the apps script runtime."
           ],
-          "description": "Which version of maestro to use to execute the script.",
-          "type": "string",
           "enum": [
-            "RUNTIME_VERSION_UNSPECIFIED",
-            "DEPRECATED_ES5",
-            "V8"
+            "USER_ACCESS_LEVEL_UNSPECIFIED",
+            "NONE",
+            "READ",
+            "WRITE",
+            "OWNER"
           ]
         }
-      }
+      },
+      "type": "object"
+    },
+    "DeploymentConfig": {
+      "description": "Metadata the defines how a deployment is configured.",
+      "properties": {
+        "manifestFileName": {
+          "type": "string",
+          "description": "The manifest file name for this deployment."
+        },
+        "scriptId": {
+          "description": "The script project's Drive ID.",
+          "type": "string"
+        },
+        "description": {
+          "description": "The description for this deployment.",
+          "type": "string"
+        },
+        "versionNumber": {
+          "description": "The version number on which this deployment is based.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object",
+      "id": "DeploymentConfig"
+    },
+    "GoogleAppsScriptTypeExecutionApiConfig": {
+      "properties": {
+        "access": {
+          "enum": [
+            "UNKNOWN_ACCESS",
+            "MYSELF",
+            "DOMAIN",
+            "ANYONE",
+            "ANYONE_ANONYMOUS"
+          ],
+          "enumDescriptions": [
+            "Default value, should not be used.",
+            "Only the user who deployed the web app or executable can access it. Note that this is not necessarily the owner of the script project.",
+            "Only users in the same domain as the user who deployed the web app or executable can access it.",
+            "Any logged in user can access the web app or executable.",
+            "Any user, logged in or not, can access the web app or executable."
+          ],
+          "type": "string",
+          "description": "Who has permission to run the API executable."
+        }
+      },
+      "type": "object",
+      "description": "API executable entry point configuration.",
+      "id": "GoogleAppsScriptTypeExecutionApiConfig"
     },
     "ListDeploymentsResponse": {
       "properties": {
-        "nextPageToken": {
-          "description": "The token that can be used in the next call to get the next page of results.",
-          "type": "string"
-        },
         "deployments": {
-          "description": "The list of deployments.",
+          "type": "array",
           "items": {
             "$ref": "Deployment"
           },
-          "type": "array"
+          "description": "The list of deployments."
+        },
+        "nextPageToken": {
+          "description": "The token that can be used in the next call to get the next page of results.",
+          "type": "string"
         }
       },
-      "id": "ListDeploymentsResponse",
+      "description": "Response with the list of deployments for the specified Apps Script project.",
       "type": "object",
-      "description": "Response with the list of deployments for the specified Apps Script project."
+      "id": "ListDeploymentsResponse"
     },
-    "Operation": {
+    "ScriptStackTraceElement": {
+      "id": "ScriptStackTraceElement",
       "properties": {
-        "done": {
-          "description": "This field indicates whether the script execution has completed. A completed execution has a populated `response` field containing the ExecutionResponse from function that was executed.",
-          "type": "boolean"
+        "function": {
+          "description": "The name of the function that failed.",
+          "type": "string"
         },
-        "error": {
-          "$ref": "Status",
-          "description": "If a `run` call succeeds but the script function (or Apps Script itself) throws an exception, this field contains a Status object. The `Status` object's `details` field contains an array with a single ExecutionError object that provides information about the nature of the error."
-        },
-        "response": {
-          "description": "If the script function returns successfully, this field contains an ExecutionResponse object with the function's return value.",
-          "type": "object",
-          "additionalProperties": {
-            "description": "Properties of the object. Contains field @type with type URL.",
-            "type": "any"
-          }
+        "lineNumber": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The line number where the script failed."
         }
       },
-      "id": "Operation",
       "type": "object",
-      "description": "A representation of an execution of an Apps Script function started with run. The execution response does not arrive until the function finishes executing. The maximum execution runtime is listed in the [Apps Script quotas guide](/apps-script/guides/services/quotas#current_limitations). After execution has started, it can have one of four outcomes: - If the script function returns successfully, the response field contains an ExecutionResponse object with the function's return value in the object's `result` field. - If the script function (or Apps Script itself) throws an exception, the error field contains a Status object. The `Status` object's `details` field contains an array with a single ExecutionError object that provides information about the nature of the error. - If the execution has not yet completed, the done field is `false` and the neither the `response` nor `error` fields are present. - If the `run` call itself fails (for example, because of a malformed request or an authorization error), the method returns an HTTP response code in the 4XX range with a different format for the response body. Client libraries automatically convert a 4XX response into an exception class. "
+      "description": "A stack trace through the script that shows where the execution failed."
+    },
+    "Version": {
+      "type": "object",
+      "id": "Version",
+      "description": "A resource representing a script project version. A version is a \"snapshot\" of a script project and is similar to a read-only branched release. When creating deployments, the version to use must be specified.",
+      "properties": {
+        "scriptId": {
+          "description": "The script project's Drive ID.",
+          "type": "string"
+        },
+        "versionNumber": {
+          "format": "int32",
+          "description": "The incremental ID that is created by Apps Script when a version is created. This is system assigned number and is immutable once created.",
+          "type": "integer"
+        },
+        "description": {
+          "description": "The description for this version.",
+          "type": "string"
+        },
+        "createTime": {
+          "type": "string",
+          "description": "When the version was created.",
+          "format": "google-datetime"
+        }
+      }
+    },
+    "ListVersionsResponse": {
+      "properties": {
+        "versions": {
+          "items": {
+            "$ref": "Version"
+          },
+          "description": "The list of versions.",
+          "type": "array"
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "The token use to fetch the next page of records. if not exist in the response, that means no more versions to list."
+        }
+      },
+      "id": "ListVersionsResponse",
+      "description": "Response with the list of the versions for the specified script project.",
+      "type": "object"
     },
     "GoogleAppsScriptTypeFunctionSet": {
       "properties": {
@@ -1240,40 +441,372 @@
           "items": {
             "$ref": "GoogleAppsScriptTypeFunction"
           },
-          "type": "array",
-          "description": "A list of functions composing the set."
+          "description": "A list of functions composing the set.",
+          "type": "array"
         }
       },
-      "description": "A set of functions. No duplicates are permitted.",
       "id": "GoogleAppsScriptTypeFunctionSet",
+      "type": "object",
+      "description": "A set of functions. No duplicates are permitted."
+    },
+    "Project": {
+      "properties": {
+        "createTime": {
+          "type": "string",
+          "description": "When the script was created.",
+          "format": "google-datetime"
+        },
+        "updateTime": {
+          "description": "When the script was last updated.",
+          "type": "string",
+          "format": "google-datetime"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title for the project."
+        },
+        "scriptId": {
+          "description": "The script project's Drive ID.",
+          "type": "string"
+        },
+        "creator": {
+          "description": "User who originally created the script.",
+          "$ref": "GoogleAppsScriptTypeUser"
+        },
+        "parentId": {
+          "description": "The parent's Drive ID that the script will be attached to. This is usually the ID of a Google Document or Google Sheet. This field is optional, and if not set, a stand-alone script will be created.",
+          "type": "string"
+        },
+        "lastModifyUser": {
+          "description": "User who last modified the script.",
+          "$ref": "GoogleAppsScriptTypeUser"
+        }
+      },
+      "id": "Project",
+      "description": "The script project resource.",
       "type": "object"
     },
-    "MetricsValue": {
+    "UpdateDeploymentRequest": {
       "properties": {
-        "value": {
-          "description": "Indicates the number of executions counted.",
-          "type": "string",
-          "format": "uint64"
-        },
-        "startTime": {
-          "format": "google-datetime",
-          "description": "Required field indicating the start time of the interval.",
+        "deploymentConfig": {
+          "$ref": "DeploymentConfig",
+          "description": "The deployment configuration."
+        }
+      },
+      "id": "UpdateDeploymentRequest",
+      "description": "Request with deployment information to update an existing deployment.",
+      "type": "object"
+    },
+    "ExecutionRequest": {
+      "id": "ExecutionRequest",
+      "type": "object",
+      "properties": {
+        "sessionState": {
+          "description": "*Deprecated*. For use with Android add-ons only. An ID that represents the user's current session in the Android app for Google Docs or Sheets, included as extra data in the [Intent](https://developer.android.com/guide/components/intents-filters.html) that launches the add-on. When an Android add-on is run with a session state, it gains the privileges of a [bound](https://developers.google.com/apps-script/guides/bound) script—that is, it can access information like the user's current cursor position (in Docs) or selected cell (in Sheets). To retrieve the state, call `Intent.getStringExtra(\"com.google.android.apps.docs.addons.SessionState\")`. Optional.",
           "type": "string"
         },
-        "endTime": {
-          "description": "Required field indicating the end time of the interval.",
-          "format": "google-datetime",
+        "devMode": {
+          "type": "boolean",
+          "description": "If `true` and the user is an owner of the script, the script runs at the most recently saved version rather than the version deployed for use with the Apps Script API. Optional; default is `false`."
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "any"
+          },
+          "description": "The parameters to be passed to the function being executed. The object type for each parameter should match the expected type in Apps Script. Parameters cannot be Apps Script-specific object types (such as a `Document` or a `Calendar`); they can only be primitive types such as `string`, `number`, `array`, `object`, or `boolean`. Optional."
+        },
+        "function": {
+          "type": "string",
+          "description": "The name of the function to execute in the given script. The name does not include parentheses or parameters. It can reference a function in an included library such as `Library.libFunction1`."
+        }
+      },
+      "description": "A request to run the function in a script. The script is identified by the specified `script_id`. Executing a function on a script returns results based on the implementation of the script."
+    },
+    "GoogleAppsScriptTypeAddOnEntryPoint": {
+      "type": "object",
+      "description": "An add-on entry point.",
+      "properties": {
+        "reportIssueUrl": {
+          "type": "string",
+          "description": "The add-on's optional report issue URL."
+        },
+        "addOnType": {
+          "enum": [
+            "UNKNOWN_ADDON_TYPE",
+            "GMAIL",
+            "DATA_STUDIO"
+          ],
+          "enumDescriptions": [
+            "Default value, unknown add-on type.",
+            "Add-on type for Gmail.",
+            "Add-on type for Data Studio."
+          ],
+          "description": "The add-on's required list of supported container types.",
+          "type": "string"
+        },
+        "helpUrl": {
+          "type": "string",
+          "description": "The add-on's optional help URL."
+        },
+        "postInstallTipUrl": {
+          "description": "The add-on's required post install tip URL.",
+          "type": "string"
+        },
+        "title": {
+          "description": "The add-on's required title.",
+          "type": "string"
+        },
+        "description": {
+          "description": "The add-on's optional description.",
           "type": "string"
         }
       },
-      "id": "MetricsValue",
+      "id": "GoogleAppsScriptTypeAddOnEntryPoint"
+    },
+    "File": {
+      "description": "An individual file within a script project. A file is a third-party source code created by one or more developers. It can be a server-side JS code, HTML, or a configuration file. Each script project can contain multiple files.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the file. The file extension is not part of the file name, which can be identified from the type field."
+        },
+        "functionSet": {
+          "description": "The defined set of functions in the script file, if any.",
+          "$ref": "GoogleAppsScriptTypeFunctionSet"
+        },
+        "lastModifyUser": {
+          "description": "The user who modified the file most recently. The details visible in this object are controlled by the profile visibility settings of the last modifying user.",
+          "$ref": "GoogleAppsScriptTypeUser"
+        },
+        "createTime": {
+          "description": "Creation date timestamp.",
+          "format": "google-datetime",
+          "type": "string"
+        },
+        "updateTime": {
+          "format": "google-datetime",
+          "type": "string",
+          "description": "Last modified date timestamp."
+        },
+        "type": {
+          "enumDescriptions": [
+            "Undetermined file type; never actually used.",
+            "An Apps Script server-side code file.",
+            "A file containing client-side HTML.",
+            "A file in JSON format. This type is only used for the script project's manifest. The manifest file content must match the structure of a valid [ScriptManifest](/apps-script/concepts/manifests)"
+          ],
+          "description": "The type of the file.",
+          "type": "string",
+          "enum": [
+            "ENUM_TYPE_UNSPECIFIED",
+            "SERVER_JS",
+            "HTML",
+            "JSON"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "description": "The file content."
+        }
+      },
       "type": "object",
-      "description": "Metrics value that holds number of executions counted."
+      "id": "File"
+    },
+    "Operation": {
+      "properties": {
+        "error": {
+          "description": "If a `run` call succeeds but the script function (or Apps Script itself) throws an exception, this field contains a Status object. The `Status` object's `details` field contains an array with a single ExecutionError object that provides information about the nature of the error.",
+          "$ref": "Status"
+        },
+        "response": {
+          "description": "If the script function returns successfully, this field contains an ExecutionResponse object with the function's return value.",
+          "additionalProperties": {
+            "type": "any",
+            "description": "Properties of the object. Contains field @type with type URL."
+          },
+          "type": "object"
+        },
+        "done": {
+          "type": "boolean",
+          "description": "This field indicates whether the script execution has completed. A completed execution has a populated `response` field containing the ExecutionResponse from function that was executed."
+        }
+      },
+      "id": "Operation",
+      "description": "A representation of an execution of an Apps Script function started with run. The execution response does not arrive until the function finishes executing. The maximum execution runtime is listed in the [Apps Script quotas guide](/apps-script/guides/services/quotas#current_limitations). After execution has started, it can have one of four outcomes: - If the script function returns successfully, the response field contains an ExecutionResponse object with the function's return value in the object's `result` field. - If the script function (or Apps Script itself) throws an exception, the error field contains a Status object. The `Status` object's `details` field contains an array with a single ExecutionError object that provides information about the nature of the error. - If the execution has not yet completed, the done field is `false` and the neither the `response` nor `error` fields are present. - If the `run` call itself fails (for example, because of a malformed request or an authorization error), the method returns an HTTP response code in the 4XX range with a different format for the response body. Client libraries automatically convert a 4XX response into an exception class. ",
+      "type": "object"
+    },
+    "CreateProjectRequest": {
+      "id": "CreateProjectRequest",
+      "description": "Request to create a script project.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "description": "The title for the project.",
+          "type": "string"
+        },
+        "parentId": {
+          "type": "string",
+          "description": "The Drive ID of a parent file that the created script project is bound to. This is usually the ID of a Google Doc, Google Sheet, Google Form, or Google Slides file. If not set, a standalone script project is created."
+        }
+      }
+    },
+    "GoogleAppsScriptTypeWebAppConfig": {
+      "properties": {
+        "executeAs": {
+          "enum": [
+            "UNKNOWN_EXECUTE_AS",
+            "USER_ACCESSING",
+            "USER_DEPLOYING"
+          ],
+          "description": "Who to execute the web app as.",
+          "type": "string",
+          "enumDescriptions": [
+            "Default value, should not be used.",
+            "The script runs as the user accessing the web app.",
+            "The script runs as the user who deployed the web app. Note that this is not necessarily the owner of the script project."
+          ]
+        },
+        "access": {
+          "enumDescriptions": [
+            "Default value, should not be used.",
+            "Only the user who deployed the web app or executable can access it. Note that this is not necessarily the owner of the script project.",
+            "Only users in the same domain as the user who deployed the web app or executable can access it.",
+            "Any logged in user can access the web app or executable.",
+            "Any user, logged in or not, can access the web app or executable."
+          ],
+          "enum": [
+            "UNKNOWN_ACCESS",
+            "MYSELF",
+            "DOMAIN",
+            "ANYONE",
+            "ANYONE_ANONYMOUS"
+          ],
+          "description": "Who has permission to run the web app.",
+          "type": "string"
+        }
+      },
+      "id": "GoogleAppsScriptTypeWebAppConfig",
+      "description": "Web app entry point configuration.",
+      "type": "object"
+    },
+    "EntryPoint": {
+      "description": "A configuration that defines how a deployment is accessed externally.",
+      "id": "EntryPoint",
+      "type": "object",
+      "properties": {
+        "entryPointType": {
+          "enum": [
+            "ENTRY_POINT_TYPE_UNSPECIFIED",
+            "WEB_APP",
+            "EXECUTION_API",
+            "ADD_ON"
+          ],
+          "enumDescriptions": [
+            "An unspecified entry point.",
+            "A web application entry point.",
+            "An API executable entry point.",
+            "An Add-On entry point."
+          ],
+          "description": "The type of the entry point.",
+          "type": "string"
+        },
+        "webApp": {
+          "$ref": "GoogleAppsScriptTypeWebAppEntryPoint",
+          "description": "An entry point specification for web apps."
+        },
+        "addOn": {
+          "description": "Add-on properties.",
+          "$ref": "GoogleAppsScriptTypeAddOnEntryPoint"
+        },
+        "executionApi": {
+          "description": "An entry point specification for Apps Script API execution calls.",
+          "$ref": "GoogleAppsScriptTypeExecutionApiEntryPoint"
+        }
+      }
+    },
+    "GoogleAppsScriptTypeWebAppEntryPoint": {
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "The URL for the web application."
+        },
+        "entryPointConfig": {
+          "description": "The entry point's configuration.",
+          "$ref": "GoogleAppsScriptTypeWebAppConfig"
+        }
+      },
+      "description": "A web application entry point.",
+      "type": "object",
+      "id": "GoogleAppsScriptTypeWebAppEntryPoint"
+    },
+    "GoogleAppsScriptTypeFunction": {
+      "type": "object",
+      "id": "GoogleAppsScriptTypeFunction",
+      "properties": {
+        "parameters": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "description": "The ordered list of parameter names of the function in the script project."
+        },
+        "name": {
+          "type": "string",
+          "description": "The function name in the script project."
+        }
+      },
+      "description": "Represents a function in a script project."
+    },
+    "ListScriptProcessesResponse": {
+      "properties": {
+        "nextPageToken": {
+          "description": "Token for the next page of results. If empty, there are no more pages remaining.",
+          "type": "string"
+        },
+        "processes": {
+          "description": "List of processes matching request parameters.",
+          "items": {
+            "$ref": "GoogleAppsScriptTypeProcess"
+          },
+          "type": "array"
+        }
+      },
+      "description": "Response with the list of Process resources.",
+      "id": "ListScriptProcessesResponse",
+      "type": "object"
+    },
+    "GoogleAppsScriptTypeExecutionApiEntryPoint": {
+      "description": "An API executable entry point.",
+      "id": "GoogleAppsScriptTypeExecutionApiEntryPoint",
+      "properties": {
+        "entryPointConfig": {
+          "description": "The entry point's configuration.",
+          "$ref": "GoogleAppsScriptTypeExecutionApiConfig"
+        }
+      },
+      "type": "object"
+    },
+    "Content": {
+      "properties": {
+        "files": {
+          "items": {
+            "$ref": "File"
+          },
+          "description": "The list of script project files. One of the files is a script manifest; it must be named \"appsscript\", must have type of JSON, and include the manifest configurations for the project.",
+          "type": "array"
+        },
+        "scriptId": {
+          "description": "The script project's Drive ID.",
+          "type": "string"
+        }
+      },
+      "description": "The Content resource.",
+      "type": "object",
+      "id": "Content"
     },
     "ListUserProcessesResponse": {
       "description": "Response with the list of Process resources.",
-      "id": "ListUserProcessesResponse",
-      "type": "object",
       "properties": {
         "nextPageToken": {
           "type": "string",
@@ -1286,178 +819,18 @@
           },
           "description": "List of processes matching request parameters."
         }
-      }
-    },
-    "GoogleAppsScriptTypeExecutionApiEntryPoint": {
-      "properties": {
-        "entryPointConfig": {
-          "$ref": "GoogleAppsScriptTypeExecutionApiConfig",
-          "description": "The entry point's configuration."
-        }
       },
-      "type": "object",
-      "description": "An API executable entry point.",
-      "id": "GoogleAppsScriptTypeExecutionApiEntryPoint"
-    },
-    "Metrics": {
-      "type": "object",
-      "id": "Metrics",
-      "description": "Resource containing usage stats for a given script, based on the supplied filter and mask present in the request.",
-      "properties": {
-        "totalExecutions": {
-          "description": "Number of total executions.",
-          "items": {
-            "$ref": "MetricsValue"
-          },
-          "type": "array"
-        },
-        "failedExecutions": {
-          "type": "array",
-          "description": "Number of failed executions.",
-          "items": {
-            "$ref": "MetricsValue"
-          }
-        },
-        "activeUsers": {
-          "items": {
-            "$ref": "MetricsValue"
-          },
-          "type": "array",
-          "description": "Number of active users."
-        }
-      }
-    },
-    "Content": {
-      "id": "Content",
-      "description": "The Content resource.",
-      "properties": {
-        "files": {
-          "items": {
-            "$ref": "File"
-          },
-          "type": "array",
-          "description": "The list of script project files. One of the files is a script manifest; it must be named \"appsscript\", must have type of JSON, and include the manifest configurations for the project."
-        },
-        "scriptId": {
-          "type": "string",
-          "description": "The script project's Drive ID."
-        }
-      },
+      "id": "ListUserProcessesResponse",
       "type": "object"
     },
-    "Project": {
-      "properties": {
-        "scriptId": {
-          "description": "The script project's Drive ID.",
-          "type": "string"
-        },
-        "title": {
-          "description": "The title for the project.",
-          "type": "string"
-        },
-        "lastModifyUser": {
-          "description": "User who last modified the script.",
-          "$ref": "GoogleAppsScriptTypeUser"
-        },
-        "createTime": {
-          "format": "google-datetime",
-          "type": "string",
-          "description": "When the script was created."
-        },
-        "updateTime": {
-          "type": "string",
-          "format": "google-datetime",
-          "description": "When the script was last updated."
-        },
-        "parentId": {
-          "description": "The parent's Drive ID that the script will be attached to. This is usually the ID of a Google Document or Google Sheet. This field is optional, and if not set, a stand-alone script will be created.",
-          "type": "string"
-        },
-        "creator": {
-          "$ref": "GoogleAppsScriptTypeUser",
-          "description": "User who originally created the script."
-        }
-      },
-      "description": "The script project resource.",
+    "Empty": {
+      "id": "Empty",
       "type": "object",
-      "id": "Project"
-    },
-    "GoogleAppsScriptTypeFunction": {
-      "description": "Represents a function in a script project.",
-      "type": "object",
-      "id": "GoogleAppsScriptTypeFunction",
-      "properties": {
-        "parameters": {
-          "description": "The ordered list of parameter names of the function in the script project.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "name": {
-          "type": "string",
-          "description": "The function name in the script project."
-        }
-      }
-    },
-    "GoogleAppsScriptTypeWebAppConfig": {
-      "properties": {
-        "access": {
-          "enumDescriptions": [
-            "Default value, should not be used.",
-            "Only the user who deployed the web app or executable can access it. Note that this is not necessarily the owner of the script project.",
-            "Only users in the same domain as the user who deployed the web app or executable can access it.",
-            "Any logged in user can access the web app or executable.",
-            "Any user, logged in or not, can access the web app or executable."
-          ],
-          "type": "string",
-          "enum": [
-            "UNKNOWN_ACCESS",
-            "MYSELF",
-            "DOMAIN",
-            "ANYONE",
-            "ANYONE_ANONYMOUS"
-          ],
-          "description": "Who has permission to run the web app."
-        },
-        "executeAs": {
-          "enumDescriptions": [
-            "Default value, should not be used.",
-            "The script runs as the user accessing the web app.",
-            "The script runs as the user who deployed the web app. Note that this is not necessarily the owner of the script project."
-          ],
-          "description": "Who to execute the web app as.",
-          "type": "string",
-          "enum": [
-            "UNKNOWN_EXECUTE_AS",
-            "USER_ACCESSING",
-            "USER_DEPLOYING"
-          ]
-        }
-      },
-      "description": "Web app entry point configuration.",
-      "type": "object",
-      "id": "GoogleAppsScriptTypeWebAppConfig"
-    },
-    "ListScriptProcessesResponse": {
-      "description": "Response with the list of Process resources.",
-      "id": "ListScriptProcessesResponse",
-      "type": "object",
-      "properties": {
-        "processes": {
-          "type": "array",
-          "items": {
-            "$ref": "GoogleAppsScriptTypeProcess"
-          },
-          "description": "List of processes matching request parameters."
-        },
-        "nextPageToken": {
-          "description": "Token for the next page of results. If empty, there are no more pages remaining.",
-          "type": "string"
-        }
-      }
+      "properties": {},
+      "description": "A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }"
     },
     "ExecutionResponse": {
+      "id": "ExecutionResponse",
       "properties": {
         "result": {
           "type": "any",
@@ -1465,230 +838,857 @@
         }
       },
       "type": "object",
-      "id": "ExecutionResponse",
       "description": "An object that provides the return value of a function executed using the Apps Script API. If the script function returns successfully, the response body's response field contains this `ExecutionResponse` object."
     },
-    "GoogleAppsScriptTypeAddOnEntryPoint": {
+    "MetricsValue": {
       "properties": {
-        "description": {
+        "value": {
           "type": "string",
-          "description": "The add-on's optional description."
+          "description": "Indicates the number of executions counted.",
+          "format": "uint64"
         },
-        "helpUrl": {
-          "type": "string",
-          "description": "The add-on's optional help URL."
-        },
-        "addOnType": {
-          "description": "The add-on's required list of supported container types.",
-          "enumDescriptions": [
-            "Default value, unknown add-on type.",
-            "Add-on type for Gmail.",
-            "Add-on type for Data Studio."
-          ],
-          "type": "string",
-          "enum": [
-            "UNKNOWN_ADDON_TYPE",
-            "GMAIL",
-            "DATA_STUDIO"
-          ]
-        },
-        "reportIssueUrl": {
-          "description": "The add-on's optional report issue URL.",
+        "endTime": {
+          "description": "Required field indicating the end time of the interval.",
+          "format": "google-datetime",
           "type": "string"
         },
-        "postInstallTipUrl": {
-          "description": "The add-on's required post install tip URL.",
-          "type": "string"
-        },
-        "title": {
-          "type": "string",
-          "description": "The add-on's required title."
-        }
-      },
-      "id": "GoogleAppsScriptTypeAddOnEntryPoint",
-      "type": "object",
-      "description": "An add-on entry point."
-    },
-    "UpdateDeploymentRequest": {
-      "type": "object",
-      "properties": {
-        "deploymentConfig": {
-          "description": "The deployment configuration.",
-          "$ref": "DeploymentConfig"
-        }
-      },
-      "description": "Request with deployment information to update an existing deployment.",
-      "id": "UpdateDeploymentRequest"
-    },
-    "Version": {
-      "properties": {
-        "description": {
-          "description": "The description for this version.",
-          "type": "string"
-        },
-        "scriptId": {
-          "type": "string",
-          "description": "The script project's Drive ID."
-        },
-        "versionNumber": {
-          "description": "The incremental ID that is created by Apps Script when a version is created. This is system assigned number and is immutable once created.",
-          "type": "integer",
-          "format": "int32"
-        },
-        "createTime": {
-          "description": "When the version was created.",
+        "startTime": {
+          "description": "Required field indicating the start time of the interval.",
           "format": "google-datetime",
           "type": "string"
         }
       },
-      "description": "A resource representing a script project version. A version is a \"snapshot\" of a script project and is similar to a read-only branched release. When creating deployments, the version to use must be specified.",
-      "id": "Version",
-      "type": "object"
-    },
-    "Empty": {
-      "properties": {},
-      "description": "A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }",
-      "id": "Empty",
-      "type": "object"
-    },
-    "GoogleAppsScriptTypeWebAppEntryPoint": {
       "type": "object",
-      "id": "GoogleAppsScriptTypeWebAppEntryPoint",
-      "description": "A web application entry point.",
-      "properties": {
-        "url": {
-          "type": "string",
-          "description": "The URL for the web application."
-        },
-        "entryPointConfig": {
-          "$ref": "GoogleAppsScriptTypeWebAppConfig",
-          "description": "The entry point's configuration."
-        }
-      }
-    },
-    "GoogleAppsScriptTypeExecutionApiConfig": {
-      "properties": {
-        "access": {
-          "description": "Who has permission to run the API executable.",
-          "enumDescriptions": [
-            "Default value, should not be used.",
-            "Only the user who deployed the web app or executable can access it. Note that this is not necessarily the owner of the script project.",
-            "Only users in the same domain as the user who deployed the web app or executable can access it.",
-            "Any logged in user can access the web app or executable.",
-            "Any user, logged in or not, can access the web app or executable."
-          ],
-          "type": "string",
-          "enum": [
-            "UNKNOWN_ACCESS",
-            "MYSELF",
-            "DOMAIN",
-            "ANYONE",
-            "ANYONE_ANONYMOUS"
-          ]
-        }
-      },
-      "type": "object",
-      "id": "GoogleAppsScriptTypeExecutionApiConfig",
-      "description": "API executable entry point configuration."
-    },
-    "Deployment": {
-      "id": "Deployment",
-      "description": "Representation of a single script deployment.",
-      "type": "object",
-      "properties": {
-        "entryPoints": {
-          "description": "The deployment's entry points.",
-          "type": "array",
-          "items": {
-            "$ref": "EntryPoint"
-          }
-        },
-        "deploymentId": {
-          "description": "The deployment ID for this deployment.",
-          "type": "string"
-        },
-        "updateTime": {
-          "type": "string",
-          "format": "google-datetime",
-          "description": "Last modified date time stamp."
-        },
-        "deploymentConfig": {
-          "$ref": "DeploymentConfig",
-          "description": "The deployment configuration."
-        }
-      }
-    },
-    "File": {
-      "description": "An individual file within a script project. A file is a third-party source code created by one or more developers. It can be a server-side JS code, HTML, or a configuration file. Each script project can contain multiple files.",
-      "type": "object",
-      "id": "File",
-      "properties": {
-        "createTime": {
-          "format": "google-datetime",
-          "description": "Creation date timestamp.",
-          "type": "string"
-        },
-        "updateTime": {
-          "description": "Last modified date timestamp.",
-          "type": "string",
-          "format": "google-datetime"
-        },
-        "lastModifyUser": {
-          "$ref": "GoogleAppsScriptTypeUser",
-          "description": "The user who modified the file most recently. The details visible in this object are controlled by the profile visibility settings of the last modifying user."
-        },
-        "functionSet": {
-          "$ref": "GoogleAppsScriptTypeFunctionSet",
-          "description": "The defined set of functions in the script file, if any."
-        },
-        "type": {
-          "description": "The type of the file.",
-          "type": "string",
-          "enum": [
-            "ENUM_TYPE_UNSPECIFIED",
-            "SERVER_JS",
-            "HTML",
-            "JSON"
-          ],
-          "enumDescriptions": [
-            "Undetermined file type; never actually used.",
-            "An Apps Script server-side code file.",
-            "A file containing client-side HTML.",
-            "A file in JSON format. This type is only used for the script project's manifest. The manifest file content must match the structure of a valid [ScriptManifest](/apps-script/concepts/manifests)"
-          ]
-        },
-        "name": {
-          "description": "The name of the file. The file extension is not part of the file name, which can be identified from the type field.",
-          "type": "string"
-        },
-        "source": {
-          "type": "string",
-          "description": "The file content."
-        }
-      }
-    },
-    "ScriptStackTraceElement": {
-      "type": "object",
-      "description": "A stack trace through the script that shows where the execution failed.",
-      "properties": {
-        "function": {
-          "type": "string",
-          "description": "The name of the function that failed."
-        },
-        "lineNumber": {
-          "type": "integer",
-          "format": "int32",
-          "description": "The line number where the script failed."
-        }
-      },
-      "id": "ScriptStackTraceElement"
+      "description": "Metrics value that holds number of executions counted.",
+      "id": "MetricsValue"
     }
   },
-  "icons": {
-    "x16": "http://www.google.com/images/icons/product/search-16.gif",
-    "x32": "http://www.google.com/images/icons/product/search-32.gif"
-  },
+  "baseUrl": "https://script.googleapis.com/",
+  "fullyEncodeReservedExpansion": true,
+  "version": "v1",
+  "name": "script",
+  "title": "Apps Script API",
+  "batchPath": "batch",
+  "description": "Manages and executes Google Apps Script projects. ",
+  "ownerDomain": "google.com",
+  "revision": "20261106",
+  "discoveryVersion": "v1",
   "ownerName": "Google",
-  "canonicalName": "Script",
-  "title": "Apps Script API"
+  "resources": {
+    "scripts": {
+      "methods": {
+        "run": {
+          "parameterOrder": [
+            "scriptId"
+          ],
+          "flatPath": "v1/scripts/{scriptId}:run",
+          "response": {
+            "$ref": "Operation"
+          },
+          "id": "script.scripts.run",
+          "description": "",
+          "request": {
+            "$ref": "ExecutionRequest"
+          },
+          "path": "v1/scripts/{scriptId}:run",
+          "scopes": [
+            "https://mail.google.com/",
+            "https://www.google.com/calendar/feeds",
+            "https://www.google.com/m8/feeds",
+            "https://www.googleapis.com/auth/admin.directory.group",
+            "https://www.googleapis.com/auth/admin.directory.user",
+            "https://www.googleapis.com/auth/documents",
+            "https://www.googleapis.com/auth/drive",
+            "https://www.googleapis.com/auth/forms",
+            "https://www.googleapis.com/auth/forms.currentonly",
+            "https://www.googleapis.com/auth/groups",
+            "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/userinfo.email"
+          ],
+          "httpMethod": "POST",
+          "parameters": {
+            "scriptId": {
+              "type": "string",
+              "location": "path",
+              "required": true,
+              "description": "The script ID of the script to be executed. Find the script ID on the **Project settings** page under \"IDs.\" As multiple executable APIs can be deployed in new IDE for same script, this field should be populated with DeploymentID generated while deploying in new IDE instead of script ID."
+            }
+          }
+        }
+      }
+    },
+    "processes": {
+      "methods": {
+        "listScriptProcesses": {
+          "response": {
+            "$ref": "ListScriptProcessesResponse"
+          },
+          "description": "List information about a script's executed processes, such as process type and current status.",
+          "flatPath": "v1/processes:listScriptProcesses",
+          "httpMethod": "GET",
+          "parameters": {
+            "scriptProcessFilter.statuses": {
+              "enum": [
+                "PROCESS_STATUS_UNSPECIFIED",
+                "RUNNING",
+                "PAUSED",
+                "COMPLETED",
+                "CANCELED",
+                "FAILED",
+                "TIMED_OUT",
+                "UNKNOWN",
+                "DELAYED",
+                "EXECUTION_DISABLED"
+              ],
+              "location": "query",
+              "description": "Optional field used to limit returned processes to those having one of the specified process statuses.",
+              "enumDescriptions": [
+                "Unspecified status.",
+                "The process is currently running.",
+                "The process has paused.",
+                "The process has completed.",
+                "The process was cancelled.",
+                "The process failed.",
+                "The process timed out.",
+                "Process status unknown.",
+                "The process is delayed, waiting for quota.",
+                "AppsScript executions are disabled by Admin."
+              ],
+              "repeated": true,
+              "type": "string"
+            },
+            "scriptId": {
+              "location": "query",
+              "description": "The script ID of the project whose processes are listed.",
+              "type": "string"
+            },
+            "scriptProcessFilter.startTime": {
+              "format": "google-datetime",
+              "type": "string",
+              "location": "query",
+              "description": "Optional field used to limit returned processes to those that were started on or after the given timestamp."
+            },
+            "scriptProcessFilter.types": {
+              "enumDescriptions": [
+                "Unspecified type.",
+                "The process was started from an add-on entry point.",
+                "The process was started using the Apps Script API.",
+                "The process was started from a time-based trigger.",
+                "The process was started from an event-based trigger.",
+                "The process was started from a web app entry point.",
+                "The process was started using the Apps Script IDE.",
+                "The process was started from a G Suite simple trigger.",
+                "The process was started from a G Suite menu item.",
+                "The process was started as a task in a batch job."
+              ],
+              "description": "Optional field used to limit returned processes to those having one of the specified process types.",
+              "repeated": true,
+              "type": "string",
+              "enum": [
+                "PROCESS_TYPE_UNSPECIFIED",
+                "ADD_ON",
+                "EXECUTION_API",
+                "TIME_DRIVEN",
+                "TRIGGER",
+                "WEBAPP",
+                "EDITOR",
+                "SIMPLE_TRIGGER",
+                "MENU",
+                "BATCH_TASK"
+              ],
+              "location": "query"
+            },
+            "pageSize": {
+              "location": "query",
+              "format": "int32",
+              "type": "integer",
+              "description": "The maximum number of returned processes per page of results. Defaults to 50."
+            },
+            "scriptProcessFilter.endTime": {
+              "format": "google-datetime",
+              "type": "string",
+              "description": "Optional field used to limit returned processes to those that completed on or before the given timestamp.",
+              "location": "query"
+            },
+            "scriptProcessFilter.deploymentId": {
+              "location": "query",
+              "type": "string",
+              "description": "Optional field used to limit returned processes to those originating from projects with a specific deployment ID."
+            },
+            "scriptProcessFilter.functionName": {
+              "location": "query",
+              "description": "Optional field used to limit returned processes to those originating from a script function with the given function name.",
+              "type": "string"
+            },
+            "pageToken": {
+              "type": "string",
+              "description": "The token for continuing a previous list request on the next page. This should be set to the value of `nextPageToken` from a previous response.",
+              "location": "query"
+            },
+            "scriptProcessFilter.userAccessLevels": {
+              "repeated": true,
+              "type": "string",
+              "enumDescriptions": [
+                "User access level unspecified",
+                "The user has no access.",
+                "The user has read-only access.",
+                "The user has write access.",
+                "The user is an owner."
+              ],
+              "enum": [
+                "USER_ACCESS_LEVEL_UNSPECIFIED",
+                "NONE",
+                "READ",
+                "WRITE",
+                "OWNER"
+              ],
+              "location": "query",
+              "description": "Optional field used to limit returned processes to those having one of the specified user access levels."
+            }
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/script.processes"
+          ],
+          "parameterOrder": [],
+          "path": "v1/processes:listScriptProcesses",
+          "id": "script.processes.listScriptProcesses"
+        },
+        "list": {
+          "scopes": [
+            "https://www.googleapis.com/auth/script.processes"
+          ],
+          "httpMethod": "GET",
+          "parameters": {
+            "userProcessFilter.startTime": {
+              "description": "Optional field used to limit returned processes to those that were started on or after the given timestamp.",
+              "type": "string",
+              "location": "query",
+              "format": "google-datetime"
+            },
+            "userProcessFilter.functionName": {
+              "type": "string",
+              "description": "Optional field used to limit returned processes to those originating from a script function with the given function name.",
+              "location": "query"
+            },
+            "pageToken": {
+              "description": "The token for continuing a previous list request on the next page. This should be set to the value of `nextPageToken` from a previous response.",
+              "type": "string",
+              "location": "query"
+            },
+            "userProcessFilter.userAccessLevels": {
+              "enumDescriptions": [
+                "User access level unspecified",
+                "The user has no access.",
+                "The user has read-only access.",
+                "The user has write access.",
+                "The user is an owner."
+              ],
+              "repeated": true,
+              "description": "Optional field used to limit returned processes to those having one of the specified user access levels.",
+              "type": "string",
+              "enum": [
+                "USER_ACCESS_LEVEL_UNSPECIFIED",
+                "NONE",
+                "READ",
+                "WRITE",
+                "OWNER"
+              ],
+              "location": "query"
+            },
+            "pageSize": {
+              "location": "query",
+              "description": "The maximum number of returned processes per page of results. Defaults to 50.",
+              "type": "integer",
+              "format": "int32"
+            },
+            "userProcessFilter.projectName": {
+              "description": "Optional field used to limit returned processes to those originating from projects with project names containing a specific string.",
+              "location": "query",
+              "type": "string"
+            },
+            "userProcessFilter.types": {
+              "location": "query",
+              "description": "Optional field used to limit returned processes to those having one of the specified process types.",
+              "type": "string",
+              "enum": [
+                "PROCESS_TYPE_UNSPECIFIED",
+                "ADD_ON",
+                "EXECUTION_API",
+                "TIME_DRIVEN",
+                "TRIGGER",
+                "WEBAPP",
+                "EDITOR",
+                "SIMPLE_TRIGGER",
+                "MENU",
+                "BATCH_TASK"
+              ],
+              "enumDescriptions": [
+                "Unspecified type.",
+                "The process was started from an add-on entry point.",
+                "The process was started using the Apps Script API.",
+                "The process was started from a time-based trigger.",
+                "The process was started from an event-based trigger.",
+                "The process was started from a web app entry point.",
+                "The process was started using the Apps Script IDE.",
+                "The process was started from a G Suite simple trigger.",
+                "The process was started from a G Suite menu item.",
+                "The process was started as a task in a batch job."
+              ],
+              "repeated": true
+            },
+            "userProcessFilter.statuses": {
+              "location": "query",
+              "enum": [
+                "PROCESS_STATUS_UNSPECIFIED",
+                "RUNNING",
+                "PAUSED",
+                "COMPLETED",
+                "CANCELED",
+                "FAILED",
+                "TIMED_OUT",
+                "UNKNOWN",
+                "DELAYED",
+                "EXECUTION_DISABLED"
+              ],
+              "description": "Optional field used to limit returned processes to those having one of the specified process statuses.",
+              "enumDescriptions": [
+                "Unspecified status.",
+                "The process is currently running.",
+                "The process has paused.",
+                "The process has completed.",
+                "The process was cancelled.",
+                "The process failed.",
+                "The process timed out.",
+                "Process status unknown.",
+                "The process is delayed, waiting for quota.",
+                "AppsScript executions are disabled by Admin."
+              ],
+              "type": "string",
+              "repeated": true
+            },
+            "userProcessFilter.scriptId": {
+              "description": "Optional field used to limit returned processes to those originating from projects with a specific script ID.",
+              "type": "string",
+              "location": "query"
+            },
+            "userProcessFilter.deploymentId": {
+              "description": "Optional field used to limit returned processes to those originating from projects with a specific deployment ID.",
+              "location": "query",
+              "type": "string"
+            },
+            "userProcessFilter.endTime": {
+              "type": "string",
+              "description": "Optional field used to limit returned processes to those that completed on or before the given timestamp.",
+              "location": "query",
+              "format": "google-datetime"
+            }
+          },
+          "parameterOrder": [],
+          "id": "script.processes.list",
+          "path": "v1/processes",
+          "response": {
+            "$ref": "ListUserProcessesResponse"
+          },
+          "description": "List information about processes made by or on behalf of a user, such as process type and current status.",
+          "flatPath": "v1/processes"
+        }
+      }
+    },
+    "projects": {
+      "resources": {
+        "versions": {
+          "methods": {
+            "create": {
+              "parameterOrder": [
+                "scriptId"
+              ],
+              "description": "Creates a new immutable version using the current code, with a unique version number.",
+              "flatPath": "v1/projects/{scriptId}/versions",
+              "path": "v1/projects/{scriptId}/versions",
+              "request": {
+                "$ref": "Version"
+              },
+              "response": {
+                "$ref": "Version"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/script.projects"
+              ],
+              "httpMethod": "POST",
+              "parameters": {
+                "scriptId": {
+                  "location": "path",
+                  "type": "string",
+                  "required": true,
+                  "description": "The script project's Drive ID."
+                }
+              },
+              "id": "script.projects.versions.create"
+            },
+            "list": {
+              "parameterOrder": [
+                "scriptId"
+              ],
+              "id": "script.projects.versions.list",
+              "httpMethod": "GET",
+              "parameters": {
+                "pageSize": {
+                  "type": "integer",
+                  "location": "query",
+                  "description": "The maximum number of versions on each returned page. Defaults to 50.",
+                  "format": "int32"
+                },
+                "pageToken": {
+                  "type": "string",
+                  "location": "query",
+                  "description": "The token for continuing a previous list request on the next page. This should be set to the value of `nextPageToken` from a previous response."
+                },
+                "scriptId": {
+                  "location": "path",
+                  "type": "string",
+                  "required": true,
+                  "description": "The script project's Drive ID."
+                }
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/script.projects",
+                "https://www.googleapis.com/auth/script.projects.readonly"
+              ],
+              "path": "v1/projects/{scriptId}/versions",
+              "response": {
+                "$ref": "ListVersionsResponse"
+              },
+              "description": "List the versions of a script project.",
+              "flatPath": "v1/projects/{scriptId}/versions"
+            },
+            "get": {
+              "parameterOrder": [
+                "scriptId",
+                "versionNumber"
+              ],
+              "path": "v1/projects/{scriptId}/versions/{versionNumber}",
+              "id": "script.projects.versions.get",
+              "description": "Gets a version of a script project.",
+              "scopes": [
+                "https://www.googleapis.com/auth/script.projects",
+                "https://www.googleapis.com/auth/script.projects.readonly"
+              ],
+              "response": {
+                "$ref": "Version"
+              },
+              "httpMethod": "GET",
+              "parameters": {
+                "versionNumber": {
+                  "type": "integer",
+                  "required": true,
+                  "location": "path",
+                  "description": "The version number.",
+                  "format": "int32"
+                },
+                "scriptId": {
+                  "location": "path",
+                  "type": "string",
+                  "description": "The script project's Drive ID.",
+                  "required": true
+                }
+              },
+              "flatPath": "v1/projects/{scriptId}/versions/{versionNumber}"
+            }
+          }
+        },
+        "deployments": {
+          "methods": {
+            "get": {
+              "response": {
+                "$ref": "Deployment"
+              },
+              "parameterOrder": [
+                "scriptId",
+                "deploymentId"
+              ],
+              "flatPath": "v1/projects/{scriptId}/deployments/{deploymentId}",
+              "path": "v1/projects/{scriptId}/deployments/{deploymentId}",
+              "scopes": [
+                "https://www.googleapis.com/auth/script.deployments",
+                "https://www.googleapis.com/auth/script.deployments.readonly"
+              ],
+              "id": "script.projects.deployments.get",
+              "httpMethod": "GET",
+              "parameters": {
+                "scriptId": {
+                  "description": "The script project's Drive ID.",
+                  "required": true,
+                  "type": "string",
+                  "location": "path"
+                },
+                "deploymentId": {
+                  "required": true,
+                  "type": "string",
+                  "description": "The deployment ID.",
+                  "location": "path"
+                }
+              },
+              "description": "Gets a deployment of an Apps Script project."
+            },
+            "list": {
+              "httpMethod": "GET",
+              "parameters": {
+                "pageSize": {
+                  "description": "The maximum number of deployments on each returned page. Defaults to 50.",
+                  "location": "query",
+                  "format": "int32",
+                  "type": "integer"
+                },
+                "pageToken": {
+                  "type": "string",
+                  "location": "query",
+                  "description": "The token for continuing a previous list request on the next page. This should be set to the value of `nextPageToken` from a previous response."
+                },
+                "scriptId": {
+                  "type": "string",
+                  "required": true,
+                  "description": "The script project's Drive ID.",
+                  "location": "path"
+                }
+              },
+              "response": {
+                "$ref": "ListDeploymentsResponse"
+              },
+              "id": "script.projects.deployments.list",
+              "description": "Lists the deployments of an Apps Script project.",
+              "flatPath": "v1/projects/{scriptId}/deployments",
+              "path": "v1/projects/{scriptId}/deployments",
+              "scopes": [
+                "https://www.googleapis.com/auth/script.deployments",
+                "https://www.googleapis.com/auth/script.deployments.readonly"
+              ],
+              "parameterOrder": [
+                "scriptId"
+              ]
+            },
+            "create": {
+              "description": "Creates a deployment of an Apps Script project.",
+              "path": "v1/projects/{scriptId}/deployments",
+              "request": {
+                "$ref": "DeploymentConfig"
+              },
+              "id": "script.projects.deployments.create",
+              "response": {
+                "$ref": "Deployment"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/script.deployments"
+              ],
+              "flatPath": "v1/projects/{scriptId}/deployments",
+              "httpMethod": "POST",
+              "parameters": {
+                "scriptId": {
+                  "description": "The script project's Drive ID.",
+                  "type": "string",
+                  "location": "path",
+                  "required": true
+                }
+              },
+              "parameterOrder": [
+                "scriptId"
+              ]
+            },
+            "update": {
+              "path": "v1/projects/{scriptId}/deployments/{deploymentId}",
+              "id": "script.projects.deployments.update",
+              "flatPath": "v1/projects/{scriptId}/deployments/{deploymentId}",
+              "description": "Updates a deployment of an Apps Script project.",
+              "response": {
+                "$ref": "Deployment"
+              },
+              "parameterOrder": [
+                "scriptId",
+                "deploymentId"
+              ],
+              "request": {
+                "$ref": "UpdateDeploymentRequest"
+              },
+              "httpMethod": "PUT",
+              "parameters": {
+                "deploymentId": {
+                  "location": "path",
+                  "type": "string",
+                  "required": true,
+                  "description": "The deployment ID for this deployment."
+                },
+                "scriptId": {
+                  "location": "path",
+                  "required": true,
+                  "type": "string",
+                  "description": "The script project's Drive ID."
+                }
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/script.deployments"
+              ]
+            },
+            "delete": {
+              "flatPath": "v1/projects/{scriptId}/deployments/{deploymentId}",
+              "parameterOrder": [
+                "scriptId",
+                "deploymentId"
+              ],
+              "response": {
+                "$ref": "Empty"
+              },
+              "httpMethod": "DELETE",
+              "parameters": {
+                "scriptId": {
+                  "required": true,
+                  "location": "path",
+                  "description": "The script project's Drive ID.",
+                  "type": "string"
+                },
+                "deploymentId": {
+                  "required": true,
+                  "location": "path",
+                  "description": "The deployment ID to be undeployed.",
+                  "type": "string"
+                }
+              },
+              "description": "Deletes a deployment of an Apps Script project.",
+              "scopes": [
+                "https://www.googleapis.com/auth/script.deployments"
+              ],
+              "id": "script.projects.deployments.delete",
+              "path": "v1/projects/{scriptId}/deployments/{deploymentId}"
+            }
+          }
+        }
+      },
+      "methods": {
+        "get": {
+          "flatPath": "v1/projects/{scriptId}",
+          "description": "Gets a script project's metadata.",
+          "response": {
+            "$ref": "Project"
+          },
+          "parameterOrder": [
+            "scriptId"
+          ],
+          "scopes": [
+            "https://www.googleapis.com/auth/script.projects",
+            "https://www.googleapis.com/auth/script.projects.readonly"
+          ],
+          "httpMethod": "GET",
+          "parameters": {
+            "scriptId": {
+              "required": true,
+              "location": "path",
+              "type": "string",
+              "description": "The script project's Drive ID."
+            }
+          },
+          "id": "script.projects.get",
+          "path": "v1/projects/{scriptId}"
+        },
+        "getContent": {
+          "description": "Gets the content of the script project, including the code source and metadata for each script file.",
+          "flatPath": "v1/projects/{scriptId}/content",
+          "id": "script.projects.getContent",
+          "response": {
+            "$ref": "Content"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/script.projects",
+            "https://www.googleapis.com/auth/script.projects.readonly"
+          ],
+          "httpMethod": "GET",
+          "parameters": {
+            "scriptId": {
+              "type": "string",
+              "location": "path",
+              "required": true,
+              "description": "The script project's Drive ID."
+            },
+            "versionNumber": {
+              "location": "query",
+              "format": "int32",
+              "type": "integer",
+              "description": "The version number of the project to retrieve. If not provided, the project's HEAD version is returned."
+            }
+          },
+          "parameterOrder": [
+            "scriptId"
+          ],
+          "path": "v1/projects/{scriptId}/content"
+        },
+        "getMetrics": {
+          "parameterOrder": [
+            "scriptId"
+          ],
+          "httpMethod": "GET",
+          "parameters": {
+            "metricsGranularity": {
+              "type": "string",
+              "description": "Required field indicating what granularity of metrics are returned.",
+              "enumDescriptions": [
+                "Default metric granularity used to query no metrics.",
+                "Represents weekly metrics.",
+                "Represents daily metrics over a period of 7 days."
+              ],
+              "location": "query",
+              "enum": [
+                "UNSPECIFIED_GRANULARITY",
+                "WEEKLY",
+                "DAILY"
+              ]
+            },
+            "metricsFilter.deploymentId": {
+              "location": "query",
+              "type": "string",
+              "description": "Optional field indicating a specific deployment to retrieve metrics from."
+            },
+            "scriptId": {
+              "location": "path",
+              "required": true,
+              "type": "string",
+              "description": "Required field indicating the script to get metrics for."
+            }
+          },
+          "description": "Get metrics data for scripts, such as number of executions and active users.",
+          "path": "v1/projects/{scriptId}/metrics",
+          "flatPath": "v1/projects/{scriptId}/metrics",
+          "scopes": [
+            "https://www.googleapis.com/auth/script.metrics"
+          ],
+          "response": {
+            "$ref": "Metrics"
+          },
+          "id": "script.projects.getMetrics"
+        },
+        "create": {
+          "flatPath": "v1/projects",
+          "response": {
+            "$ref": "Project"
+          },
+          "id": "script.projects.create",
+          "request": {
+            "$ref": "CreateProjectRequest"
+          },
+          "description": "Creates a new, empty script project with no script files and a base manifest file.",
+          "path": "v1/projects",
+          "scopes": [
+            "https://www.googleapis.com/auth/script.projects"
+          ],
+          "httpMethod": "POST",
+          "parameters": {},
+          "parameterOrder": []
+        },
+        "updateContent": {
+          "httpMethod": "PUT",
+          "parameters": {
+            "scriptId": {
+              "type": "string",
+              "location": "path",
+              "description": "The script project's Drive ID.",
+              "required": true
+            }
+          },
+          "parameterOrder": [
+            "scriptId"
+          ],
+          "scopes": [
+            "https://www.googleapis.com/auth/script.projects"
+          ],
+          "description": "Updates the content of the specified script project. This content is stored as the HEAD version, and is used when the script is executed as a trigger, in the script editor, in add-on preview mode, or as a web app or Apps Script API in development mode. This clears all the existing files in the project.",
+          "path": "v1/projects/{scriptId}/content",
+          "response": {
+            "$ref": "Content"
+          },
+          "id": "script.projects.updateContent",
+          "flatPath": "v1/projects/{scriptId}/content",
+          "request": {
+            "$ref": "Content"
+          }
+        }
+      }
+    }
+  },
+  "servicePath": "",
+  "protocol": "rest",
+  "mtlsRootUrl": "https://script.mtls.googleapis.com/",
+  "parameters": {
+    "oauth_token": {
+      "description": "OAuth 2.0 token for the current user.",
+      "type": "string",
+      "location": "query"
+    },
+    "access_token": {
+      "type": "string",
+      "description": "OAuth access token.",
+      "location": "query"
+    },
+    "callback": {
+      "type": "string",
+      "description": "JSONP",
+      "location": "query"
+    },
+    "alt": {
+      "location": "query",
+      "description": "Data format for response.",
+      "type": "string",
+      "enumDescriptions": [
+        "Responses with Content-Type of application/json",
+        "Media download with context-dependent Content-Type",
+        "Responses with Content-Type of application/x-protobuf"
+      ],
+      "default": "json",
+      "enum": [
+        "json",
+        "media",
+        "proto"
+      ]
+    },
+    "$.xgafv": {
+      "enum": [
+        "1",
+        "2"
+      ],
+      "location": "query",
+      "enumDescriptions": [
+        "v1 error format",
+        "v2 error format"
+      ],
+      "description": "V1 error format.",
+      "type": "string"
+    },
+    "fields": {
+      "location": "query",
+      "description": "Selector specifying which fields to include in a partial response.",
+      "type": "string"
+    },
+    "key": {
+      "location": "query",
+      "description": "API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token.",
+      "type": "string"
+    },
+    "uploadType": {
+      "location": "query",
+      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\").",
+      "type": "string"
+    },
+    "quotaUser": {
+      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters.",
+      "type": "string",
+      "location": "query"
+    },
+    "prettyPrint": {
+      "type": "boolean",
+      "default": "true",
+      "location": "query",
+      "description": "Returns response with indentations and line breaks."
+    },
+    "upload_protocol": {
+      "location": "query",
+      "type": "string",
+      "description": "Upload protocol for media (e.g. \"raw\", \"multipart\")."
+    }
+  },
+  "basePath": ""
 }
